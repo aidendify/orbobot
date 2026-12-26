@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OrboBot: describe your business, get more bookings</title>
+<meta property="og:site_name" content="OrboBot">
+<meta property="og:title" content="OrboBot: Describe your business. Get your AI team.">
+<meta property="og:description" content="A front desk that answers enquiries, CRM follow-ups, social media posts and your Funnel, set up from one sentence. You approve before anything goes out.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://orbobot.vercel.app/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#050811">
+<meta property="og:image" content="https://orbobot.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OrboBot: Describe your business. Get your AI team.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://orbobot.vercel.app/og-image.png">
+<meta name="twitter:title" content="OrboBot: Describe your business. Get your AI team.">
+<meta name="twitter:description" content="A front desk that answers enquiries, CRM follow-ups, social media posts and your Funnel, set up from one sentence. You approve before anything goes out.">
+<meta name="description" content="Type your business idea. OrboBot builds a Funnel with an AI chat widget, keeps every lead in a CRM and drafts WhatsApp follow-ups you approve.">
+<script>
+// Old sign-in links that used to land on "/" (sign-up, forgot / reset password, Google sign-in) open the sign-in page at /start.
+(function () {
+  var h = location.hash || '', q = location.search || '';
+  if (/[?&]bot=1(&|$)/.test(q)) { location.replace('/app' + q + h); return; }
+  if (/^#(signup|forgot)$/.test(h) || /(^#|&)(as_reset|as_auth|as_autherr)=/.test(h)) location.replace('/start' + h);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/landing.css?v=20261215">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OrboBot","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Describe your business and OrboBot builds a Funnel with an AI chat widget, a lead CRM and WhatsApp follow-ups you approve.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+</head>
+<body class="lx">
+<a class="skip" href="#idea">Skip to the idea box</a>
+<div class="glow" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="OrboBot home"><img class="brand-lockup" src="/orbobot-logo-horizontal-on-dark.svg" alt="OrboBot" width="143" height="32"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#math">Calculator</a>
+      <a href="/pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="acts">
+      <a class="signin" href="/start">Sign in</a>
+      <a class="btn white sm" href="/start#signup">Start free <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="team-stage" aria-hidden="true">
+        <span class="ring r3"></span><span class="ring r2"></span><span class="ring r1"></span>
+        <img class="ts ts-fd" src="/assets/mascots/full/front-desk-512.webp?v=20261212" width="512" height="512" alt="" decoding="async"><span class="tl tl-fd">Front Desk</span>
+        <img class="ts ts-crm" src="/assets/mascots/full/crm-512.webp?v=20261212" width="512" height="512" alt="" decoding="async"><span class="tl tl-crm">CRM</span>
+        <img class="ts ts-web" src="/assets/mascots/full/website-512.webp?v=20261212" width="512" height="512" alt="" decoding="async"><span class="tl tl-web">Funnel</span>
+        <img class="ts ts-soc" src="/assets/mascots/full/social-512.webp?v=20261212" width="512" height="512" alt="" decoding="async"><span class="tl tl-soc">Social</span>
+        <img class="ts ts-chief" src="/assets/mascots/full/chief-720.webp?v=20261212" width="300" height="300" alt="" fetchpriority="high" decoding="async"><span class="tl tl-chief">Chief</span>
+      </div>
+      <span class="eb">Your AI team for small business</span>
+      <h1>Describe your business.<br><span class="grad">Get your AI team.</span></h1>
+      <p class="lede">A front desk that answers enquiries, a CRM that follows up, social posts and your Funnel. Set up from one sentence. You approve before anything goes out.</p>
+      <div class="hero-ctas">
+        <a class="btn white lg" href="/start#signup">Start free <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost lg" href="/pricing">View pricing</a>
+      </div>
+      <p class="micro"><span>{{TRIAL_CREDITS}} AI credits</span><span>{{TRIAL_DAYS}}-day free trial</span><span>No card needed</span></p>
+
+      <form class="prompt" id="idea" action="/start" method="get" novalidate>
+        <label class="prompt-lbl" for="ideaText">Or start with your business in one sentence</label>
+        <textarea id="ideaText" name="prompt" rows="3" maxlength="2000" placeholder="Describe your business and what you want help with" autocomplete="off" required></textarea>
+        <div class="prompt-foot">
+          <ul class="gets" aria-label="What you get">
+            <li>Front desk</li><li>CRM follow-ups</li><li>Social media</li><li>Funnel</li>
+          </ul>
+          <button class="mic" id="mic" type="button" aria-label="Speak about your business" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <button class="send" type="submit" aria-label="Build my AI team"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </form>
+      <p class="status" id="ideaStatus" role="status" aria-live="polite"></p>
+      <div class="chips" role="group" aria-label="Start from an example">
+        <button type="button" class="chip" data-idea="A dental and skin clinic in Hyderabad called Lotus Smile. I want help answering WhatsApp and online enquiries, booking appointments, following up with patients who didn't book, and posting on Instagram.">Clinic: bookings + follow-ups</button>
+        <button type="button" class="chip" data-idea="A unisex salon in Bengaluru called Craft & Co. I want a team that replies to enquiries, fills weekend appointments, reminds regulars and posts festive offers on social media.">Salon: appointments + offers</button>
+        <button type="button" class="chip" data-idea="I run a business coaching practice called Riverbend Advisory. I want help booking discovery calls, following up with leads who didn't book, and posting useful tips on LinkedIn every week.">Coach: calls + LinkedIn</button>
+        <button type="button" class="chip" data-idea="A real estate broker in Pune called Crestview Homes selling 2 and 3 BHK flats. I want every buyer enquiry captured in a CRM, quick replies, site-visit bookings and follow-ups.">Broker: leads + site visits</button>
+        <button type="button" class="chip" data-idea="A digital marketing agency called Signalcraft Digital. I want help qualifying leads, booking strategy calls, chasing proposals and keeping our social media active.">Agency: leads + social</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof" aria-label="Why owners trust it">
+    <div class="wrap proof-row">
+      <span><b>Made in India</b> for small businesses</span>
+      <span><b>WhatsApp</b> and <b>UPI</b> ready</span>
+      <span><b>You approve</b> every message</span>
+      <span>Built for India’s <b>DPDP</b> privacy law</span>
+    </div>
+  </section>
+
+  <section class="sec hair" id="team" aria-labelledby="teamH">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eb">Meet your AI team</span>
+        <h2 id="teamH">Ten helpers.<br><span class="two">One login, one approval queue.</span></h2>
+        <p class="sec-sub">Each one has a job and a face. Chief runs the team and tells you what needs you today. Nothing goes out until you approve it.</p>
+      </div>
+      <div class="meet">
+        <article class="mc"><img src="/assets/mascots/full/chief-256.webp?v=20261212" width="150" height="150" alt="" loading="lazy" decoding="async"><b>Chief</b><span>Runs the team and tells you what needs you today.</span></article>
+        <article class="mc"><img src="/assets/mascots/full/front-desk-256.webp?v=20261212" width="150" height="150" alt="" loading="lazy" decoding="async"><b>Front Desk</b><span>Answers enquiries on your Funnel and WhatsApp and books visits.</span></article>
+        <article class="mc"><img src="/assets/mascots/full/crm-256.webp?v=20261212" width="150" height="150" alt="" loading="lazy" decoding="async"><b>CRM</b><span>Keeps every lead in one pipeline and drafts the follow-up.</span></article>
+        <article class="mc"><img src="/assets/mascots/full/outreach-256.webp?v=20261212" width="150" height="150" alt="" loading="lazy" decoding="async"><b>Outreach</b><span>Drafts WhatsApp and email messages for you to approve.</span></article>
+        <article class="mc"><img src="/assets/mascots/full/social-256.webp?v=20261212" width="150" height="150" alt="" loading="lazy" decoding="async"><b>Social Media</b><span>Plans posts with images and publishes after you approve.</span></article>
+        <article class="mc"><img src="/assets/mascots/full/website-256.webp?v=20261212" width="150" height="150" alt="" loading="lazy" decoding="async"><b>Funnel</b><span>Builds your Funnel and chat widget from one sentence.</span></article>
+        <article class="mc"><img src="/assets/mascots/full/billing-256.webp?v=20261212" width="150" height="150" alt="" loading="lazy" decoding="async"><b>Billing</b><span>Invoices with a UPI QR, and who has paid.</span></article>
+        <article class="mc"><img src="/assets/mascots/full/approvals-256.webp?v=20261212" width="150" height="150" alt="" loading="lazy" decoding="async"><b>Approvals</b><span>Nothing goes out until you say yes.</span></article>
+        <article class="mc"><img src="/assets/mascots/full/reports-256.webp?v=20261212" width="150" height="150" alt="" loading="lazy" decoding="async"><b>Reports</b><span>A weekly summary of leads, bookings and money.</span></article>
+        <article class="mc"><img src="/assets/mascots/full/reviews-256.webp?v=20261212" width="150" height="150" alt="" loading="lazy" decoding="async"><b>Reviews</b><span>Asks happy customers for reviews and referrals.</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="problem">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eb">The problem</span>
+        <h2>Six tools. Six bills.<br><span class="two">One tired owner.</span></h2>
+        <p class="sec-sub">Most small businesses glue together a Funnel builder, a chat widget, a CRM, a WhatsApp tool, a social scheduler and an invoicing app. Six logins, and leads still slip through the gaps.</p>
+      </div>
+      <div class="prob" id="benefits">
+        <div class="stack" aria-label="Tools businesses usually pay for separately">
+          <div class="tool"><span class="ti">01</span><b>Funnel builder</b><small>Separate bill</small></div>
+          <div class="tool"><span class="ti">02</span><b>Chat widget</b><small>Separate bill</small></div>
+          <div class="tool"><span class="ti">03</span><b>CRM</b><small>Separate bill</small></div>
+          <div class="tool"><span class="ti">04</span><b>WhatsApp follow-up tool</b><small>Separate bill</small></div>
+          <div class="tool"><span class="ti">05</span><b>Social media scheduler</b><small>Separate bill</small></div>
+          <div class="tool"><span class="ti">06</span><b>Invoicing app</b><small>Separate bill</small></div>
+        </div>
+        <div class="merge" aria-hidden="true"><i></i>One place<i></i></div>
+        <div class="one">
+          <div class="one-head"><img src="/brand/orbobot-mark-small.svg" alt="" width="28" height="28">OrboBot<em>One login</em></div>
+          <ul>
+            <li>Funnel builder</li><li>AI chat widget</li><li>Lead CRM</li><li>WhatsApp + email</li><li>Social posts</li><li>Invoices with UPI</li>
+          </ul>
+          <p>Every enquiry lands in one CRM, and Chief, your AI manager, tells you what needs you today.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec hair" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eb">What you get</span>
+        <h2>Everything after the click,<br><span class="two">handled.</span></h2>
+      </div>
+      <div class="rows">
+        <article class="row">
+          <div class="row-copy">
+            <span class="eb plain has-m"><img src="/assets/mascots/flat/website.svg?v=20261212" width="22" height="22" alt="" loading="lazy" decoding="async">Funnel + chat widget</span>
+            <h3>A Funnel that answers back.</h3>
+            <p>Describe your business and get a fast Funnel on an OrboBot link. The chat widget answers visitors from your services, prices and FAQs, day and night.</p>
+            <ul class="ticks"><li>Change any part by chatting</li><li>Connect your own domain when you are ready</li><li>Every chat becomes a saved lead</li></ul>
+          </div>
+          <div class="mock" aria-hidden="true">
+            <div class="m-bar"><i></i><i></i><i></i><span class="m-url">glowclinic.orbobot.com</span><span class="live">Live</span></div>
+            <div class="m-body">
+              <div class="site"><b>Glow Skin Clinic</b><span class="ln w80"></span><span class="ln w60"></span><span class="cta">Book a consult</span><div class="tiles"><span></span><span></span><span></span></div></div>
+              <div class="widget">
+                <div class="bub in">What does a laser session cost?</div>
+                <div class="bub out">Happy to share the price list. Want a slot this Saturday?</div>
+                <div class="bub in">Yes, 11 am</div>
+                <div class="wtag">● Lead saved to CRM</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="row flip">
+          <div class="row-copy">
+            <span class="eb plain has-m"><img src="/assets/mascots/flat/front-desk.svg?v=20261212" width="22" height="22" alt="" loading="lazy" decoding="async">Front desk + CRM</span>
+            <h3>Every enquiry lands in one pipeline.</h3>
+            <p>Funnel chats, booking links and imported contacts all go into one CRM with stages, so nobody waits for a reply and nobody gets forgotten.</p>
+            <ul class="ticks"><li>Contacts, deals and stages in one place</li><li>Import a CSV in a minute</li><li>Booking links you can share anywhere</li></ul>
+          </div>
+          <div class="mock" aria-hidden="true">
+            <div class="m-body">
+              <div class="m-title">Leads <small>This week</small></div>
+              <div class="pipe">
+                <div class="col"><h4>New <span>3</span></h4><div class="lead"><b>Priya</b><span>Laser consult</span><em class="hot">Hot</em></div><div class="lead"><b>Anita</b><span>Facial</span><em>New</em></div></div>
+                <div class="col"><h4>Talking <span>2</span></h4><div class="lead"><b>Rahul</b><span>Skin check</span><em>Warm</em></div><div class="lead"><b>Sneha</b><span>Price query</span><em>Warm</em></div></div>
+                <div class="col"><h4>Booked <span>4</span></h4><div class="lead"><b>Kiran</b><span>Sat, 11 am</span><em class="ok">Booked</em></div><div class="lead"><b>Meera</b><span>Mon, 4 pm</span><em class="ok">Booked</em></div></div>
+              </div>
+              <div class="src"><span>Funnel chat</span><span>Booking link</span><span>CSV import</span><span>WhatsApp</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="row">
+          <div class="row-copy">
+            <span class="eb plain has-m"><img src="/assets/mascots/flat/crm.svg?v=20261212" width="22" height="22" alt="" loading="lazy" decoding="async">Follow-ups</span>
+            <h3>Follow-ups wait for your yes.</h3>
+            <p>OrboBot drafts a WhatsApp or email follow-up for every enquiry. You read it, edit if you like, and approve. Nothing goes out on its own.</p>
+            <ul class="ticks"><li>Connect WhatsApp by scanning a QR</li><li>Email follow-ups from your Gmail</li><li>One tap to approve, edit or skip</li></ul>
+          </div>
+          <div class="mock" aria-hidden="true">
+            <div class="m-body">
+              <div class="m-title">Waiting for you <small>2 drafts</small></div>
+              <div class="appr">
+                <div class="appr-h"><span class="av">P</span><div><b>Priya</b><span>Asked about laser, did not book</span></div><span class="ch">WhatsApp</span></div>
+                <div class="draft">Hi Priya, thanks for asking about laser sessions at Glow. We have two slots left this Saturday, 11 am and 3 pm. Shall I hold one for you?</div>
+                <div class="appr-a"><span class="y">Approve and send</span><span class="e">Edit</span></div>
+              </div>
+              <div class="appr dim"><div class="appr-h"><span class="av">R</span><div><b>Rahul</b><span>Email follow-up drafted</span></div><span class="ch">Email</span></div></div>
+              <div class="lock">🔒 Nothing is sent until you approve</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="row flip">
+          <div class="row-copy">
+            <span class="eb plain has-m"><img src="/assets/mascots/flat/chief.svg?v=20261212" width="22" height="22" alt="" loading="lazy" decoding="async">Chief + invoices</span>
+            <h3>Chief tells you what needs you today.</h3>
+            <p>Ask in plain words. Chief, your AI manager, runs the other agents, sums up your day and keeps billing simple with invoices that carry a UPI QR.</p>
+            <ul class="ticks"><li>A short list of what needs you</li><li>Invoices with UPI QR, see who has paid</li><li>Workflows written in plain English</li></ul>
+          </div>
+          <div class="mock" aria-hidden="true">
+            <div class="m-body">
+              <div class="m-title">Chief <small>Today</small></div>
+              <div class="chief">
+                <div class="cmsg me"><div class="txt">What needs me today?</div></div>
+                <div class="cmsg"><span class="who"><svg width="14" height="14" viewBox="114 231 580 580" fill="none"><path d="M250 742 L404 300 L558 742" stroke="#fff" stroke-width="110" stroke-linecap="round" stroke-linejoin="round"/><circle cx="404" cy="604" r="56" fill="#06B6D4"/></svg></span><div class="txt">Good morning. Three things:
+                  <ul class="todo"><li><i></i>Approve 2 follow-up drafts<b>2 MIN</b></li><li><i></i>Kiran booked Saturday 11 am<b>DONE</b></li><li><i></i>1 invoice not paid yet<b>REMIND</b></li></ul></div></div>
+                <div class="inv"><span class="qr"></span><div><b>Invoice #1042 · Meera</b><span>UPI QR attached</span></div><em>Unpaid</em></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec hair" id="math">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eb">Do the math</span>
+        <h2>What you pay now,<br><span class="two">and what you could pay.</span></h2>
+        <p class="sec-sub">Switch on the tools you pay for today and change any number to match your bills. We pick the OrboBot plan that covers them.</p>
+      </div>
+      <div class="calc" id="calc" data-gst="{{GST_PCT}}" data-standard="{{STANDARD_AMOUNT}}" data-premium="{{PREMIUM_AMOUNT}}" data-agency="{{AGENCY_AMOUNT}}">
+        <div class="calc-l">
+          <h3>Tools you pay for today</h3>
+          <ul class="tl" id="toolList">
+            <li class="ti-row on" data-tool data-need="standard"><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Funnel builder"></button><span class="ti-name"><b>Funnel builder</b><span>Pages plus hosting</span></span><label class="amt-in"><span>₹</span><input type="number" inputmode="numeric" min="0" max="99999" value="900" aria-label="Funnel builder, monthly rupees"></label></li>
+            <li class="ti-row on" data-tool data-need="standard"><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Chat widget"></button><span class="ti-name"><b>Chat widget</b><span>Answers visitors on your Funnel</span></span><label class="amt-in"><span>₹</span><input type="number" inputmode="numeric" min="0" max="99999" value="1500" aria-label="Chat widget, monthly rupees"></label></li>
+            <li class="ti-row on" data-tool data-need="standard"><button class="sw" type="button" role="switch" aria-checked="true" aria-label="CRM"></button><span class="ti-name"><b>CRM</b><span>Leads, deals, stages</span></span><label class="amt-in"><span>₹</span><input type="number" inputmode="numeric" min="0" max="99999" value="1200" aria-label="CRM, monthly rupees"></label></li>
+            <li class="ti-row on" data-tool data-need="standard"><button class="sw" type="button" role="switch" aria-checked="true" aria-label="WhatsApp and email follow-up tool"></button><span class="ti-name"><b>WhatsApp + email follow-ups</b><span>Reminders and replies</span></span><label class="amt-in"><span>₹</span><input type="number" inputmode="numeric" min="0" max="99999" value="1500" aria-label="Follow-up tool, monthly rupees"></label></li>
+            <li class="ti-row on" data-tool data-need="standard"><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Invoicing app"></button><span class="ti-name"><b>Invoicing with UPI</b><span>Bills and payment links</span></span><label class="amt-in"><span>₹</span><input type="number" inputmode="numeric" min="0" max="99999" value="600" aria-label="Invoicing, monthly rupees"></label></li>
+            <li class="ti-row" data-tool data-need="premium"><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Social media scheduler"></button><span class="ti-name"><b>Social media scheduler</b><span>Posts and replies</span></span><label class="amt-in"><span>₹</span><input type="number" inputmode="numeric" min="0" max="99999" value="1200" aria-label="Social scheduler, monthly rupees"></label></li>
+          </ul>
+          <p class="calc-note">Starting numbers are rough monthly prices for common starter plans in India. Your bills may differ, so edit them.</p>
+        </div>
+        <div class="calc-r" aria-live="polite">
+          <h3>Your OrboBot plan</h3>
+          <div class="seg" role="group" aria-label="OrboBot plan">
+            <button type="button" data-plan="standard" aria-pressed="true">Standard</button>
+            <button type="button" data-plan="premium" aria-pressed="false">Premium</button>
+            <button type="button" data-plan="agency" aria-pressed="false">Agency</button>
+          </div>
+          <div class="cmp">
+            <div class="cmp-row them"><div><span>Separate tools</span><small id="toolCount">5 tools, per month</small></div><b id="themMo">₹0</b></div>
+            <div class="cmp-row"><div><span>OrboBot <span id="planName">Standard</span></span><small>Per month, with {{GST_PCT}}% GST</small></div><b id="usMo">₹0</b></div>
+          </div>
+          <div class="save">
+            <span>You could save every year</span>
+            <b id="saveYr">₹0</b>
+            <p id="saveMo"></p>
+          </div>
+          <a class="btn white lg" href="/start#signup">Start free <span class="arr" aria-hidden="true">→</span></a>
+          <p class="calc-note" id="planHint">Standard covers Funnels, chat widget, CRM, WhatsApp + email follow-ups and UPI invoices.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec hair" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eb">How it works</span>
+        <h2>From one sentence<br><span class="two">to booked customers.</span></h2>
+      </div>
+      <ol class="steps">
+        <li><span class="n">STEP 01</span><h3>Describe it</h3><p>Type your business and who you want to reach. Pick an example if you are stuck.</p></li>
+        <li><span class="n">STEP 02</span><h3>We build it</h3><p>Sign up and your AI team drafts the page, the chat widget’s answers and your lead pipeline.</p></li>
+        <li><span class="n">STEP 03</span><h3>Approve and grow</h3><p>Edit in chat, publish, and approve each WhatsApp or email follow-up before it goes out.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec hair" id="capabilities">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eb">Capabilities</span>
+        <h2>One suite.<br><span class="two">Everything a front office does.</span></h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Filter capabilities">
+        <button class="tab" type="button" role="tab" aria-selected="true" data-cat="all">All</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="found">Get found</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="follow">Follow up</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="paid">Get paid</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="run">Run it</button>
+      </div>
+      <div class="caps" id="caps">
+        <div class="cap" data-cat="found"><i class="li"><svg class="lucide lucide-globe" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg></i><b>Funnel builder</b><span>A fast Funnel on an OrboBot link. Change it by chatting.</span></div>
+        <div class="cap" data-cat="found"><i class="li"><svg class="lucide lucide-link" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /><path d="m9 15 6-6" /></svg></i><b>Your own domain</b><span>Connect your domain whenever you are ready.</span><small>Standard</small></div>
+        <div class="cap" data-cat="found"><i class="li"><svg class="lucide lucide-message-square" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></svg></i><b>AI chat widget</b><span>Answers from your services, prices and FAQs.</span></div>
+        <div class="cap" data-cat="found"><i class="li"><svg class="lucide lucide-megaphone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /><path d="M8 6v8" /></svg></i><b>Social posts</b><span>Posts and replies drafted for your approval.</span><small>Premium</small></div>
+        <div class="cap" data-cat="follow"><i class="li"><svg class="lucide lucide-users" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg></i><b>Lead CRM</b><span>Contacts, deals and stages in one place.</span></div>
+        <div class="cap" data-cat="follow"><i class="li"><svg class="lucide lucide-file-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M12 12v6" /><path d="m15 15-3-3-3 3" /></svg></i><b>CSV import</b><span>Bring your existing contacts in a minute.</span></div>
+        <div class="cap" data-cat="follow"><i class="li"><svg class="lucide lucide-qr-code" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="5" height="5" x="3" y="3" rx="1" /><rect width="5" height="5" x="16" y="3" rx="1" /><rect width="5" height="5" x="3" y="16" rx="1" /><path d="M21 16h-3a2 2 0 0 0-2 2v3" /><path d="M21 21v.01" /><path d="M12 7v3a2 2 0 0 1-2 2H7" /><path d="M3 12h.01" /><path d="M12 3h.01" /><path d="M12 16v.01" /><path d="M16 12h1" /><path d="M21 12v.01" /><path d="M12 21v-1" /></svg></i><b>WhatsApp by QR</b><span>Scan with your business phone. No API needed.</span><small>Standard</small></div>
+        <div class="cap" data-cat="follow"><i class="li"><svg class="lucide lucide-mail" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg></i><b>Email follow-ups</b><span>Drafted for every enquiry, sent from your Gmail.</span><small>Standard</small></div>
+        <div class="cap" data-cat="follow"><i class="li"><svg class="lucide lucide-shield-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg></i><b>Approve every message</b><span>Nothing sends, posts or pays on its own.</span></div>
+        <div class="cap" data-cat="follow"><i class="li"><svg class="lucide lucide-calendar-clock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 2v3" /><path d="M17 15.5v1.7l1 .625" /><path d="M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935" /><path d="M3 9h9.873" /><path d="M8 2v3" /><circle cx="17" cy="17" r="5" /></svg></i><b>Booking links</b><span>Share a link and enquiries land in the CRM.</span></div>
+        <div class="cap" data-cat="paid"><i class="li"><svg class="lucide lucide-receipt" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 17V7" /><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></svg></i><b>Invoices with UPI</b><span>Send an invoice with a UPI QR.</span><small>Standard</small></div>
+        <div class="cap" data-cat="paid"><i class="li"><svg class="lucide lucide-wallet" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg></i><b>See who has paid</b><span>Paid and unpaid invoices at a glance.</span><small>Standard</small></div>
+        <div class="cap" data-cat="run"><i class="li"><svg class="lucide lucide-sparkles" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></svg></i><b>Chief, your AI manager</b><span>Runs the other agents and flags what needs you.</span></div>
+        <div class="cap" data-cat="run"><i class="li"><svg class="lucide lucide-workflow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect width="8" height="8" x="13" y="13" rx="2" /></svg></i><b>Plain English workflows</b><span>Describe a rule in a sentence and turn it on.</span></div>
+        <div class="cap" data-cat="run"><i class="li"><svg class="lucide lucide-building-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg></i><b>Client workspaces</b><span>Run OrboBot for 5 client businesses.</span><small>Agency</small></div>
+        <div class="cap" data-cat="run"><i class="li"><svg class="lucide lucide-palette" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></svg></i><b>Your brand on client pages</b><span>White label with client usage reports.</span><small>Agency</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec hair" id="templates">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eb" id="who">Who it’s for</span>
+        <h2>Start from your industry.</h2>
+        <p class="sec-sub">Tap one to fill the idea box. You can change every word.</p>
+      </div>
+      <div class="tpls">
+        <button type="button" class="tpl" data-idea="A dental and skin clinic called Lotus Smile. I want a Funnel that gets more appointment bookings, answers price questions in chat and sends WhatsApp reminders."><b>Clinics</b><span>Appointments, reminders, reviews</span><em>Use this →</em></button>
+        <button type="button" class="tpl" data-idea="A salon and spa called Craft & Co. I want a page with my services and prices that gets more appointments and fills empty weekday slots."><b>Salons &amp; studios</b><span>Bookings, offers, repeat visits</span><em>Use this →</em></button>
+        <button type="button" class="tpl" data-idea="I run a coaching and consulting practice called Riverbend Advisory that books discovery calls and follows up with people who did not book."><b>Coaches</b><span>Discovery calls, follow-ups</span><em>Use this →</em></button>
+        <button type="button" class="tpl" data-idea="A real estate broker called Crestview Homes. I want a page that collects buyer enquiries with budget and location and books site visits."><b>Real estate</b><span>Enquiries, site visits</span><em>Use this →</em></button>
+        <button type="button" class="tpl" data-idea="A digital marketing agency called Signalcraft Digital. I want a Funnel that gets qualified leads and books strategy calls."><b>Agencies</b><span>Qualified leads, strategy calls</span><em>Use this →</em></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec hair" id="faq">
+    <div class="wrap narrow">
+      <div class="sec-head">
+        <span class="eb">FAQ</span>
+        <h2>Questions,<br><span class="two">answered.</span></h2>
+      </div>
+      <div class="faq">
+        <details open><summary>Do I need to know coding or design?</summary><p>No. You describe your business in plain words. OrboBot drafts the page and you change it by chatting.</p></details>
+        <details><summary>Will the AI message my customers on its own?</summary><p>No. Every WhatsApp or email follow-up waits for your approval. Sending also needs your WhatsApp or Gmail connected.</p></details>
+        <details><summary>How much does it cost?</summary><p>Start with a free {{TRIAL_DAYS}}-day trial and {{TRIAL_CREDITS}} AI credits, no card needed. Then Standard is {{STANDARD_INR}} a month ({{STANDARD_CREDITS_FMT}} credits), Premium {{PREMIUM_INR}} ({{PREMIUM_CREDITS_FMT}} credits) and Agency {{AGENCY_INR}} ({{AGENCY_CREDITS_FMT}} credits across {{AGENCY_WORKSPACES}} workspaces), before {{GST_PCT}}% GST. Pay yearly and get 2 months free. See the <a href="/pricing">pricing page</a> for what each plan includes.</p></details>
+        <details><summary>What is an AI credit?</summary><p>Each completed action uses a fixed number of credits, never a per-token charge. A Front Desk reply is {{CREDITS_FRONTDESK_REPLY}} credit, a social post with an image is {{CREDITS_SOCIAL_IMAGE}}, a Funnel edit is {{CREDITS_WEBSITE_EDIT}} and a full Funnel build is {{CREDITS_WEBSITE_BUILD}}, so the {{TRIAL_CREDITS}} trial credits cover one Funnel plus a few posts and replies. Plan credits reset on each billing date; top-up packs from {{PACK1_INR}} last {{TOPUP_MONTHS}} months. AI costs are included, so you never need your own API key.</p></details>
+        <details><summary>Can I use my own domain?</summary><p>Yes. Start on an OrboBot link and connect your own domain whenever you’re ready.</p></details>
+        <details><summary>I run an agency. Can I resell it?</summary><p>Yes. The Agency plan on the <a href="/pricing">pricing page</a> runs OrboBot for {{AGENCY_WORKSPACES}} client businesses under your own brand, with client usage reports.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec last">
+    <div class="wrap">
+      <div class="final">
+        <span class="eb">Get started</span>
+        <h2 style="margin-top:16px">Your next customer<br><span class="two">is searching right now.</span></h2>
+        <p>Describe your business and have your AI team ready in minutes. {{TRIAL_CREDITS}} AI credits · {{TRIAL_DAYS}}-day free trial · No card needed.</p>
+        <div class="hero-ctas">
+          <a class="btn white lg" href="/start#signup">Start free <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn ghost lg" href="#idea" data-focus-idea>Describe your business</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div class="foot-brand"><a class="brand" href="/" aria-label="OrboBot home"><img class="brand-lockup" src="/orbobot-logo-horizontal-on-dark.svg" alt="OrboBot" width="125" height="28"></a><span class="small">© 2026 OrboBot · Powered by IntelligenzIT</span></div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/pricing">Pricing</a>
+      <a href="/start">Sign in</a>
+      <a href="/start#signup">Sign up</a>
+      <a href="https://wa.me/916302381884">WhatsApp us</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/data-deletion">Delete data</a>
+    </nav>
+  </div>
+</footer>
+<script src="/home.js"></script>
+</body>
+</html>

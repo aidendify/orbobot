@@ -1,0 +1,68 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Inter:wght@400;500;600&display=swap");
+/* Sign in / create account (/start, the loginView() screen in clinic.html): the same dark editorial theme as "/" and /pricing.
+   Everything is scoped to .landing, which only the signed-out screen renders, so the dashboard keeps its own theme.
+   Only colours, type and spacing change here; form ids, names and data-act hooks are untouched. */
+html:has(.landing),body:has(.landing){background:#050811 !important;color-scheme:dark}
+html body .landing{
+  --bg:#050811;--card:#0D1426;--side:#080C18;--field:rgba(255,255,255,.03);--hover:rgba(255,255,255,.05);--ink:#F8FAFC;--muted:#94A3B8;--faint:#64748B;
+  --line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.14);--soft:rgba(255,255,255,.04);--primary:#06B6D4;--primary-d:#0891B2;--blue:#06B6D4;--blue-d:#0891B2;--red:#F87171;--shadow:none;
+  --d-bg:#050811;--d-surface:#0D1426;--d-surface-2:#131C33;--d-sunken:#090E1C;--d-ink:#F8FAFC;--d-ink-2:#94A3B8;--d-ink-3:#64748B;--d-line:rgba(255,255,255,.08);--d-line-strong:rgba(255,255,255,.14);
+  --d-primary:#06B6D4;--d-primary-hover:#0891B2;--d-primary-soft:rgba(6,182,212,.12);--d-primary-text:#22D3EE;--d-primary-line:rgba(6,182,212,.4);--d-danger:#F87171;--d-danger-soft:rgba(248,113,113,.12);
+  --d-ring:0 0 0 4px rgba(6,182,212,.14);--d-shadow-1:none;--d-shadow-2:none;--d-shadow-3:none;
+  --lx-sans:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;--lx-disp:Geist,Inter,"Segoe UI",system-ui,sans-serif;--lx-mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  position:relative;isolation:isolate;background:#050811;color:#F8FAFC;font-family:var(--lx-sans);overflow:hidden;
+}
+html body .landing::before{content:"";position:absolute;left:28%;top:-280px;width:1100px;height:820px;transform:translateX(-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(6,182,212,.2),rgba(99,102,241,.07) 45%,transparent 72%)}
+html body .landing::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 50% 60% at 25% 30%,#000 15%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse 50% 60% at 25% 30%,#000 15%,transparent 70%)}
+html body .landing :where(h1,h2,h3,b,button,input,select,textarea,label,p,a){font-family:var(--lx-sans)}
+html body .landing a{color:inherit}
+html body .landing .back-home{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:#94A3B8;text-decoration:none;margin-bottom:28px}
+html body .landing .back-home:hover{color:#F8FAFC}
+html body .landing .hero .brand{padding:0 0 24px;gap:10px}
+html body .landing .hero .brand-logo{width:32px;height:32px;border-radius:50%}
+html body .landing .hero .brand-name{font:700 19px/1 var(--lx-sans);font-feature-settings:"cv08";letter-spacing:-.02em}
+html body .landing .brand .brand-ai{color:#06B6D4}
+html body .landing .brand .brand-rest{color:#F8FAFC}
+html body .landing .hero .brand span:not(.brand-ai):not(.brand-rest){font:500 11px/1 var(--lx-mono);letter-spacing:.14em;text-transform:uppercase;color:#06B6D4;margin-top:6px}
+html body .landing .hero h1{font:600 clamp(36px,4.6vw,60px)/1.02 var(--lx-disp);letter-spacing:-.045em;color:#F8FAFC;margin:0}
+html body .landing .hero .sub{color:#94A3B8;font-size:17px;line-height:1.6;max-width:540px;margin:20px 0 0}
+html body .landing .lx-micro{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:22px;font-size:13px;color:#64748B}
+html body .landing .lx-micro span::before{content:"✓";color:#06B6D4;margin-right:6px}
+html body .landing .lx-eb{display:inline-flex;align-items:center;gap:8px;font:500 11.5px/1 var(--lx-mono);letter-spacing:.14em;text-transform:uppercase;color:#06B6D4;margin-bottom:18px}
+html body .landing .lx-eb::before{content:"";width:6px;height:6px;border-radius:50%;background:#06B6D4;box-shadow:0 0 12px #06B6D4}
+html body .landing .panel{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015)),#090E1C;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:30px;box-shadow:0 40px 100px -50px rgba(0,0,0,1),0 30px 90px -50px rgba(6,182,212,.35)}
+html body .landing .panel h1{font:600 28px/1.1 var(--lx-disp);letter-spacing:-.035em;color:#F8FAFC;margin:0}
+html body .landing .panel .sub{color:#94A3B8;font-size:14.5px;margin:4px 0 6px}
+html body .landing .tabs{gap:4px;padding:4px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.02);margin-bottom:6px}
+html body .landing .tabs button{border:0;border-radius:999px;background:transparent;color:#94A3B8;font-weight:500;min-height:38px;padding:8px}
+html body .landing .tabs button.on{background:#fff;color:#050811;border:0}
+html body .landing .stack label,html body .landing label[for="auth-password"]{color:#94A3B8;font-size:13px;font-weight:500}
+html body .landing .stack input:not([type=checkbox]):not([type=radio]){background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.14);border-radius:12px;color:#F8FAFC;min-height:46px;font-size:16px}
+html body .landing .stack input:hover{border-color:rgba(255,255,255,.24)}
+html body .landing .stack input:focus{outline:0;border-color:rgba(6,182,212,.6);box-shadow:0 0 0 4px rgba(6,182,212,.12)}
+html body .landing .password-toggle{color:#64748B}
+html body .landing .password-toggle:hover{color:#F8FAFC}
+html body .landing .linkbtn{color:#94A3B8 !important}
+html body .landing .panel .btn{background:#fff;color:#050811;border:1px solid #fff;border-radius:999px;min-height:48px;font-weight:600;font-size:15px;box-shadow:none}
+html body .landing .panel .btn:hover{background:#F4F4F5;border-color:#F4F4F5;transform:translateY(-1px)}
+html body .landing .btn-ghost{background:transparent;color:#F8FAFC;border:1px solid rgba(255,255,255,.14);border-radius:999px;min-height:46px;box-shadow:none}
+html body .landing .btn-ghost:hover{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.3)}
+html body .landing .google-mark{color:#F8FAFC}
+html body .landing .auth-divider{color:#64748B;font:500 11px/1 var(--lx-mono);letter-spacing:.12em;text-transform:uppercase}
+html body .landing .auth-divider::before,html body .landing .auth-divider::after{background:rgba(255,255,255,.08)}
+html body .landing .err{color:#F87171}
+html body .landing .small,html body .landing .legal-note{color:#64748B}
+html body .landing .small a,html body .landing .legal-note a{color:#22D3EE}
+html body .landing .auth-legal a{color:#94A3B8;text-decoration:none}
+html body .landing .auth-legal a:hover{color:#F8FAFC}
+html body .landing .idea-saved{background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.35);border-radius:14px;color:#F8FAFC}
+html body .landing .idea-saved q{color:#94A3B8}
+html body .landing .badge,html body .landing .dom-badge{background:rgba(6,182,212,.12);color:#22D3EE;border:1px solid rgba(6,182,212,.35)}
+html body .landing .dom{background:#0D1426;border-color:rgba(255,255,255,.08);color:#F8FAFC}
+html body .landing .dom:hover{border-color:rgba(6,182,212,.45);background:rgba(6,182,212,.06)}
+html body .landing .domains > b{color:#F8FAFC}
+@media (max-width:800px){html body .landing .panel{padding:22px 18px;border-radius:18px}html body .landing .hero h1{font-size:34px}html body .landing .back-home{margin-bottom:16px}}
+@media (min-width:1101px){html body .landing > .auth-legal{grid-column:2;margin-top:-12px !important}}
