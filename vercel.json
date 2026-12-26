@@ -12,6 +12,14 @@
   },
   "rewrites": [
     {
+      "source": "/demo",
+      "destination": "/demo.html"
+    },
+    {
+      "source": "/solutions",
+      "destination": "/solutions.html"
+    },
+    {
       "source": "/start",
       "destination": "/clinic.html"
     },
@@ -157,7 +165,7 @@
     }
   ],
   "regions": [
-    "sin1"
+    "bom1"
   ],
   "crons": [
     {

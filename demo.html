@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Interactive Demo Sandbox · OrboBot</title>
+<meta name="description" content="Try OrboBot's multi-bot chat workspace with zero signup. Switch specialist bots, approve inline actions, arm one-sentence schedules, and inspect per-bot memory.">
+<meta property="og:site_name" content="OrboBot">
+<meta property="og:title" content="Interactive Demo Sandbox · OrboBot">
+<meta property="og:description" content="Zero-signup sandbox for OrboBot's multi-bot chat workspace, inline approvals, schedules, and per-bot model picker.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://orbobot-ai.vercel.app/demo">
+<meta property="og:image" content="https://orbobot-ai.vercel.app/og-image.png">
+<link rel="canonical" href="https://orbobot-ai.vercel.app/demo">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#040405">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/orbobot-ui.css">
+<style>
+  .demo-wrap { padding: 26px 0 56px; }
+  .demo-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .demo-grid { display: grid; grid-template-columns: 230px minmax(0, 1fr) 290px; min-height: 620px; }
+  .demo-side { background: #0B0C0F; border-left: 1px solid var(--ob-border); padding: 14px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; max-height: 660px; }
+  .demo-panel { background: var(--ob-card); border: 1px solid var(--ob-border); border-radius: 12px; padding: 12px; }
+  .demo-panel h3 { margin: 0 0 8px; font: 600 12.5px/1.2 var(--ob-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ob-text-2); display: flex; align-items: center; justify-content: space-between; }
+  .sched-item, .mem-item { padding: 9px 10px; border-radius: 9px; background: rgba(4,4,5,0.65); border: 1px solid var(--ob-border); font-size: 12.5px; color: var(--ob-text); margin-bottom: 8px; }
+  .sched-item:last-child, .mem-item:last-child { margin-bottom: 0; }
+  .sched-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; font-size: 11px; color: var(--ob-text-3); }
+  .sched-form { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .sched-form input { width: 100%; background: #07080A; border: 1px solid var(--ob-border); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; color: var(--ob-text); }
+  .sched-form input:focus { outline: 1px solid var(--ob-cyan); }
+  .demo-chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 18px; border-top: 1px solid var(--ob-border); background: #0C0D10; }
+  .demo-chip {
+    background: var(--ob-card); border: 1px solid var(--ob-border); border-radius: 999px;
+    padding: 6px 12px; font-size: 12.5px; color: var(--ob-text-2); cursor: pointer; transition: border-color .14s, color .14s;
+  }
+  .demo-chip:hover { border-color: rgba(34,211,238,.45); color: var(--ob-text); }
+  .demo-compose { display: flex; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--ob-border); background: #090A0D; }
+  .demo-compose input {
+    flex: 1; background: var(--ob-card); border: 1px solid var(--ob-border); border-radius: 12px;
+    padding: 10px 14px; font-size: 14px; color: var(--ob-text);
+  }
+  .demo-compose input:focus { outline: 1px solid var(--ob-cyan); }
+  .demo-banner {
+    margin-top: 20px; padding: 18px 22px; border-radius: 16px;
+    background: linear-gradient(120deg, rgba(34,211,238,.11), rgba(129,140,248,.10));
+    border: 1px solid rgba(34,211,238,.28); display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  @media (max-width: 1080px) {
+    .demo-grid { grid-template-columns: 210px minmax(0, 1fr); }
+    .demo-side { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--ob-border); max-height: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .demo-grid { grid-template-columns: 1fr; }
+    .demo-side { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body class="ob-body">
+<div class="ob-ambient" aria-hidden="true"></div>
+<div class="ob-page">
+  <header class="ob-nav-bar">
+    <div class="ob-wrap ob-nav-inner">
+      <a class="ob-brand" href="/" aria-label="OrboBot home"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="obg" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#818CF8"/></linearGradient></defs><rect x="2" y="2" width="32" height="32" rx="9" fill="#111215" stroke="url(#obg)" stroke-width="1.8"/><circle cx="18" cy="18" r="7.5" stroke="url(#obg)" stroke-width="1.8"/><circle cx="18" cy="18" r="3" fill="#22D3EE"/><circle cx="25.5" cy="10.5" r="2.2" fill="#25CD82"/></svg><span>OrboBot</span><span class="ob-brand-tag">Sandbox</span></a>
+      <nav class="ob-nav-links" aria-label="Main">
+        <a href="/#features">Capabilities</a>
+        <a href="/demo" class="active">Interactive Demo</a>
+        <a href="/solutions">Solutions</a>
+        <a href="/pricing">Pricing</a>
+      </nav>
+      <div class="ob-nav-actions">
+        <a class="ob-btn ob-btn-ghost ob-btn-sm ob-hide-sm" href="/start">Sign in</a>
+        <a class="ob-btn ob-btn-primary ob-btn-sm" href="/start#signup">Launch Free</a>
+        <button class="ob-mobile-toggle" id="obMenuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <nav class="ob-mobile-drawer" id="obMobileDrawer" aria-label="Mobile navigation">
+      <a href="/">Home</a>
+      <a href="/demo" class="active">Interactive Demo</a>
+      <a href="/solutions">Solutions</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/start">Sign in</a>
+      <a href="/start#signup">Launch Free Workspace</a>
+    </nav>
+  </header>
+
+  <main class="demo-wrap">
+    <div class="ob-wrap">
+      <div class="demo-head">
+        <div>
+          <span class="ob-eyebrow"><span class="ob-dot-live"></span> Zero-signup interactive sandbox</span>
+          <h1 class="ob-h2" style="margin:10px 0 4px;">Test the full OrboBot workspace live.</h1>
+          <p class="ob-small" style="font-size:14px;color:var(--ob-text-2);margin:0;">Send test prompts, click Approve / Edit / Skip on inline cards, add one-sentence schedules, and switch per-bot models.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="ob-btn ob-btn-primary ob-btn-sm" href="/start#signup">Create Real Workspace →</a>
+          <a class="ob-btn ob-btn-ghost ob-btn-sm" href="/pricing">View Pricing</a>
+        </div>
+      </div>
+
+      <div class="ob-shell">
+        <div class="ob-shell-top">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="ob-shell-dots"><span></span><span></span><span></span></div>
+            <span style="font:600 12.5px/1 var(--ob-mono);color:var(--ob-text-2);">sandbox.orbobot · client-side simulation</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="ob-badge emerald" id="demoStatApproved">0 approved</span>
+            <span class="ob-badge indigo" id="demoStatSched">2 schedules active</span>
+          </div>
+        </div>
+
+        <div class="demo-grid">
+          <!-- Left bot rail -->
+          <aside class="ob-shell-rail" aria-label="Specialist bots">
+            <div class="ob-rail-label">Your Bot Crew</div>
+            <button class="ob-bot-item active" type="button" data-bot="chief" data-accent="cyan">
+              <span class="ob-bot-ava">CH</span>
+              <span class="ob-bot-meta"><span class="ob-bot-name">Chief</span><span class="ob-bot-role">Coordinator &amp; ops</span></span>
+            </button>
+            <button class="ob-bot-item" type="button" data-bot="whatsapp" data-accent="emerald">
+              <span class="ob-bot-ava">WA</span>
+              <span class="ob-bot-meta"><span class="ob-bot-name">WhatsApp Desk</span><span class="ob-bot-role">Cloud API + wa.me</span></span>
+            </button>
+            <button class="ob-bot-item" type="button" data-bot="leads" data-accent="indigo">
+              <span class="ob-bot-ava">LH</span>
+              <span class="ob-bot-meta"><span class="ob-bot-name">Lead Hunter</span><span class="ob-bot-role">Qualify &amp; outreach</span></span>
+            </button>
+            <button class="ob-bot-item" type="button" data-bot="site" data-accent="amber">
+              <span class="ob-bot-ava">SB</span>
+              <span class="ob-bot-meta"><span class="ob-bot-name">Site Builder</span><span class="ob-bot-role">Publish /s/ pages</span></span>
+            </button>
+          </aside>
+
+          <!-- Center chat thread -->
+          <section class="ob-shell-main" aria-label="Active bot conversation">
+            <div class="ob-thread-head">
+              <div>
+                <strong id="demoBotTitle" style="font-size:15px;">Chief</strong>
+                <span id="demoBotSub" style="display:block;font-size:12.5px;color:var(--ob-text-3);">Coordinator · Routes tasks and manages schedules</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <label for="demoModelSelect" style="font-size:11.5px;color:var(--ob-text-3);">Model:</label>
+                <select class="ob-model-select" id="demoModelSelect" aria-label="Per-bot model selector">
+                  <option value="Fast · Balanced">Fast · Balanced</option>
+                  <option value="Deep · Reasoning">Deep · Reasoning</option>
+                  <option value="Free · BYOK OpenRouter">Free · BYOK OpenRouter</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="ob-messages" id="demoMessages" style="max-height:460px;" aria-live="polite"></div>
+
+            <div class="demo-chips" id="demoChips" aria-label="Quick prompts"></div>
+
+            <form class="demo-compose" id="demoForm">
+              <input id="demoInput" type="text" placeholder="Message Chief or type a schedule (e.g. Every weekday at 9 AM IST...)" autocomplete="off">
+              <button class="ob-btn ob-btn-primary ob-btn-sm" type="submit">Send</button>
+            </form>
+          </section>
+
+          <!-- Right inspector: Schedules + Per-Bot Memory -->
+          <aside class="demo-side" aria-label="Schedules and per-bot memory">
+            <div class="demo-panel">
+              <h3><span>One-Sentence Schedules</span><span class="ob-badge cyan" id="schedCount">2</span></h3>
+              <div id="schedList"></div>
+              <form class="sched-form" id="schedForm">
+                <input id="schedInput" type="text" placeholder="e.g. Every Mon 9 AM IST send lead report">
+                <button class="ob-btn ob-btn-indigo ob-btn-sm" type="submit">+ Add Schedule</button>
+              </form>
+            </div>
+
+            <div class="demo-panel">
+              <h3><span>Per-Bot Memory</span><span class="ob-badge" id="memBotTag">Chief</span></h3>
+              <div id="memList"></div>
+              <form class="sched-form" id="memForm">
+                <input id="memInput" type="text" placeholder="Add a durable rule for this bot...">
+                <button class="ob-btn ob-btn-ghost ob-btn-sm" type="submit">+ Save Fact</button>
+              </form>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="demo-banner">
+        <div>
+          <strong style="display:block;font-size:16px;">Ready to connect your real WhatsApp Business &amp; UPI billing?</strong>
+          <span style="font-size:13.5px;color:var(--ob-text-2);">Launch your Mumbai-hosted OrboBot workspace free with {{TRIAL_CREDITS}} managed credits or Free BYOK OpenRouter.</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="ob-btn ob-btn-primary" href="/start#signup">Launch Free Workspace →</a>
+          <a class="ob-btn ob-btn-ghost" href="/pricing">Compare Plans</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ob-footer">
+    <div class="ob-wrap ob-footer-row">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <a class="ob-brand" href="/"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="obg" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#818CF8"/></linearGradient></defs><rect x="2" y="2" width="32" height="32" rx="9" fill="#111215" stroke="url(#obg)" stroke-width="1.8"/><circle cx="18" cy="18" r="7.5" stroke="url(#obg)" stroke-width="1.8"/><circle cx="18" cy="18" r="3" fill="#22D3EE"/><circle cx="25.5" cy="10.5" r="2.2" fill="#25CD82"/></svg><span>OrboBot</span></a>
+        <span class="ob-small">© 2026 OrboBot · Mumbai (bom1)</span>
+      </div>
+      <nav class="ob-footer-links">
+        <a href="/">Home</a>
+        <a href="/solutions">Solutions</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/start">Sign in</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+<script src="/demo.js" type="module"></script>
+</body>
+</html>

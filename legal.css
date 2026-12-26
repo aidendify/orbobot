@@ -1,10 +1,10 @@
 /* Privacy, Terms, Delete data and Checkout pages. Dark editorial theme (Dec 2026): these pages load /landing.css for the
    shared nav, footer, buttons and eyebrows, and body.lx maps the /theme.css tokens below to the same near-black + warm orange palette. */
-.lx{--ai-bg:#050811;--ai-surface:#0D1426;--ai-surface-2:#131C33;--ai-line:rgba(255,255,255,.08);--ai-line-strong:rgba(255,255,255,.14);
-  --ai-ink:#F8FAFC;--ai-ink-2:#94A3B8;--ai-ink-3:#64748B;--ai-primary:#06B6D4;--ai-primary-hover:#0891B2;--ai-primary-ink:#050811;
-  --ai-primary-soft:rgba(6,182,212,.10);--ai-primary-text:#22D3EE;--ai-success:#34D399;--ai-success-soft:rgba(52,211,153,.12);
+.lx{--ai-bg:#040405;--ai-surface:#111215;--ai-surface-2:#161617;--ai-line:rgba(255,255,255,.11);--ai-line-strong:rgba(255,255,255,.14);
+  --ai-ink:#F4F4F6;--ai-ink-2:#9CA3AF;--ai-ink-3:#64748B;--ai-primary:#06B6D4;--ai-primary-hover:#0891B2;--ai-primary-ink:#040405;
+  --ai-primary-soft:rgba(6,182,212,.10);--ai-primary-text:#22D3EE;--ai-success:#25CD82;--ai-success-soft:rgba(37,205,130,.12);
   --ai-warn:#FBBF24;--ai-warn-soft:rgba(251,191,36,.10);--ai-danger:#F87171;--ai-danger-soft:rgba(248,113,113,.12);
-  --ai-grad:linear-gradient(120deg,#06B6D4,#0891B2);--ai-grad-text:linear-gradient(100deg,#F8FAFC,#F8FAFC);
+  --ai-grad:linear-gradient(120deg,#06B6D4,#0891B2);--ai-grad-text:linear-gradient(100deg,#F4F4F6,#F4F4F6);
   --ai-shadow:0 30px 80px -40px rgba(0,0,0,.9);--ai-shadow-sm:none;--ai-glow:0 0 0 1px rgba(6,182,212,.35),0 30px 90px -40px rgba(6,182,212,.5);--ai-ring:0 0 0 4px rgba(6,182,212,.12);
   --ai-font:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;--ai-display:Geist,Inter,"Segoe UI",system-ui,sans-serif;color-scheme:dark}
 .lx .lg-doc a,.lx .co a{color:var(--ai-primary-text)}
@@ -23,7 +23,7 @@
 .lx .co-card{background:var(--card);border-radius:18px}
 .lx .co-card:hover,.lx .co-card.pop{border-color:rgba(6,182,212,.45)}
 .lx .co-btn{border-radius:999px}
-.lx .co-btn.pri{background:#fff;color:#050811}
+.lx .co-btn.pri{background:#fff;color:#040405}
 .lx .co-in{background:var(--bg2);border-radius:12px}
 .lx .co-pay{background:var(--card);border-radius:20px}
 .lx .lg-glow{height:520px}

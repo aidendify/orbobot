@@ -135,7 +135,7 @@ async function serve(req, res) {
       return send(res, 200, await fs.readFile(path.join(dir, 'website.html')), 'text/html; charset=utf-8');
     }
     {
-      const PAGE = { '/checkout': 'checkout.html', '/privacy': 'privacy.html', '/terms': 'terms.html', '/data-deletion': 'data-deletion.html' }[url.pathname.replace(/\.html$/, '').replace(/\/$/, '')];
+      const PAGE = { '/demo': 'demo.html', '/solutions': 'solutions.html', '/checkout': 'checkout.html', '/privacy': 'privacy.html', '/terms': 'terms.html', '/data-deletion': 'data-deletion.html' }[url.pathname.replace(/\.html$/, '').replace(/\/$/, '')];
       if (req.method === 'GET' && PAGE) return send(res, 200, applyPriceTokens(await fs.readFile(path.join(dir, PAGE), 'utf8')), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/chief-guard.js') {
@@ -147,7 +147,7 @@ async function serve(req, res) {
     if (req.method === 'GET' && url.pathname === '/agent-catalog.js') { // the saved-agent template rules shared by the page and the server
       return send(res, 200, await fs.readFile(path.join(dir, 'lib', 'agent-catalog.js')), 'text/javascript; charset=utf-8');
     }
-    if (req.method === 'GET' && /^\/(favicon\.ico|favicon\.svg|favicon-(16x16|32x32|48x48)\.png|apple-touch-icon\.png|icon-(192|512|maskable-512)\.png|site\.webmanifest|og-image\.png|aidentify-logo-horizontal-on-(dark|light)\.svg|aidentify-mark\.svg)$/.test(url.pathname)) { // brand kit at the site root (Dec 15)
+    if (req.method === 'GET' && /^\/(favicon\.ico|favicon\.svg|favicon-(16x16|32x32|48x48)\.png|apple-touch-icon\.png|icon-(192|512|maskable-512)\.png|site\.webmanifest|og-image\.png|(?:aidentify|orbobot)-logo-horizontal-on-(dark|light)\.svg|(?:aidentify|orbobot)-mark\.svg)$/.test(url.pathname)) { // brand kit at the site root (Dec 15)
       const f = path.join(dir, 'site-root', path.basename(url.pathname));
       const type = f.endsWith('.ico') ? 'image/x-icon' : f.endsWith('.svg') ? 'image/svg+xml; charset=utf-8' : f.endsWith('.webmanifest') ? 'application/manifest+json; charset=utf-8' : 'image/png';
       return send(res, 200, await fs.readFile(f), type);
@@ -155,10 +155,10 @@ async function serve(req, res) {
     if (req.method === 'GET' && url.pathname === '/brand/og-image.png') {
       return send(res, 200, await fs.readFile(path.join(dir, 'brand', 'og-image.png')), 'image/png');
     }
-    if (req.method === 'GET' && (url.pathname === '/brand/aidentify-logo.svg' || url.pathname === '/brand/orbobot-mark-small.svg')) {
+    if (req.method === 'GET' && (url.pathname === '/brand/aidentify-logo.svg' || url.pathname === '/brand/orbobot-logo.svg' || url.pathname === '/brand/orbobot-mark-small.svg')) {
       return send(res, 200, await fs.readFile(path.join(dir, 'brand', path.basename(url.pathname))), 'image/svg+xml; charset=utf-8');
     }
-    if (req.method === 'GET' && ['/theme.css', '/dashboard-theme.css', '/app-theme.css', '/clinic-theme.css', '/legal.css', '/website.css', '/website.js', '/checkout.js', '/home.css', '/home.js', '/landing.css', '/auth-theme.css'].includes(url.pathname)) {
+    if (req.method === 'GET' && ['/theme.css', '/dashboard-theme.css', '/app-theme.css', '/clinic-theme.css', '/legal.css', '/website.css', '/website.js', '/checkout.js', '/home.css', '/home.js', '/landing.css', '/auth-theme.css', '/orbobot-ui.css', '/demo.js'].includes(url.pathname)) {
       const file = url.pathname.slice(1);
       return send(res, 200, await fs.readFile(path.join(dir, file)), file.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'text/css; charset=utf-8');
     }
@@ -167,6 +167,9 @@ async function serve(req, res) {
     }
     if (req.method === 'GET' && /^\/assets\/landing\/[a-z0-9-]+\.(?:png|webp)$/.test(url.pathname)) {
       try { return send(res, 200, await fs.readFile(path.join(dir, url.pathname)), url.pathname.endsWith('.webp') ? 'image/webp' : 'image/png'); } catch { /* falls through to 404 */ }
+    }
+    if (req.method === 'GET' && (url.pathname === '/sitemap.xml' || url.pathname === '/robots.txt')) {
+      return send(res, 200, await fs.readFile(path.join(dir, url.pathname.slice(1)), 'utf8'), url.pathname.endsWith('.xml') ? 'application/xml; charset=utf-8' : 'text/plain; charset=utf-8');
     }
     if (req.method === 'GET' && url.pathname === '/board.html') { // groups + task boards (shown inside the Groups tab)
       return send(res, 200, await fs.readFile(path.join(dir, 'board.html')), 'text/html; charset=utf-8');

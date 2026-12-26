@@ -2,12 +2,12 @@
 import fs from 'node:fs';
 import { applyPriceTokens } from '../lib/pricing.js';
 const OUT = 'public';
-const PAGES = ['index.html', 'home.html', 'setup.html', 'settings.html', 'board.html', 'clinic.html', 'pricing.html', 'website.html', 'checkout.html', 'privacy.html', 'terms.html', 'data-deletion.html'];
-const ASSETS = ['landing.css', 'auth-theme.css', 'clinic-theme.css', 'dashboard-theme.css', 'app-theme.css', 'home.css', 'home.js', 'theme.css', 'pricing.js', 'website.css', 'website.js', 'legal.css', 'checkout.js'];
+const PAGES = ['index.html', 'home.html', 'setup.html', 'settings.html', 'board.html', 'clinic.html', 'pricing.html', 'website.html', 'checkout.html', 'demo.html', 'solutions.html', 'privacy.html', 'terms.html', 'data-deletion.html'];
+const ASSETS = ['landing.css', 'auth-theme.css', 'clinic-theme.css', 'dashboard-theme.css', 'app-theme.css', 'home.css', 'home.js', 'theme.css', 'pricing.js', 'website.css', 'website.js', 'legal.css', 'checkout.js', 'orbobot-ui.css', 'demo.js'];
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 for (const p of PAGES) {
-  const body = ['pricing.html', 'home.html', 'terms.html', 'privacy.html', 'checkout.html', 'data-deletion.html'].includes(p) ? applyPriceTokens(fs.readFileSync(p, 'utf8')) : fs.readFileSync(p);
+  const body = ['pricing.html', 'home.html', 'terms.html', 'privacy.html', 'checkout.html', 'data-deletion.html', 'demo.html', 'solutions.html'].includes(p) ? applyPriceTokens(fs.readFileSync(p, 'utf8')) : fs.readFileSync(p);
   fs.writeFileSync(`${OUT}/${p}`, body);
 }
 for (const p of ASSETS) {
@@ -16,7 +16,8 @@ for (const p of ASSETS) {
 }
 // Brand icons, manifest and OG image (Dec 15 brand kit) are served from the site root: favicon.ico, favicon.svg, site.webmanifest, og-image.png and the rest of site-root/
 for (const f of fs.readdirSync('site-root')) fs.copyFileSync('site-root/' + f, OUT + '/' + f);
-fs.copyFileSync('404.html', `${OUT}/404.html`); // Vercel serves it for any unknown path (QA 12 Dec, L2)
+fs.copyFileSync('404.html', `${OUT}/404.html`);
+for (const seo of ['sitemap.xml', 'robots.txt']) if (fs.existsSync(seo)) fs.copyFileSync(seo, `${OUT}/${seo}`); // Vercel serves it for any unknown path (QA 12 Dec, L2)
 fs.copyFileSync('lib/chief-guard.js', `${OUT}/chief-guard.js`);
 fs.copyFileSync('lib/onboarding-rules.js', `${OUT}/onboarding-rules.js`);
 fs.copyFileSync('lib/agent-catalog.js', `${OUT}/agent-catalog.js`);

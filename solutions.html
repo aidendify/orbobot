@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solutions &amp; AI Bot Workflows · OrboBot</title>
+<meta name="description" content="Explore how clinics, salons, agencies, local SMBs, solo founders, and real estate teams run WhatsApp Business follow-ups, booking capture, /s/ landing pages, and daily summaries with OrboBot.">
+<meta property="og:site_name" content="OrboBot">
+<meta property="og:title" content="Solutions &amp; AI Bot Workflows · OrboBot">
+<meta property="og:description" content="Filterable directory of real-world AI bot crew workflows for clinics, salons, agencies, SMBs, founders, and real estate.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://orbobot-ai.vercel.app/solutions">
+<meta property="og:image" content="https://orbobot-ai.vercel.app/og-image.png">
+<link rel="canonical" href="https://orbobot-ai.vercel.app/solutions">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#040405">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/orbobot-ui.css">
+<style>
+  .sol-filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0 28px; }
+  .sol-pill {
+    padding: 8px 14px; border-radius: 999px; border: 1px solid var(--ob-border);
+    background: var(--ob-surface); color: var(--ob-text-2); font-size: 13.5px; font-weight: 500; cursor: pointer;
+    transition: border-color .15s, background .15s, color .15s;
+  }
+  .sol-pill:hover { border-color: var(--ob-border-strong); color: var(--ob-text); }
+  .sol-pill.active { background: var(--ob-cyan-soft); border-color: rgba(34,211,238,.45); color: var(--ob-cyan); }
+  .sol-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .sol-card { display: flex; flex-direction: column; gap: 12px; }
+  .sol-card.hidden { display: none; }
+  .sol-list { list-style: none; padding: 0; margin: 4px 0 10px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: var(--ob-text-2); flex: 1; }
+  .sol-list li::before { content: "→ "; color: var(--ob-cyan); font-weight: 600; }
+  .sol-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--ob-border); }
+  @media (max-width: 960px) { .sol-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .sol-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="ob-body">
+<div class="ob-ambient" aria-hidden="true"></div>
+<div class="ob-page">
+  <header class="ob-nav-bar">
+    <div class="ob-wrap ob-nav-inner">
+      <a class="ob-brand" href="/"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="obg" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#818CF8"/></linearGradient></defs><rect x="2" y="2" width="32" height="32" rx="9" fill="#111215" stroke="url(#obg)" stroke-width="1.8"/><circle cx="18" cy="18" r="7.5" stroke="url(#obg)" stroke-width="1.8"/><circle cx="18" cy="18" r="3" fill="#22D3EE"/><circle cx="25.5" cy="10.5" r="2.2" fill="#25CD82"/></svg><span>OrboBot</span><span class="ob-brand-tag">Solutions</span></a>
+      <nav class="ob-nav-links" aria-label="Main">
+        <a href="/#features">Capabilities</a>
+        <a href="/demo">Interactive Demo</a>
+        <a href="/solutions" class="active">Solutions</a>
+        <a href="/pricing">Pricing</a>
+      </nav>
+      <div class="ob-nav-actions">
+        <a class="ob-btn ob-btn-ghost ob-btn-sm ob-hide-sm" href="/start">Sign in</a>
+        <a class="ob-btn ob-btn-primary ob-btn-sm" href="/start#signup">Launch Free</a>
+        <button class="ob-mobile-toggle" id="obMenuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <nav class="ob-mobile-drawer" id="obMobileDrawer">
+      <a href="/">Home</a>
+      <a href="/demo">Interactive Demo</a>
+      <a href="/solutions" class="active">Solutions</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/start">Sign in</a>
+      <a href="/start#signup">Launch Free Workspace</a>
+    </nav>
+  </header>
+
+  <main class="ob-section">
+    <div class="ob-wrap">
+      <span class="ob-eyebrow"><span class="ob-dot-live"></span> Playbooks built for fast revenue</span>
+      <h1 class="ob-h1" style="margin-top:14px;">AI bot workflows for <span class="grad">every operator.</span></h1>
+      <p class="ob-lead">Pick your vertical to see the exact WhatsApp Business follow-ups, booking capture pages, inline approvals, and daily schedules OrboBot runs out of the box.</p>
+
+      <div class="sol-filters" role="tablist" aria-label="Filter solutions by industry">
+        <button class="sol-pill active" type="button" data-cat="all">All Workflows</button>
+        <button class="sol-pill" type="button" data-cat="clinics">Clinics &amp; Dental</button>
+        <button class="sol-pill" type="button" data-cat="salons">Salons &amp; Wellness</button>
+        <button class="sol-pill" type="button" data-cat="agencies">Agencies</button>
+        <button class="sol-pill" type="button" data-cat="smbs">Local SMBs</button>
+        <button class="sol-pill" type="button" data-cat="founders">Solo Founders</button>
+        <button class="sol-pill" type="button" data-cat="realestate">Real Estate</button>
+      </div>
+
+      <div class="sol-grid" id="solGrid">
+        <article class="ob-card sol-card" data-cat="clinics">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span class="ob-badge cyan">Clinics &amp; Dental</span><span class="ob-badge emerald">Cloud API</span></div>
+          <h2 class="ob-h3">Patient Inquiry &amp; Slot Capture</h2>
+          <ul class="sol-list">
+            <li>Instant WhatsApp Business replies to treatment &amp; fee questions</li>
+            <li>Publishes a mobile booking page at /s/your-clinic in 60 seconds</li>
+            <li>Inline approval cards before sending appointment reminders</li>
+            <li>9 AM IST daily summary of unconfirmed bookings &amp; follow-ups</li>
+          </ul>
+          <div class="sol-foot">
+            <a class="ob-btn ob-btn-ghost ob-btn-sm" href="/demo">Try in Sandbox</a>
+            <a class="ob-btn ob-btn-primary ob-btn-sm" href="/start#signup">Deploy →</a>
+          </div>
+        </article>
+
+        <article class="ob-card sol-card" data-cat="salons">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span class="ob-badge indigo">Salons &amp; Wellness</span><span class="ob-badge emerald">wa.me Ready</span></div>
+          <h2 class="ob-h3">Repeat Bookings &amp; Weekend Offers</h2>
+          <ul class="sol-list">
+            <li>Captures Instagram &amp; WhatsApp DMs into one structured lead board</li>
+            <li>Drafts personalized weekend slot promos for operator approval</li>
+            <li>Built-in /s/ menu &amp; service showcase page with zero hosting setup</li>
+            <li>Automated 30-day revisit reminders on a one-sentence schedule</li>
+          </ul>
+          <div class="sol-foot">
+            <a class="ob-btn ob-btn-ghost ob-btn-sm" href="/demo">Try in Sandbox</a>
+            <a class="ob-btn ob-btn-primary ob-btn-sm" href="/start#signup">Deploy →</a>
+          </div>
+        </article>
+
+        <article class="ob-card sol-card" data-cat="agencies">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span class="ob-badge cyan">Agencies</span><span class="ob-badge indigo">Multi-Tenant</span></div>
+          <h2 class="ob-h3">Client Lead Ops &amp; White-Label Pages</h2>
+          <ul class="sol-list">
+            <li>Isolated workspaces per client with strict database tenancy</li>
+            <li>Spin up campaign landing pages at /s/client-slug in one prompt</li>
+            <li>Per-bot model picker: mix Free BYOK OpenRouter and managed tiers</li>
+            <li>Weekly client performance digest scheduled every Friday at 5 PM IST</li>
+          </ul>
+          <div class="sol-foot">
+            <a class="ob-btn ob-btn-ghost ob-btn-sm" href="/demo">Try in Sandbox</a>
+            <a class="ob-btn ob-btn-primary ob-btn-sm" href="/pricing#agency">Agency Plan →</a>
+          </div>
+        </article>
+
+        <article class="ob-card sol-card" data-cat="smbs">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span class="ob-badge emerald">Local SMBs</span><span class="ob-badge">UPI Native</span></div>
+          <h2 class="ob-h3">24/7 Quote Follow-Up &amp; Catalog</h2>
+          <ul class="sol-list">
+            <li>Turns missed calls and WhatsApp messages into qualified quotes</li>
+            <li>Human-in-the-loop approval before sending pricing or discounts</li>
+            <li>Simple /s/ catalog page ready to share on WhatsApp &amp; Google Maps</li>
+            <li>Instant INR UPI billing with hard daily AI spend caps</li>
+          </ul>
+          <div class="sol-foot">
+            <a class="ob-btn ob-btn-ghost ob-btn-sm" href="/demo">Try in Sandbox</a>
+            <a class="ob-btn ob-btn-primary ob-btn-sm" href="/start#signup">Deploy →</a>
+          </div>
+        </article>
+
+        <article class="ob-card sol-card" data-cat="founders">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span class="ob-badge amber">Solo Founders</span><span class="ob-badge cyan">Free BYOK</span></div>
+          <h2 class="ob-h3">One-Person Distribution &amp; Outreach Crew</h2>
+          <ul class="sol-list">
+            <li>Lead Hunter drafts personalized outreach with zero generic fluff</li>
+            <li>Site Builder ships launch &amp; waitlist pages directly to /s/product</li>
+            <li>Chief runs your morning priority list and pending follow-up queue</li>
+            <li>Run free with your own OpenRouter key or upgrade via UPI anytime</li>
+          </ul>
+          <div class="sol-foot">
+            <a class="ob-btn ob-btn-ghost ob-btn-sm" href="/demo">Try in Sandbox</a>
+            <a class="ob-btn ob-btn-primary ob-btn-sm" href="/start#signup">Start Free →</a>
+          </div>
+        </article>
+
+        <article class="ob-card sol-card" data-cat="realestate">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span class="ob-badge indigo">Real Estate</span><span class="ob-badge emerald">Fast Response</span></div>
+          <h2 class="ob-h3">Site Visit Qualification &amp; Follow-Ups</h2>
+          <ul class="sol-list">
+            <li>Qualifies buyer budget, locality, and timeline over WhatsApp</li>
+            <li>Publishes property showcase pages at /s/project-name in minutes</li>
+            <li>Inline approval cards for site-visit confirmations and brochure links</li>
+            <li>Evening 8 PM IST summary of hot prospects ready for a call</li>
+          </ul>
+          <div class="sol-foot">
+            <a class="ob-btn ob-btn-ghost ob-btn-sm" href="/demo">Try in Sandbox</a>
+            <a class="ob-btn ob-btn-primary ob-btn-sm" href="/start#signup">Deploy →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ob-footer">
+    <div class="ob-wrap ob-footer-row">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <a class="ob-brand" href="/"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="obg" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#818CF8"/></linearGradient></defs><rect x="2" y="2" width="32" height="32" rx="9" fill="#111215" stroke="url(#obg)" stroke-width="1.8"/><circle cx="18" cy="18" r="7.5" stroke="url(#obg)" stroke-width="1.8"/><circle cx="18" cy="18" r="3" fill="#22D3EE"/><circle cx="25.5" cy="10.5" r="2.2" fill="#25CD82"/></svg><span>OrboBot</span></a>
+        <span class="ob-small">© 2026 OrboBot · Mumbai (bom1)</span>
+      </div>
+      <nav class="ob-footer-links">
+        <a href="/">Home</a>
+        <a href="/demo">Demo</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/start">Sign in</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+<script>
+(function(){
+  var btn = document.getElementById('obMenuBtn'), drawer = document.getElementById('obMobileDrawer');
+  if (btn && drawer) btn.addEventListener('click', function(){ var o = drawer.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); });
+  var pills = Array.from(document.querySelectorAll('.sol-pill'));
+  var cards = Array.from(document.querySelectorAll('.sol-card'));
+  pills.forEach(function(p){
+    p.addEventListener('click', function(){
+      var cat = p.dataset.cat;
+      pills.forEach(function(x){ x.classList.toggle('active', x === p); });
+      cards.forEach(function(c){ c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
