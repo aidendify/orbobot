@@ -363,5 +363,11 @@ html:root .team-card.ai-card b,html:root .team-card.ai-card span,html:root .team
   html:root .team-card.ai-card img { top: 50%; transform: translateY(-50%); width: 60px; height: 60px; }
   html:root .team-card.ai-card span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.4; }
   html:root .main { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
-  html:root .chat-fab.bot { right: 12px; bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
+  /* The floating Chief button would sit on top of cards while scrolling, so on phones Chief moves into the top bar. */
+  html:root .chat-fab.bot { display: none; }
+  html:root .main { padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
 }
+
+html:root .chief-top { display: none; align-items: center; gap: 6px; min-height: 40px; padding: 4px 12px 4px 5px; border-radius: 999px; border: 1px solid var(--d-line, #2a2b30); background: #FFFFFF; color: #040405; font-weight: 650; font-size: 13px; cursor: pointer; }
+html:root .chief-top .mascot-head { width: 28px; height: 28px; border-radius: 50%; display: block; }
+@media (max-width: 480px) { html:root .top-r .chief-top { display: inline-flex; } }

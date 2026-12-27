@@ -3312,6 +3312,7 @@ function botSwitch() {
   const who = meUser || {}, name = R.clean(who.name || '') || state.biz || 'You', email = who.email || state.account || '';
   const ini = (name.match(/\p{L}/u) || ['A'])[0].toUpperCase(), dark = document.documentElement.dataset.theme === 'dark';
   return `<div class="top-r"><button class="bot-sw${botMode ? ' on' : ''}" type="button" data-act="bot-mode" aria-pressed="${botMode ? 'true' : 'false'}" aria-label="${botMode ? 'Back to the Dashboard' : 'Open Bot Mode'}">${botMode ? '<span class="back" aria-hidden="true">←</span>Dashboard' : '<i></i>Bot Mode'}</button>
+    <button class="chief-top" type="button" data-act="chief-mini" aria-controls="chiefMini" aria-label="Chat with Chief">${chiefHead(26)}<span>Chief</span></button>
     <button class="avatar-btn" type="button" data-act="me-menu" aria-haspopup="menu" aria-expanded="${meOpen ? 'true' : 'false'}" aria-label="Your profile and settings">${esc(ini)}</button>
     ${meOpen ? `<div class="me-menu" role="menu"><div class="me-id"><b>${esc(name)}</b><span>${esc(email)}</span></div>
       <button role="menuitem" type="button" data-act="theme-toggle">${dark ? 'Light mode' : 'Dark mode'}</button>
