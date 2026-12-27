@@ -12,6 +12,7 @@ export function isAppHost(hostHeader, env = {}) {
   const app = new Set([env.APP_URL, env.VERCEL_URL, env.VERCEL_BRANCH_URL, env.VERCEL_PROJECT_PRODUCTION_URL, env.PLATFORM_DOMAIN, env.SITES_DOMAIN].map(hostOfUrl).filter(Boolean));
   for (const x of String(env.APP_HOSTS || '').split(',')) if (x.trim()) app.add(clean(x));
   if (app.has(h)) return true;
+  if (h === 'phanindramalladi.online' || h === 'www.phanindramalladi.online') return true; // OrboBot lead-capture funnel domain
   if (h.endsWith('.vercel.app')) {
     // this project's deployment and branch URLs start with the project name (e.g. orbobot-git-main-…)
     const prod = hostOfUrl(env.VERCEL_PROJECT_PRODUCTION_URL || env.VERCEL_URL);
@@ -30,8 +31,18 @@ export function siteHostRewrite(hostHeader, pathname, env = {}) {
   return '/api/site-host' + (seg ? '/' + (/^[a-z0-9-]{1,40}$/.test(seg) ? seg : 'x--not-found') : '');
 }
 
+// The funnel domain shows the OrboBot lead-capture funnel at its root. Every other host keeps the normal OrboBot home at /.
+export function funnelHostRewrite(hostHeader, pathname) {
+  const h = clean(hostHeader);
+  if (h !== 'phanindramalladi.online' && h !== 'www.phanindramalladi.online') return null;
+  const p = String(pathname || '/');
+  return p === '/' || p === '/index.html' ? '/funnel.html' : null;
+}
+
 export default function middleware(request) {
   const url = new URL(request.url);
+  const funnel = funnelHostRewrite(request.headers.get('host'), url.pathname);
+  if (funnel) return new Response(null, { headers: { 'x-middleware-rewrite': new URL(funnel + url.search, url).toString() } });
   const to = siteHostRewrite(request.headers.get('host'), url.pathname, process.env);
   if (!to) return new Response(null, { headers: { 'x-middleware-next': '1' } });
   // Vercel hands the function the ORIGINAL url, so the target page also travels in a request header (api/index.js reads it)

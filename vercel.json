@@ -16,6 +16,14 @@
       "destination": "/demo.html"
     },
     {
+      "source": "/funnel",
+      "destination": "/funnel.html"
+    },
+    {
+      "source": "/funnel/",
+      "destination": "/funnel.html"
+    },
+    {
       "source": "/solutions",
       "destination": "/solutions.html"
     },

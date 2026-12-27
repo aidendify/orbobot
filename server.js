@@ -98,6 +98,14 @@ async function serve(req, res) {
         return send(res, out.__status || 200, out.__html, 'text/html; charset=utf-8');
       }
     }
+    { // OrboBot lead-capture funnel: /funnel on any host, and / on phanindramalladi.online
+      const { isFunnelHost } = await import('./lib/funnel.js');
+      const p = url.pathname;
+      const funnelRoot = isFunnelHost(hostHeader) && (p === '/' || p === '/index.html');
+      if ((req.method === 'GET' || req.method === 'HEAD') && (funnelRoot || p === '/funnel' || p === '/funnel/' || p === '/funnel.html')) {
+        return send(res, 200, await fs.readFile(path.join(dir, 'funnel.html'), 'utf8'), 'text/html; charset=utf-8');
+      }
+    }
     let homeSectionPath = url.pathname;
     while (homeSectionPath.endsWith('/')) homeSectionPath = homeSectionPath.slice(0, -1);
     if (req.method === 'GET' && ['/why-orbobot', '/benefits', '/how-it-works', '/who-its-for', '/features', '/faq'].includes(homeSectionPath)) {
