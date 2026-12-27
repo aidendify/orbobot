@@ -524,7 +524,9 @@ html:root .team-card.ai-card {
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(148, 163, 184, .16);
   border-radius: 20px;
-  padding: 18px 16px;
+  min-height: 186px;
+  padding: 86px 16px 16px;
+  align-content: start;
   gap: 6px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 18px 40px -26px rgba(0, 0, 0, .92);
   transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease, background .16s ease;
@@ -598,20 +600,3 @@ html:root .appr {
     background: rgba(8, 12, 24, .92);
     border-bottom: 1px solid rgba(148, 163, 184, .14);
   }
-  html:root .brand {
-    gap: 8px;
-    max-width: 142px;
-    overflow: hidden;
-  }
-  html:root .brand > div { min-width: 0; overflow: hidden; }
-  html:root .brand-name { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  html:root .brand span { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  html:root .top-r { gap: 6px; }
-  html:root .chief-top { padding: 4px 10px 4px 4px; font-size: 12.5px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html:root .kpis .tile,
-  html:root .team-card.ai-card,
-  html:root .team-card.ai-card em::after { transition: none !important; transform: none !important; }
-}
