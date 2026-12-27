@@ -371,3 +371,14 @@ html:root .team-card.ai-card b,html:root .team-card.ai-card span,html:root .team
 html:root .chief-top { display: none; align-items: center; gap: 6px; min-height: 40px; padding: 4px 12px 4px 5px; border-radius: 999px; border: 1px solid var(--d-line, #2a2b30); background: #FFFFFF; color: #040405; font-weight: 650; font-size: 13px; cursor: pointer; }
 html:root .chief-top .mascot-head { width: 28px; height: 28px; border-radius: 50%; display: block; }
 @media (max-width: 480px) { html:root .top-r .chief-top { display: inline-flex; } }
+
+/* Dark-glass orb avatars (Dec 27 2026): Chief buttons and logo mark match the obsidian + cyan/indigo/violet landing theme. */
+html:root .chief-top { background: linear-gradient(180deg, rgba(17,26,46,.96), rgba(8,12,24,.96)); color: #E6FBFF; border: 1px solid rgba(34,211,238,.48); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 0 0 1px rgba(99,102,241,.14), 0 0 18px -4px rgba(34,211,238,.45); }
+html:root .chief-top:hover { border-color: rgba(34,211,238,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 22px -4px rgba(99,102,241,.6); }
+html:root .chief-top .mascot-head { width: 26px; height: 26px; }
+html:root .chat-fab.bot { background: linear-gradient(180deg, rgba(17,26,46,.97), rgba(8,12,24,.97)); color: #E6FBFF; border: 1px solid rgba(34,211,238,.48); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 14px 36px -12px rgba(34,211,238,.55), 0 0 0 1px rgba(99,102,241,.16); }
+html:root .chat-fab.bot:hover { border-color: rgba(34,211,238,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 18px 40px -12px rgba(99,102,241,.65); }
+html:root .chat-fab.bot, html:root .chat-fab.bot * { color: #E6FBFF; }
+html:root .brand-logo { border-radius: 9px; box-shadow: 0 0 16px -4px rgba(34,211,238,.45); }
+html:root .nav button .nv-m { border-radius: 50%; }
+html:root .ai-say img, html:root .team-card.ai-card img { filter: drop-shadow(0 8px 14px rgba(34,211,238,.22)) drop-shadow(0 0 10px rgba(168,85,247,.16)); }

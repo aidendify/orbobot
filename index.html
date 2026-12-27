@@ -3851,7 +3851,7 @@ function wpFace(seed,size=40){
   return `<svg class="wp-face" width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15.15" fill="#0c0c0c" stroke="rgba(255,255,255,.16)"/><g transform="translate(4 4)" fill="none" stroke="#f5f5f5" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">${IC[name]||IC.orbit}</g></svg>`;
 }
 const wpSeed=a=>(a.avatar&&a.avatar.seed)||(a.kind+':'+a.id);
-/* Mascot family (assets/mascots): the glossy orange bots. Head crops (webp, 2x) for 32px and up, flat SVG under 32px. */
+/* Avatar family (assets/mascots): dark-glass orb avatars with a cyan-indigo-violet ring (replaced the glossy orange bots on Dec 27 2026). Head crops (webp, 2x) for 32px and up, flat SVG under 32px. */
 const WP_MASC=['chief','front-desk','crm','reviews','social','billing','reports','outreach','website','approvals','skills','base'];
 const WP_MASC_NAME={chief:'Chief','front-desk':'Front Desk',crm:'CRM',reviews:'Reviews',social:'Social',billing:'Billing',reports:'Reports',outreach:'Outreach',website:'Funnel',approvals:'Approvals',skills:'Skills',base:'Helper'};
 const WP_MASC_BY_NAME=[[/chief|orchestrat/,'chief'],[/front ?desk|reception|enquir/,'front-desk'],[/review|referral|reputation/,'reviews'],[/social|instagram|content/,'social'],[/billing|invoice|payment/,'billing'],[/insight|report|weekly|analytic/,'reports'],[/outreach|whatsapp|campaign|email/,'outreach'],[/website|\bsite\b|web ?page/,'website'],[/approval/,'approvals'],[/follow|recall|retention|crm|\blead|nudge|client/,'crm']];
@@ -3864,7 +3864,7 @@ function wpMascotId(a){
 }
 function wpMasc(id,size=40){
   if(!WP_MASC.includes(id))id='base';
-  const flat=size<32,src=flat?'/assets/mascots/flat/'+id+'.svg?v=20261212':'/assets/mascots/'+id+'-'+(size>56?176:112)+'.webp?v=20261212';
+  const flat=size<32,src=flat?'/assets/mascots/flat/'+id+'.svg?v=20261227':'/assets/mascots/'+id+'-'+(size>56?176:112)+'.webp?v=20261227';
   return '<img class="wp-face wp-masc'+(flat?' wp-flat':'')+'" src="'+src+'" width="'+size+'" height="'+size+'" alt="" loading="lazy" decoding="async">';
 }
 function wpAva(a,size=40){

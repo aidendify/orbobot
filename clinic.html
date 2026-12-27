@@ -738,8 +738,8 @@ function setView(v) {
 }
 function linkPack() { return entryPack(); }
 let miniOpen = false;
-const MV = '?v=20261212';
-const NAV_MASCOT = { dash: 'chief', website: 'website', front: 'front-desk', crm: 'crm', outreach: 'outreach', social: 'social', billing: 'billing', approvals: 'approvals', skills: 'skills' };
+const MV = '?v=20261227'; // dark-glass orb avatars (Dec 27 2026) replaced the orange cartoon bots
+const NAV_MASCOT = { dash: 'dashboard', website: 'website', front: 'front-desk', crm: 'crm', outreach: 'outreach', social: 'social', billing: 'billing', approvals: 'approvals', skills: 'skills', guide: 'guide', settings: 'settings' };
 const NAV_ICON = { guide: '<svg class="nv-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/></svg>', settings: '<svg class="nv-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>' };
 const navMark = (id) => NAV_MASCOT[id] ? `<img class="nv-m" src="/assets/mascots/flat/${NAV_MASCOT[id]}.svg${MV}" width="24" height="24" alt="" decoding="async">` : (NAV_ICON[id] || '<span class="nv-i"></span>');
 const chiefHead = (px) => `<img class="mascot-head" src="/assets/mascots/chief-112.webp${MV}" width="${px}" height="${px}" alt="" decoding="async">`;
