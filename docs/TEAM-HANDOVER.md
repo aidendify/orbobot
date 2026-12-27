@@ -1,9 +1,9 @@
-# AaaS: team handover plan
+# OrboBot: team handover plan
 
-For the LangGraph and AI/full-stack engineers taking over AaaS (Agents as a Service).
-Repo: `github.com/aidendify/AaaS` (**private, proprietary, all rights reserved** from v1.6.0). Written 19 Oct 2026 (IST).
+For the LangGraph and AI/full-stack engineers taking over OrboBot (Agents as a Service).
+Repo: `github.com/aidendify/orbobot` (**private, proprietary, all rights reserved** from v1.6.0). Written 19 Oct 2026 (IST).
 Read this first, then `HANDOFF.md`, `CHANGELOG.md`, `docs/STAGING.md`, `docs/HOSTED-AI.md`, `docs/API-LEADS.md`, `SECURITY.md`, `test/e2e/REPORT.md`.
-The roadmap in section 5 comes from the GoHighLevel comparison report (`ghl-vs-aidentify.md`, kept on the owner's box at `/workspace/research/`, not in the repo; ask Phanindra for a copy).
+The roadmap in section 5 comes from the GoHighLevel comparison report (`ghl-vs-orbobot.md`, kept on the owner's box at `/workspace/research/`, not in the repo; ask Phanindra for a copy).
 
 > **No secret values are in this document.** Secrets are referred to only by name and location. See section 2 for how they're handed over.
 
@@ -11,7 +11,7 @@ The roadmap in section 5 comes from the GoHighLevel comparison report (`ghl-vs-a
 
 ## 1. One-page overview
 
-**What it is.** AaaS is an AI-agent workspace for businesses. You sign up, describe your business, and a **Chief of Staff** assistant sets up a team of agents: lead replies, follow-ups, quote tracking, social posts, research, a CRM agent and a real browser agent. **Anything that sends, posts, publishes, pays or signs in waits for a human approval.** It runs as a web app (and a Slack bot for the owner).
+**What it is.** OrboBot is an AI-agent workspace for businesses. You sign up, describe your business, and a **Chief of Staff** assistant sets up a team of agents: lead replies, follow-ups, quote tracking, social posts, research, a CRM agent and a real browser agent. **Anything that sends, posts, publishes, pays or signs in waits for a human approval.** It runs as a web app (and a Slack bot for the owner).
 
 **Two ways we sell it (inspired by GoHighLevel, where Phanindra ran a white-label agency):**
 
@@ -30,15 +30,15 @@ The roadmap in section 5 comes from the GoHighLevel comparison report (`ghl-vs-a
 
 ## 2. Access and accounts checklist
 
-Phanindra (owner) grants all of these. **Secrets move only through Vercel team access and a shared password manager (1Password/Bitwarden vault "AIdentify")**, never Slack, email, chat or git.
+Phanindra (owner) grants all of these. **Secrets move only through Vercel team access and a shared password manager (1Password/Bitwarden vault "OrboBot")**, never Slack, email, chat or git.
 
 | # | Account | What it's for | Access needed | Status |
 |---|---|---|---|---|
-| 1 | **GitHub org `aidendify`**, repo `AaaS` | Code, releases, CI (GitHub Actions) | Write for engineers, admin for 1 lead | Live |
-| 2 | **Vercel team `aidentify`** (Hobby) | Projects: `aidentify-demo` (prod product), `aidentify` (landing, env `AIDENTIFY_SITE=landing`), `aidentify-staging` (staging) | Member on the team | Live. GitHub is **not linked** to Vercel; deploys are CLI only |
+| 1 | **GitHub org `aidendify`**, repo `OrboBot` | Code, releases, CI (GitHub Actions) | Write for engineers, admin for 1 lead | Live |
+| 2 | **Vercel team `orbobot`** (Hobby) | Projects: `orbobot-demo` (prod product), `orbobot` (landing, env `ORBOBOT_SITE=landing`), `orbobot-staging` (staging) | Member on the team | Live. GitHub is **not linked** to Vercel; deploys are CLI only |
 | 3 | **Neon** Postgres (ap-southeast-1, Singapore) | Data. Schema `demo` = prod, schema `staging` = staging | Project member | Live |
 | 4 | **OpenRouter** | Shared platform AI key, model `deepseek/deepseek-v4-flash` on hosted | Org member or a new team key | Live, in-app $10 soft cap |
-| 5 | **Slack workspace "AIDENTIFY"**, bot `agentsfactory` | Owner's Slack bot (Socket Mode) | Workspace member + app collaborator | Runs on the owner's box only |
+| 5 | **Slack workspace "ORBOBOT"**, bot `agentsfactory` | Owner's Slack bot (Socket Mode) | Workspace member + app collaborator | Runs on the owner's box only |
 | 6 | **Composio** | Managed OAuth for ~35 connected apps | Team member | Key exists, Test buttons not verified on a real account |
 | 7 | **Razorpay** | Shelved (no GSTIN): early customers invoiced manually | none | **Shelved** |
 | 8 | **Google Cloud OAuth client** | "Sign in with Google" | Project editor | **Not live** (hidden on hosted until `GOOGLE_CLIENT_ID/SECRET` are set) |
@@ -48,10 +48,10 @@ Phanindra (owner) grants all of these. **Secrets move only through Vercel team a
 
 | Location | Variable names |
 |---|---|
-| Vercel `aidentify-demo` env (production + preview) | `DATABASE_URL`, `DATABASE_SCHEMA`, `SESSION_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `CRON_SECRET`, `BRAND_NAME`, `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `AI_PROVIDER`, `PLATFORM_AI_BUDGET_USD`, `PLATFORM_AI_DAILY_USD` (+ optional `PLATFORM_AI_STOP_AT`, `PLATFORM_AI_USER_DAILY_CALLS`, `PLATFORM_AI_USER_DAILY_USD`) |
-| Vercel `aidentify-staging` env | Same set plus `AI_MOCK`, `APP_URL` (staging uses its own `SESSION_SECRET`, `CRON_SECRET`, admin password and a $2 budget) |
-| Vercel `aidentify` (landing) | `AIDENTIFY_SITE`, DB vars for the waitlist |
-| Owner's box (chmod 600, not in git) | `/workspace/aaas-run/vercel.env.local` (prod values), `/workspace/aaas-run/staging.env.local` (staging values), `/workspace/aaas-run/vercel-admin.secret` (hosted admin password) |
+| Vercel `orbobot-demo` env (production + preview) | `DATABASE_URL`, `DATABASE_SCHEMA`, `SESSION_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `CRON_SECRET`, `BRAND_NAME`, `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `AI_PROVIDER`, `PLATFORM_AI_BUDGET_USD`, `PLATFORM_AI_DAILY_USD` (+ optional `PLATFORM_AI_STOP_AT`, `PLATFORM_AI_USER_DAILY_CALLS`, `PLATFORM_AI_USER_DAILY_USD`) |
+| Vercel `orbobot-staging` env | Same set plus `AI_MOCK`, `APP_URL` (staging uses its own `SESSION_SECRET`, `CRON_SECRET`, admin password and a $2 budget) |
+| Vercel `orbobot` (landing) | `ORBOBOT_SITE`, DB vars for the waitlist |
+| Owner's box (chmod 600, not in git) | `/workspace/orbobot-run/vercel.env.local` (prod values), `/workspace/orbobot-run/staging.env.local` (staging values), `/workspace/orbobot-run/vercel-admin.secret` (hosted admin password) |
 | Local server `.env` (see `.env.example` for all names) | Slack (`SLACK_BOT_TOKEN`, `SLACK_APP_TOKEN`, `SLACK_SIGNING_SECRET`, `SLACK_OWNER_USER_ID`), `COMPOSIO_API_KEY`, `TAVILY_API_KEY`, `GMAIL_USER`/`GMAIL_APP_PASSWORD`, OAuth client IDs/secrets |
 
 **Handover steps:** (1) owner invites engineers to GitHub, Vercel, Neon, OpenRouter, Slack, Composio; (2) owner copies the box `*.env.local` / `.secret` values into the password-manager vault; (3) **rotate** the secrets that were ever on one person's machine (admin passwords, `CRON_SECRET`, OpenRouter key) once the team has access. Note: rotating `SESSION_SECRET` logs everyone out **and makes stored BYOK keys unreadable** (they're encrypted with a key derived from it), so plan that one as a migration, not a casual rotation.
@@ -68,7 +68,7 @@ Phanindra (owner) grants all of these. **Secrets move only through Vercel team a
 | **v1.4.0** security basics | No default passwords (first-run `/setup` with one-time code), weak passwords refused, remote browser 60-min cap + rate limit + audit, owner-only; SECURITY guide; tests | `lib/remote-browser.js`, `lib/authx.js`, `SECURITY.md`, `test/security.test.mjs`, `test/remote-browser.test.mjs` |
 | **v1.5.0** Postgres/Neon | Hosted mode requires Postgres (Neon or any); retries, pool, compare-and-swap, locks, migrations; `db:migrate-from-file` / `db:export-to-file`; first automated test suite + CI Postgres | `lib/db.js`, `scripts/db-migrate.mjs`, `test/storage.test.mjs`, `test/flows.test.mjs` |
 | **v1.6.0** licence | Proprietary, all rights reserved; contributions by invitation; earlier MIT copies keep MIT for those versions | `LICENSE`, `CONTRIBUTING.md` |
-| **v1.7.0** hosted demo | Live demo on Vercel; waitlist (email required, dedupe by email/WhatsApp, CSV export); landing page at aidentify.vercel.app; shared OpenRouter key with in-app $10 soft cap ($9.50 stop, $2/day pool, 60 calls or $0.50 per user/day); bring-your-own AI key at onboarding (validated, AES-256-GCM, last 4 shown, never falls back to our key); Google/email-code login hidden until configured | `api/index.js`, `vercel.json`, `scripts/vercel-build.mjs`, `.vercelignore`, `waitlist.html`, `lib/waitlist.js`, `lib/aikeys.js`, `lib/usage.js`, `docs/HOSTED-AI.md` |
+| **v1.7.0** hosted demo | Live demo on Vercel; waitlist (email required, dedupe by email/WhatsApp, CSV export); landing page at orbobot-ai.vercel.app; shared OpenRouter key with in-app $10 soft cap ($9.50 stop, $2/day pool, 60 calls or $0.50 per user/day); bring-your-own AI key at onboarding (validated, AES-256-GCM, last 4 shown, never falls back to our key); Google/email-code login hidden until configured | `api/index.js`, `vercel.json`, `scripts/vercel-build.mjs`, `.vercelignore`, `waitlist.html`, `lib/waitlist.js`, `lib/aikeys.js`, `lib/usage.js`, `docs/HOSTED-AI.md` |
 | **v1.7.1** staging tooling | Mock AI provider (`AI_PROVIDER=mock` + `AI_MOCK=on`, free, never falls back to paid AI); one JSON log line per request (route, status, ms, AI calls, cost, hashed user id); admin `/api/admin/metrics` | `lib/llm.js`, `lib/obs.js`, `docs/STAGING.md`, `test/mock-obs.test.mjs` |
 | **v1.8.0** e2e suite | `npm run e2e` scenario suite (agency owner, lead flow, BYOK, outside script) with REPORT.md; fixed 500 on broken JSON; account delete now removes public-link tokens | `test/e2e/run.mjs`, `test/e2e/REPORT.md`, `test/delete-cleanup.test.mjs` |
 | **v1.9.0** fixes + speed | Functions moved to Singapore `sin1` next to Neon (big speed-up); batched DB reads; `/api/kv` reads only the caller's rows; AI time limits with clean `504 ai_timeout`, public pages wait max 8 s; **draft approvals** for accounts with no connected app; business profile at signup used in every AI call; one-off routines (`run_at`, `repeat_every_days`); daily Vercel cron 08:00 IST → `/api/cron/tick`; account delete removes rows and anonymises spend log | `lib/backend.js`, `lib/orchestrator.js`, `vercel.json`, `test/v190.test.mjs`, `test/e2e/bench.mjs` |
@@ -82,9 +82,9 @@ Phanindra (owner) grants all of these. **Secrets move only through Vercel team a
 
 | URL | What |
 |---|---|
-| https://aidentify.vercel.app | Landing page + waitlist (project `aidentify`) |
-| https://aidentify-demo.vercel.app | Live product demo (project `aidentify-demo`, schema `demo`). Health: `/api/health`. Waitlist `/waitlist`, `/early-access` |
-| https://aidentify-staging.vercel.app | Staging (project `aidentify-staging`, schema `staging`, $2 budget, mock AI by default) |
+| https://orbobot-ai.vercel.app | Landing page + waitlist (project `orbobot`) |
+| https://orbobot-demo.vercel.app | Live product demo (project `orbobot-demo`, schema `demo`). Health: `/api/health`. Waitlist `/waitlist`, `/early-access` |
+| https://orbobot-staging.vercel.app | Staging (project `orbobot-staging`, schema `staging`, $2 budget, mock AI by default) |
 
 ### 3.3 Current architecture
 
@@ -111,7 +111,7 @@ flowchart LR
 
 **Data model today:** one key-value table `agentsphere_kv(k, v, ver, …)` with per-user keys: `as_data:<email>` (whole workspace JSON incl. CRM, 2 MB cap), `as_rt:` routines, `as_appr:` approvals, `as_mem:` memory, `as_conn:` encrypted connector tokens, `as_aikey:` BYOK, `as_board:`/`as_groups:`, `as_pub:` public-page events, `as_sys_aipool` spend log. CRM entities (lead, customer, deal with one fixed 8-stage pipeline, task, activity) are defined client-side in `index.html` (`CRM_BP`).
 
-**Local-only pieces that must move to a server (v2.1):** the Slack bot, board worker, every-minute routine ticks, and the Playwright browser / remote browser run only on the owner's box (`server.js`, supervised by `/workspace/aaas-run/supervise.sh`). The box's own server still uses `data/kv.json`. Vercel can't run these.
+**Local-only pieces that must move to a server (v2.1):** the Slack bot, board worker, every-minute routine ticks, and the Playwright browser / remote browser run only on the owner's box (`server.js`, supervised by `/workspace/orbobot-run/supervise.sh`). The box's own server still uses `data/kv.json`. Vercel can't run these.
 
 ---
 
@@ -168,7 +168,7 @@ Effort: **S** ≤ 3 days, **M** 1–2 weeks, **L** 3–5 weeks (for one engineer
 | **v2.3.0** Workflow engine v1 | Workflows that react to CRM events | Triggers (contact created/updated, tag, form, link click, page visit, stage change, won/lost, reply, inbound webhook, schedule, task due); steps (if/else, wait, wait-until-event with timeout, actions: tag, field, stage, task, AI draft, email, WhatsApp template, webhook, call agent, notify owner); **per-action policy: always ask / auto within limits / auto**; JSON graph run by the queue with ordering + idempotency; form-based editor + "describe it in words" generator; API keys per org, outbound webhooks, CORS allow-list | 10 sample workflows run on staging; replaying an event doesn't double-run; a "send" step defaults to approval; wait-until-event resumes after a click; generator turns a plain sentence into a valid workflow | L | v2.1, v2.2 | **LG** (engine on LangGraph, see 5.1) + FS (triggers, API keys, webhooks) |
 | **v2.4.0** Owned channels | Reach contacts directly | 2.4a campaign email via provider (SES Mumbai/Postmark-class), per-org SPF/DKIM/DMARC check, unsubscribe, suppression, warm-up; 2.4b WhatsApp Cloud API via Embedded Signup (client pays Meta), templates, 24 h inbox, opt-in; 2.4c SMS via DLT-ready provider, BYO-DLT (last); unified inbox with AI suggested replies (approval-first) | Domain check UI passes on a test domain; one-click unsubscribe honoured; WhatsApp template sent on staging test number; no message leaves without the configured policy | L (split into 3×M) | v2.3 | FS (channels) + LG (inbox reply agent) |
 | **v2.5.0** Playbooks (snapshots) | Agencies package and resell setups | Export agents + KB/prompts, workflows, pipelines, fields, tags, forms, templates, routines as a versioned JSON bundle (never contacts or secrets); import with dry-run diff, skip/override; share links; protected bundles; push v2 updates to installs; 5 starter playbooks (lead intake, email nurture, webinar follow-up, reviews, re-engagement) | Export → import into fresh org reproduces config; secret scan on bundle finds nothing; update v1→v2 applies diff without losing local edits | M | v2.0, v2.3 | LG (agent/workflow bundles) + FS (format, import) |
-| **v2.6.0** Agency white-label | Path B launch | Agency dashboard (create/suspend clients, load playbooks, usage + margin, audited impersonation); per-agency branding (logo, colours, name, emails, login page); custom domains (Vercel Domains API or Caddy on-demand TLS); per-org usage ledger, wallet top-ups, agency markup per service, GST on both legs (Razorpay Route, verify KYC); agency-level BYOK | Agency creates a client, installs a playbook, client logs in on agency domain with agency branding and never sees "AaaS"; markup shows on client invoice; impersonation logged | L | v2.0, v1.11, v2.5 | FS |
+| **v2.6.0** Agency white-label | Path B launch | Agency dashboard (create/suspend clients, load playbooks, usage + margin, audited impersonation); per-agency branding (logo, colours, name, emails, login page); custom domains (Vercel Domains API or Caddy on-demand TLS); per-org usage ledger, wallet top-ups, agency markup per service, GST on both legs (Razorpay Route, verify KYC); agency-level BYOK | Agency creates a client, installs a playbook, client logs in on agency domain with agency branding and never sees "OrboBot"; markup shows on client invoice; impersonation logged | L | v2.0, v1.11, v2.5 | FS |
 | **v2.7.0** Chief of Staff self-learning | CoS suggests new workflows from results | Mine `events` + outcomes per workflow/step/template/channel; weekly Opportunities digest (Slack/email/WhatsApp); proposals are ready-to-install workflow/playbook diffs, installed only on approval; A/B of follow-up sequences (split by contact hash, minimum sample, stop rule, promote only with approval); cross-tenant learning only from anonymised opt-in aggregates | Digest on staging data names at least one real pattern with numbers; installing a suggestion needs one approval; A/B stops at the stop rule; no tenant data crosses orgs | M then ongoing | v2.2, v2.3 | **LG** |
 | **v2.8.0+** | Extras | Booking calendar + Google Calendar sync; form/survey builder; review requests (extend `/p/r`); public playbook marketplace (we take %); developer API keys/OAuth apps; branded PWA | Per feature | M each | v2.6 | Mixed |
 
@@ -191,7 +191,7 @@ Today `lib/orchestrator.js` is a hand-written Node tool loop (Chief of Staff del
 5. **Non-negotiable in any port:** approval-first semantics, BYOK never falling back to the shared key, platform cost caps enforced per call, per-org isolation, mock AI provider support for free testing.
 
 ### 5.2 Before charging anyone
-Vercel **Hobby is for non-commercial use only**. Before the first paid customer (v1.11 going live), move `aidentify-demo` to **Vercel Pro** (also unlocks more cron runs and longer functions) or to the v2.1 India VPS / a Fly-style host. Verify Vercel's current terms at that time.
+Vercel **Hobby is for non-commercial use only**. Before the first paid customer (v1.11 going live), move `orbobot-demo` to **Vercel Pro** (also unlocks more cron runs and longer functions) or to the v2.1 India VPS / a Fly-style host. Verify Vercel's current terms at that time.
 
 ---
 
@@ -202,7 +202,7 @@ Vercel **Hobby is for non-commercial use only**. Before the first paid customer 
 3. **No destructive git without the owner's OK:** no force-push, history rewrite, `reset --hard` on shared branches, or deleting branches/tags/releases. Ask Phanindra first.
 4. **One step = one release:** its own branch, version bump in `package.json`, plain-language `CHANGELOG.md` entry, GitHub Release with notes.
 5. **Update `HANDOFF.md` every session:** what shipped, what's in progress, what broke and what was fixed.
-6. **Staging before prod, always.** Deploy to `aidentify-staging`, run `npm test` + the e2e suite, then prod. Never deploy to prod from a folder linked to staging or vice versa.
+6. **Staging before prod, always.** Deploy to `orbobot-staging`, run `npm test` + the e2e suite, then prod. Never deploy to prod from a folder linked to staging or vice versa.
 7. **Mock AI first, real AI once:** iterate on mock, finish with one real-AI run, keep real spend per release under ~$1.
 8. **Privacy:** logs never contain emails, IPs, prompts or answers (hashed uid only). Test accounts are `e2e-…@example.com` and are deleted after every run.
 9. **No touching prod data** (schema `demo`) for cleanup or migrations without owner OK and a backup (`npm run db:export-to-file`).
@@ -212,7 +212,7 @@ Vercel **Hobby is for non-commercial use only**. Before the first paid customer 
 ## 7. Stress-testing playbook (how we did it, and what's next)
 
 ### 7.1 Setup
-- **Staging** = Vercel project `aidentify-staging` + Neon schema `staging` + its own `SESSION_SECRET`, `CRON_SECRET`, admin password, and `PLATFORM_AI_BUDGET_USD=2`. Details in `docs/STAGING.md`.
+- **Staging** = Vercel project `orbobot-staging` + Neon schema `staging` + its own `SESSION_SECRET`, `CRON_SECRET`, admin password, and `PLATFORM_AI_BUDGET_USD=2`. Details in `docs/STAGING.md`.
 - **Mock AI** on staging by default: `AI_PROVIDER=mock` and `AI_MOCK=on` (both required). Free, fixed answers (`[mock <hash>] …`), realistic fake token costs so caps and logs still work. Drive tools with `[[mock:tool_name {"json":"input"}]]`. BYOK keys containing `nocredit` → 402, `badkey` → 401. `/api/health` shows `aiMock: true`.
 - **Real AI run:** set `AI_PROVIDER=openrouter` and `AI_MOCK=off` on staging, redeploy, run once, switch back.
 
@@ -221,14 +221,14 @@ Vercel **Hobby is for non-commercial use only**. Before the first paid customer 
 npm ci
 npm test                                   # unit/security/storage/leads tests (node --test test/*.test.mjs), local stand-ins, free
 E2E_CRON_SECRET=… E2E_ADMIN_EMAIL=… E2E_ADMIN_PASSWORD=… \
-  npm run e2e -- --base https://aidentify-staging.vercel.app [--only a,b] [--label "what this run is"]
+  npm run e2e -- --base https://orbobot-staging.vercel.app [--only a,b] [--label "what this run is"]
 node test/e2e/bench.mjs                    # latency bench
 ```
 Results append to `test/e2e/REPORT.md` (pass/fail per check, time, AI calls, shared-key cost).
 
 **Box-only helper scripts (not in the repo), and what to do instead:**
-- `/workspace/aaas-run/stg-sync.sh` copied the worktree (minus `.git`, `.vercel`, `node_modules`, `.env*`, `public`) into a folder linked to `aidentify-staging`, then `npx vercel deploy --prod --yes --scope aidentify` ran from there. **Team equivalent:** a separate checkout linked with `vercel link --project aidentify-staging --scope aidentify`, or better, link GitHub to Vercel and deploy staging from a `staging` branch / CI job.
-- `/workspace/aaas-run/e2e-staging.sh` loaded `staging.env.local` with a small parser (not `source`, because the DB URL contains `&`) into the `E2E_*` env vars and ran the suite. **Team equivalent:** a CI job with GitHub Actions secrets, or a local `.env.staging` loaded by `dotenv` (gitignored).
+- `/workspace/orbobot-run/stg-sync.sh` copied the worktree (minus `.git`, `.vercel`, `node_modules`, `.env*`, `public`) into a folder linked to `orbobot-staging`, then `npx vercel deploy --prod --yes --scope orbobot` ran from there. **Team equivalent:** a separate checkout linked with `vercel link --project orbobot-staging --scope orbobot`, or better, link GitHub to Vercel and deploy staging from a `staging` branch / CI job.
+- `/workspace/orbobot-run/e2e-staging.sh` loaded `staging.env.local` with a small parser (not `source`, because the DB URL contains `&`) into the `E2E_*` env vars and ran the suite. **Team equivalent:** a CI job with GitHub Actions secrets, or a local `.env.staging` loaded by `dotenv` (gitignored).
 
 ### 7.3 Scenarios (all pass on v1.10.0 staging)
 

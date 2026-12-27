@@ -1,9 +1,9 @@
 # Free lead finder playbook (Desk)
 
-Goal: find people who are publicly asking for help AaaS can give, and draft a personal reply for Phanindra to approve. Zero cost: never buy bids, connects, credits or subscriptions. Research and draft only; nothing is sent until he approves it.
+Goal: find people who are publicly asking for help OrboBot can give, and draft a personal reply for Phanindra to approve. Zero cost: never buy bids, connects, credits or subscriptions. Research and draft only; nothing is sent until he approves it.
 
 ## What we sell (match against this)
-AI automation and agents (n8n / Make / Zapier-style workflows, AI agents, chatbots), email deliverability and cold-email setup, self-hosted Docker tool install and configuration, landing pages and small web builds, CRM / lead follow-up automation. Free self-hosted tools on https://aidentify.gumroad.com work as lead magnets (Nudge, OpenPing, FormFirst).
+AI automation and agents (n8n / Make / Zapier-style workflows, AI agents, chatbots), email deliverability and cold-email setup, self-hosted Docker tool install and configuration, landing pages and small web builds, CRM / lead follow-up automation. Free self-hosted tools on https://orbobot.gumroad.com work as lead magnets (Nudge, OpenPing, FormFirst).
 
 ## ICP
 Agency owners (marketing, digital, email, lead-gen agencies), digital/email marketing business owners, small SaaS/indie founders. NOT: home-service/HVAC/van/crew trades. Real estate only when they ask for automation/marketing tooling.

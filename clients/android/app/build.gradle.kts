@@ -3,10 +3,10 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 android {
-    namespace = "com.aidentify.app"
+    namespace = "com.orbobot.app"
     compileSdk = 35
     defaultConfig {
-        applicationId = "com.aidentify.app"
+        applicationId = "com.orbobot.app"
         minSdk = 26
         targetSdk = 35
         versionCode = 2
@@ -14,9 +14,9 @@ android {
     }
     signingConfigs {
         create("release") {
-            storeFile = file(System.getenv("ANDROID_KEYSTORE_FILE") ?: "../aidentify-release.keystore")
+            storeFile = file(System.getenv("ANDROID_KEYSTORE_FILE") ?: "../orbobot-release.keystore")
             storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD") ?: ""
-            keyAlias = System.getenv("ANDROID_KEY_ALIAS") ?: "aidentify"
+            keyAlias = System.getenv("ANDROID_KEY_ALIAS") ?: "orbobot"
             keyPassword = System.getenv("ANDROID_KEY_PASSWORD") ?: ""
         }
     }

@@ -6,7 +6,7 @@ Everything below works on `http://localhost:3000`. When it works there, the same
 ## 1. Start it on your computer
 
 ```bash
-cd AaaS_final/AaaS
+cd OrboBot_final/OrboBot
 npm install                      # once; installs the Linux/Mac/Windows parts for THIS computer
 cp .env.example .env             # once
 ```
@@ -40,7 +40,7 @@ Approvals › Approve. The draft first says "Approving sends this on **WhatsApp*
 Two ways, both work on localhost:
 
 **A. App password (simplest, no Composio):** Google account › Security › turn on 2-Step Verification →
-https://myaccount.google.com/apppasswords → create one called "AIdentify" →
+https://myaccount.google.com/apppasswords → create one called "OrboBot" →
 Settings › Integrations › **Gmail without Composio: use an app password** → Gmail address + the 16 letters → Connect Gmail.
 
 **B. Composio sign-in:** Settings › Integrations › Gmail › Connect. On localhost Composio accepts `http://localhost:3000/...` as the return address.

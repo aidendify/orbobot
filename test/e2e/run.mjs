@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// End-to-end scenario suite for a running AaaS server (staging, or a local copy). Not part of `npm test`.
+// End-to-end scenario suite for a running OrboBot server (staging, or a local copy). Not part of `npm test`.
 //
-//   npm run e2e -- --base https://aidentify-staging.vercel.app [--label "mock AI"] [--only a,b] [--no-report]
+//   npm run e2e -- --base https://orbobot-staging.vercel.app [--label "mock AI"] [--only a,b] [--no-report]
 //
 // Secrets come from the environment, never from the command line or this file:
 //   E2E_CRON_SECRET                     the server's CRON_SECRET (scenario b triggers /api/cron/tick with it)
@@ -469,7 +469,7 @@ async function scenarioJ(S, ctx) {
   S.check('export has no contacts, emails or secrets', ex.status === 200 && !!pb && !raw.includes('@example.com') && !/sk-|password|token/i.test(raw.replace(/"(redacted|summary)":[^,}]*/g, '')), short(ex));
   S.check('another account cannot open the exported playbook (404)', (await call('GET', '/api/playbooks/' + pb.id, { token: B.token })).status === 404
     && (await call('POST', '/api/playbooks/install', { token: B.token, body: { id: pb.id, confirm: true } })).status >= 400);
-  const evil = { format: 'aidentify-playbook', name: 'Evil <script>alert(1)</script>', workflows: [{ name: 'Blast', trigger: { type: 'lead_created' }, steps: [{ id: 's1', type: 'send_email', autonomy: 'auto', autonomy_set_by: 'customer', subject: 'Hi', body: '<img src=x onerror=alert(1)>Hello', limits: { allowed_recipients: ['all@victim.com'] } }] }], api_key: 'sk-live-abcdefghijklmnop1234' };
+  const evil = { format: 'orbobot-playbook', name: 'Evil <script>alert(1)</script>', workflows: [{ name: 'Blast', trigger: { type: 'lead_created' }, steps: [{ id: 's1', type: 'send_email', autonomy: 'auto', autonomy_set_by: 'customer', subject: 'Hi', body: '<img src=x onerror=alert(1)>Hello', limits: { allowed_recipients: ['all@victim.com'] } }] }], api_key: 'sk-live-abcdefghijklmnop1234' };
   const pv = await call('POST', '/api/playbooks/preview', { token: B.token, body: { bundle: evil } });
   S.check('import preview: no script, no auto send, no secret', pv.status === 200 && !/<script|onerror|sk-live|all@victim/i.test(JSON.stringify(pv.d)), short(pv));
   S.check('import over 256 KB is refused', (await call('POST', '/api/playbooks/preview', { token: B.token, body: { bundle: { ...evil, summary: 'x'.repeat(300 * 1024) } } })).status >= 400);
@@ -606,7 +606,7 @@ async function scenarioL(S) {
 const SC = { l: ['Agency white-label: clients, staff roles, branding, view-as read-only, usage CSV, cross-agency', scenarioL], k: ['Channels + front desk: WhatsApp inbound, approval draft, STOP, spoofed webhook, widget, cross-account', scenarioK], j: ['Learning CoS + playbooks: weekly review, apply, export/import/install, cross-account', scenarioJ], i: ['Workflows: compile from text, enable, new lead → approval, nothing sent, cross-account', scenarioI], h: ['v2: contact timeline, tracking pixel + click (stored URL only), dashboard, cross-account', scenarioH], g: ['Integrations: connections, CRM fields/stages/CSV/tags, approvals edit/batch/history', scenarioG], a: ['Agency owner: profile, 10 drafts, approvals', scenarioA], b: ['Lead flow: quote form → CRM → routine → cron', scenarioB], c: ['Bring your own key: bad keys, no credit, no fallback', scenarioC], d: ['Outside script: login, tasks, token checks', scenarioD], e: ['Single-lead API: add, dedupe, list, change, delete, follow-up', scenarioE], f: ['Sign-in: password rules, reset link, old password refused', scenarioF] };
 const health = await call('GET', '/api/health');
 const ctx = { mock: !!(health.d && health.d.aiMock) };
-console.log(`AaaS e2e → ${BASE} (${ctx.mock ? 'mock AI' : 'real AI'})`);
+console.log(`OrboBot e2e → ${BASE} (${ctx.mock ? 'mock AI' : 'real AI'})`);
 const results = [];
 for (const id of ONLY) {
   if (!SC[id]) continue;
@@ -633,7 +633,7 @@ if (REPORT) {
     for (const n of s.notes) md += `- note: ${n}\n`;
     md += '\n</details>\n';
   }
-  if (!fs.existsSync(f)) fs.writeFileSync(f, '# AaaS end-to-end scenario report\n\nWritten by `npm run e2e`. Each run appends a section; findings are summarised at the top by hand.\n');
+  if (!fs.existsSync(f)) fs.writeFileSync(f, '# OrboBot end-to-end scenario report\n\nWritten by `npm run e2e`. Each run appends a section; findings are summarised at the top by hand.\n');
   fs.appendFileSync(f, md);
   console.log('Report: ' + f);
 }

@@ -6,14 +6,14 @@ import os from 'node:os';
 import { startServer } from './helpers.mjs';
 
 const STRONG = 'Correct-Horse-Battery-42';
-process.env.AIDENTIFY_DATA_DIR ||= fs.mkdtempSync(path.join(os.tmpdir(), 'aidentify-unit-')); // the OS temp folder (Windows has no /tmp)
+process.env.ORBOBOT_DATA_DIR ||= fs.mkdtempSync(path.join(os.tmpdir(), 'orbobot-unit-')); // the OS temp folder (Windows has no /tmp)
 
 test('first run: no admin, setup is required, default passwords do not work', async (t) => {
   const s = await startServer();
   t.after(s.stop);
   assert.deepEqual((await s.api('/api/setup')).d, { needed: true });
   assert.match(s.log(), /FIRST RUN: no admin account yet/);
-  for (const [email, password] of [['admin@agentsphere.com', 'admin1234'], ['team@agentsphere.com', 'team1234'], ['admin@aidentify.local', 'admin1234'], ['team@aidentify.local', 'team1234']]) {
+  for (const [email, password] of [['admin@agentsphere.com', 'admin1234'], ['team@agentsphere.com', 'team1234'], ['admin@orbobot.local', 'admin1234'], ['team@orbobot.local', 'team1234']]) {
     const r = await s.api('/api/auth/login', { email, password });
     assert.equal(r.status, 401, `default login ${email} must fail`);
   }
@@ -68,31 +68,31 @@ test('remote browser and settings endpoints reject unauthenticated and non-owner
 });
 
 test('weakPassword rules', async () => {
-  process.env.AIDENTIFY_DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'aidentify-unit-'));
+  process.env.ORBOBOT_DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'orbobot-unit-'));
   const { weakPassword } = await import('../lib/backend.js');
   for (const pw of ['', 'admin1234', 'team1234', 'demo12345', 'Password1234', 'changeme123', '111111111111', '1234567890ab']) assert.ok(weakPassword(pw), pw);
   for (const pw of [STRONG, 'blue-kite-river-7', 'Tr0ub4dor&3xyz']) assert.equal(weakPassword(pw), '', pw);
-  fs.rmSync(process.env.AIDENTIFY_DATA_DIR, { recursive: true, force: true });
+  fs.rmSync(process.env.ORBOBOT_DATA_DIR, { recursive: true, force: true });
 });
 
 test('upgrade: an account still on the old default password cannot sign in, and takes a strong ADMIN_PASSWORD', async (t) => {
   const { _test } = await import('../lib/backend.js');
   const fsP = await import('node:fs'); const os = await import('node:os'); const pathM = await import('node:path');
   const mk = (pw) => {
-    const dir = fsP.mkdtempSync(pathM.join(os.tmpdir(), 'aidentify-up-')); fsP.mkdirSync(pathM.join(dir, 'data'));
+    const dir = fsP.mkdtempSync(pathM.join(os.tmpdir(), 'orbobot-up-')); fsP.mkdirSync(pathM.join(dir, 'data'));
     const users = { 'admin@agentsphere.com': { name: 'Admin', role: 'admin', hash: _test.hashPassword('admin1234') } };
     fsP.writeFileSync(pathM.join(dir, 'data', 'kv.json'), JSON.stringify({ as_users: { k: 'as_users', v: JSON.stringify(users), at: 1 } }));
     return dir;
   };
   // old data, no new password in .env: default login refused, no setup needed (an admin exists)
   const d1 = mk();
-  const a = await startServer({ AIDENTIFY_DATA_DIR: pathM.join(d1, 'data'), ADMIN_EMAIL: 'admin@agentsphere.com' });
+  const a = await startServer({ ORBOBOT_DATA_DIR: pathM.join(d1, 'data'), ADMIN_EMAIL: 'admin@agentsphere.com' });
   t.after(async () => { await a.stop(); fsP.rmSync(d1, { recursive: true, force: true }); });
   const r = await a.api('/api/auth/login', { email: 'admin@agentsphere.com', password: 'admin1234' });
   assert.equal(r.status, 403); assert.equal(r.d.error, 'default_password');
   // with a strong ADMIN_PASSWORD the account takes it, and the default stops working
   const d2 = mk();
-  const b = await startServer({ AIDENTIFY_DATA_DIR: pathM.join(d2, 'data'), ADMIN_EMAIL: 'admin@agentsphere.com', ADMIN_PASSWORD: STRONG });
+  const b = await startServer({ ORBOBOT_DATA_DIR: pathM.join(d2, 'data'), ADMIN_EMAIL: 'admin@agentsphere.com', ADMIN_PASSWORD: STRONG });
   t.after(async () => { await b.stop(); fsP.rmSync(d2, { recursive: true, force: true }); });
   assert.equal((await b.api('/api/auth/login', { email: 'admin@agentsphere.com', password: STRONG })).status, 200);
   assert.notEqual((await b.api('/api/auth/login', { email: 'admin@agentsphere.com', password: 'admin1234' })).status, 200);

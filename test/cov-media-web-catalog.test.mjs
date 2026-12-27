@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'aaas-cov-'));
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'orbobot-cov-'));
 process.env.DATA_DIR = TMP;
 process.env.COMPOSIO_SITE = 'https://composio.test';
 process.env.COMPOSIO_CATALOG_COUNTS = 'off';

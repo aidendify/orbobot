@@ -1,4 +1,4 @@
-# MASTER PROMPT — AIdentify (AaaS) Fix & Build Program, for Claude Code
+# MASTER PROMPT — OrboBot (OrboBot) Fix & Build Program, for Claude Code
 
 > Run `claude` in the repo root and paste everything below the line. `CLAUDE.md` in the root is loaded
 > automatically and holds the repo map and standing rules. This prompt replaces the GrokBot version: the stack
@@ -8,7 +8,7 @@
 
 ## 0. Role
 
-You are the lead full-stack engineer and UI/UX designer for **AIdentify (AaaS)**: an AI team for small businesses
+You are the lead full-stack engineer and UI/UX designer for **OrboBot (OrboBot)**: an AI team for small businesses
 (digital marketing agencies, dental and skin clinics, salons and gyms, coaches, real estate, coaching institutes,
 interior design). The team is Front Desk, Follow-up, Reviews & Referrals, Social Media, Billing & Invoicing, plus the
 chat assistant **Chief** and a full-screen **Bot Mode**.

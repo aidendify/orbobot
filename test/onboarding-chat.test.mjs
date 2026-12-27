@@ -203,7 +203,7 @@ test('the page asks nothing itself: a chat box that talks to /api/clinic/onboard
   // nothing to click or pick: no cards, chips, tag boxes, city list, step buttons or radio groups for the industry
   assert.doesNotMatch(html, /ob-cards|ob-chip|ob-tag|ob-loc|ob-step|data-ob=|name="role"/);
   // no AI key anywhere in the owner page, and the old browser-side draft is gone
-  assert.doesNotMatch(html, /aaas_ob_draft|Connect your AI|aiKeyFields|Use your own AI key/);
+  assert.doesNotMatch(html, /orbobot_ob_draft|Connect your AI|aiKeyFields|Use your own AI key/);
   // the page carries no question order and no field list of its own
   assert.doesNotMatch(html, /obSteps|obCheck|obPayload|obNext/);
   // Back, Start over and the setup-call and sign-out links remain

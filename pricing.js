@@ -84,5 +84,5 @@ document.getElementById('pfaq').innerHTML = PRICING.faq.map(([q, a], i) => `<det
 document.querySelectorAll('[data-billing]').forEach((b) => b.addEventListener('click', () => { annual = b.dataset.billing === 'annual'; render(); }));
 render();
 // remember which plan was picked so the app can suggest it after sign-up (no payment is taken here)
-document.addEventListener('click', (e) => { const a = e.target.closest('[data-plan-cta]'); if (a) try { sessionStorage.setItem('aidentify_plan_hint', a.dataset.planCta); sessionStorage.setItem('aidentify_billing_hint', annual ? 'annual' : 'monthly'); } catch (x) { /* ignore */ } });
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-plan-cta]'); if (a) try { sessionStorage.setItem('orbobot_plan_hint', a.dataset.planCta); sessionStorage.setItem('orbobot_billing_hint', annual ? 'annual' : 'monthly'); } catch (x) { /* ignore */ } });
 const topBar = document.querySelector('.top'); const onScroll = () => topBar && topBar.classList.toggle('scrolled', scrollY > 8); addEventListener('scroll', onScroll, { passive: true }); onScroll();

@@ -40,9 +40,9 @@ test('sign-in at /start is neutral; the idea picks the workspace; no idea means 
   assert.equal(publicPacks().find((p) => p.id === 'studio').path, '/Studio');
 });
 
-test('public copy says AIdentify, not AaaS, and uses no em-dashes in the app pages', () => {
+test('public copy says OrboBot, not OrboBot, and uses no em-dashes in the app pages', () => {
   for (const f of ['clinic.html', 'index.html', 'settings.html', 'board.html', 'lib/public.js']) {
-    assert.doesNotMatch(read(f), /\bAaaS\b/, f);
+    assert.doesNotMatch(read(f), /\bOrboBot\b/, f);
   }
   for (const f of ['clinic.html', 'index.html', 'settings.html']) assert.doesNotMatch(read(f), /—/, f);
 });

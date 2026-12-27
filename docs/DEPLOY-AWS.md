@@ -25,7 +25,7 @@ Outbound from tasks → NAT gateway (AI providers, Gmail/Slack APIs)
   - Security groups: ALB → app on 3000 only; app → database on 5432 only.
   - The database never gets a public IP.
 - **Secrets:** AWS Secrets Manager or SSM Parameter Store for `DATABASE_URL`, `SESSION_SECRET`, AI keys and `CRON_SECRET`, injected into ECS as task secrets. Nothing goes in the image or in git.
-- **Cron:** an EventBridge Scheduler rule calls `POST /api/cron/tick` with `CRON_SECRET` daily at 08:00 IST. When running as a long-lived server, the built-in minute loop in `server.js` also works (`AIDENTIFY_WORKERS=on`).
+- **Cron:** an EventBridge Scheduler rule calls `POST /api/cron/tick` with `CRON_SECRET` daily at 08:00 IST. When running as a long-lived server, the built-in minute loop in `server.js` also works (`ORBOBOT_WORKERS=on`).
 - **Storage choice:** set `DATABASE_URL` to RDS. Move the data with `scripts/db-backup.mjs`:
   1. Back up from Neon.
   2. Restore into the RDS schema.

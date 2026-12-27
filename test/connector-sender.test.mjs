@@ -1,4 +1,4 @@
-// CONN-3.5: the owner can tell AIdentify the Gmail address they connected through Composio.
+// CONN-3.5: the owner can tell OrboBot the Gmail address they connected through Composio.
 // Only that Composio Gmail connection, only a real address, only for the signed-in owner.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

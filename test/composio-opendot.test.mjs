@@ -45,7 +45,7 @@ test('read vs write follows open-dot', () => {
 test('connect any app, run its tools, approve writes, and wake agents with triggers', async () => {
   const { srv, log } = fakeComposio();
   await new Promise((r) => srv.listen(0, '127.0.0.1', r));
-  const s = await startServer({ RATE_LIMIT: 'off', AI_PROVIDER: 'mock', AI_MOCK: 'on', COMPOSIO_API_KEY: 'test-composio-key', COMPOSIO_BASE_URL: 'http://127.0.0.1:' + srv.address().port + '/api/v3.1', APP_URL: 'https://aaas.example' });
+  const s = await startServer({ RATE_LIMIT: 'off', AI_PROVIDER: 'mock', AI_MOCK: 'on', COMPOSIO_API_KEY: 'test-composio-key', COMPOSIO_BASE_URL: 'http://127.0.0.1:' + srv.address().port + '/api/v3.1', APP_URL: 'https://orbobot.example' });
   try {
     const tok = (await s.api('/api/auth/signup', { email: 'cx@example.com', name: 'Cx', password: PW })).d.token;
     const H = { 'content-type': 'application/json', authorization: 'Bearer ' + tok };
@@ -98,7 +98,7 @@ test('connect any app, run its tools, approve writes, and wake agents with trigg
     const ti = [...log.triggers.values()][0];
     assert.equal(ti.trigger_config.board_id, 'b1');
     const egress = new URL(ti.egress_url);
-    assert.equal(egress.origin, 'https://aaas.example');
+    assert.equal(egress.origin, 'https://orbobot.example');
     const fire = (t) => fetch(s.base + '/api/connectors/composio/event?t=' + encodeURIComponent(t), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ payload: { card: 'New lead: Asha' } }) }).then((r) => r.json());
     assert.equal((await fire(egress.searchParams.get('t'))).queued, true);
     assert.equal((await fire('x'.repeat(32))).ignored, 'unknown');
@@ -114,7 +114,7 @@ test('connect any app, run its tools, approve writes, and wake agents with trigg
 test('Apps page: whole catalogue with counts, categories, sort, connected tab and one app’s tools', async () => {
   const { srv, log } = fakeComposio();
   await new Promise((r) => srv.listen(0, '127.0.0.1', r));
-  const s = await startServer({ RATE_LIMIT: 'off', AI_PROVIDER: 'mock', AI_MOCK: 'on', COMPOSIO_API_KEY: 'test-composio-key', COMPOSIO_BASE_URL: 'http://127.0.0.1:' + srv.address().port + '/api/v3.1', APP_URL: 'https://aaas.example', GOOGLE_CLIENT_ID: 'own-id', GOOGLE_CLIENT_SECRET: 'own-secret' });
+  const s = await startServer({ RATE_LIMIT: 'off', AI_PROVIDER: 'mock', AI_MOCK: 'on', COMPOSIO_API_KEY: 'test-composio-key', COMPOSIO_BASE_URL: 'http://127.0.0.1:' + srv.address().port + '/api/v3.1', APP_URL: 'https://orbobot.example', GOOGLE_CLIENT_ID: 'own-id', GOOGLE_CLIENT_SECRET: 'own-secret' });
   try {
     const tok = (await s.api('/api/auth/signup', { email: 'apps@example.com', name: 'Apps', password: PW })).d.token;
     const all = (await s.api('/api/connectors/apps', undefined, tok)).d;

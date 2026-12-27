@@ -25,7 +25,7 @@ test.before(async () => {
   or = await mockOpenRouter();
   srv = await startServer({ METERING: 'on', AI_CREDITS: 'on', AI_PROVIDER: 'openrouter', OPENROUTER_API_KEY: 'sk-or-v1-platform-' + 'p'.repeat(30), OPENROUTER_BASE_URL: or.url, ROUTER_LIVE_PRICES: 'off', RATE_LIMIT: 'off', ADMIN_PASSWORD: ADMIN_PW });
   tok = (await srv.api('/api/auth/signup', { email: 'meter@demo.test', name: 'Owner', password: 'Correct-Horse-42!' })).d.token;
-  admin = (await srv.api('/api/auth/login', { email: 'admin@aidentify.local', password: ADMIN_PW })).d.token;
+  admin = (await srv.api('/api/auth/login', { email: 'admin@orbobot.local', password: ADMIN_PW })).d.token;
 });
 test.after(async () => { await srv?.stop(); await or?.close(); });
 test('an AI answer costs exactly 1 credit on the FAST model, with the system prompt cached; admin grant and dashboard', async () => {

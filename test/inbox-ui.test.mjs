@@ -43,7 +43,7 @@ test('the Inbox tab in a real browser: list, an escaped customer message, approv
     const ctx = await browser.newContext();
     // the first-run product tour and the "Meet Chief" tip (both marked done per account) would cover the page;
     // since UI-7 the tip sits beside the sidebar Chief button, over the page title and its tabs
-    await ctx.addInitScript(([tok, mail]) => { try { localStorage.setItem('aaas_clinic_token', tok); localStorage.setItem('aaas_tour:' + mail, 'done'); localStorage.setItem('aaas_chief_tip:' + mail, 'done'); sessionStorage.setItem('aaas_view', 'crm'); } catch (e) { /* ignore */ } }, [A, 'inbox-ui@example.com']);
+    await ctx.addInitScript(([tok, mail]) => { try { localStorage.setItem('orbobot_clinic_token', tok); localStorage.setItem('orbobot_tour:' + mail, 'done'); localStorage.setItem('orbobot_chief_tip:' + mail, 'done'); sessionStorage.setItem('orbobot_view', 'crm'); } catch (e) { /* ignore */ } }, [A, 'inbox-ui@example.com']);
     const page = await ctx.newPage(), errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(s.base + '/clinic');

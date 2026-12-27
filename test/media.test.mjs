@@ -1,4 +1,4 @@
-// Images for social posts: agents make them (create_image), owners attach them, AaaS serves them publicly by an
+// Images for social posts: agents make them (create_image), owners attach them, OrboBot serves them publicly by an
 // unguessable name, and the agent's browser can upload them into a page's file picker (e.g. Instagram's new post).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,4 +1,4 @@
-// AaaS server: serves the site, the shared data API (Neon Postgres or a local file) and the AI proxy.
+// OrboBot server: serves the site, the shared data API (Neon Postgres or a local file) and the AI proxy.
 // Needs Node 20+. `npm install` only matters when DATABASE_URL is set (it adds the Neon driver).
 import './lib/logbuf.js'; // keep recent log lines for Settings → Logs
 import './lib/crash-guard.js'; // WAQR-1: a failed background promise (e.g. inside the WhatsApp library) is logged, it does not stop the server
@@ -16,7 +16,7 @@ const dir = path.dirname(fileURLToPath(import.meta.url));
 
 // Load .env without any package
 try {
-  const txt = await fs.readFile(process.env.AIDENTIFY_ENV_FILE || path.join(dir, '.env'), 'utf8'); // AIDENTIFY_ENV_FILE: tests use their own
+  const txt = await fs.readFile(process.env.ORBOBOT_ENV_FILE || path.join(dir, '.env'), 'utf8'); // ORBOBOT_ENV_FILE: tests use their own
   for (const line of txt.replace(/^\uFEFF/, '').split(/\r?\n/)) {
     const equals = line.indexOf('=');
     if (equals < 0) continue;
@@ -100,7 +100,7 @@ async function serve(req, res) {
     }
     let homeSectionPath = url.pathname;
     while (homeSectionPath.endsWith('/')) homeSectionPath = homeSectionPath.slice(0, -1);
-    if (req.method === 'GET' && ['/why-aidentify', '/benefits', '/how-it-works', '/who-its-for', '/features', '/faq'].includes(homeSectionPath)) {
+    if (req.method === 'GET' && ['/why-orbobot', '/benefits', '/how-it-works', '/who-its-for', '/features', '/faq'].includes(homeSectionPath)) {
       return send(res, 200, applyPriceTokens(await fs.readFile(path.join(dir, 'home.html'), 'utf8')), 'text/html; charset=utf-8');
     }
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html' || url.pathname === '/app' || url.pathname === '/app.html')) {
@@ -147,7 +147,7 @@ async function serve(req, res) {
     if (req.method === 'GET' && url.pathname === '/agent-catalog.js') { // the saved-agent template rules shared by the page and the server
       return send(res, 200, await fs.readFile(path.join(dir, 'lib', 'agent-catalog.js')), 'text/javascript; charset=utf-8');
     }
-    if (req.method === 'GET' && /^\/(favicon\.ico|favicon\.svg|favicon-(16x16|32x32|48x48)\.png|apple-touch-icon\.png|icon-(192|512|maskable-512)\.png|site\.webmanifest|og-image\.png|(?:aidentify|orbobot)-logo-horizontal-on-(dark|light)\.svg|(?:aidentify|orbobot)-mark\.svg)$/.test(url.pathname)) { // brand kit at the site root (Dec 15)
+    if (req.method === 'GET' && /^\/(favicon\.ico|favicon\.svg|favicon-(16x16|32x32|48x48)\.png|apple-touch-icon\.png|icon-(192|512|maskable-512)\.png|site\.webmanifest|og-image\.png|(?:orbobot)-logo-horizontal-on-(dark|light)\.svg|(?:orbobot)-mark\.svg)$/.test(url.pathname)) { // brand kit at the site root (Dec 15)
       const f = path.join(dir, 'site-root', path.basename(url.pathname));
       const type = f.endsWith('.ico') ? 'image/x-icon' : f.endsWith('.svg') ? 'image/svg+xml; charset=utf-8' : f.endsWith('.webmanifest') ? 'application/manifest+json; charset=utf-8' : 'image/png';
       return send(res, 200, await fs.readFile(f), type);
@@ -155,7 +155,7 @@ async function serve(req, res) {
     if (req.method === 'GET' && url.pathname === '/brand/og-image.png') {
       return send(res, 200, await fs.readFile(path.join(dir, 'brand', 'og-image.png')), 'image/png');
     }
-    if (req.method === 'GET' && (url.pathname === '/brand/aidentify-logo.svg' || url.pathname === '/brand/orbobot-logo.svg' || url.pathname === '/brand/orbobot-mark-small.svg')) {
+    if (req.method === 'GET' && (url.pathname === '/brand/orbobot-logo.svg' || url.pathname === '/brand/orbobot-mark-small.svg')) {
       return send(res, 200, await fs.readFile(path.join(dir, 'brand', path.basename(url.pathname))), 'image/svg+xml; charset=utf-8');
     }
     if (req.method === 'GET' && ['/theme.css', '/dashboard-theme.css', '/app-theme.css', '/clinic-theme.css', '/legal.css', '/website.css', '/website.js', '/checkout.js', '/home.css', '/home.js', '/landing.css', '/auth-theme.css', '/orbobot-ui.css', '/demo.js'].includes(url.pathname)) {
@@ -212,7 +212,7 @@ async function serve(req, res) {
     console.error(e);
     // local server: say what broke (e.g. data folder not writable) instead of a blank "Something went wrong"
     const disk = e && ['EACCES', 'EPERM', 'EROFS', 'ENOENT', 'EINVAL', 'EBUSY', 'ENOSPC', 'EEXIST', 'ENOTDIR'].includes(e.code);
-    send(res, 500, { error: 'server_error', message: disk ? `Server can't save data (${e.code}). Move the AaaS folder to Desktop/Documents (not OneDrive or inside the zip), then run npm start again.` : 'Server error: ' + String(e && e.message || e).slice(0, 160) + ' (see the npm start window)' });
+    send(res, 500, { error: 'server_error', message: disk ? `Server can't save data (${e.code}). Move the OrboBot folder to Desktop/Documents (not OneDrive or inside the zip), then run npm start again.` : 'Server error: ' + String(e && e.message || e).slice(0, 160) + ' (see the npm start window)' });
   }
 }
 
@@ -239,7 +239,7 @@ async function shutdown(sig) {
 for (const sig of ['SIGTERM', 'SIGINT']) process.prependListener(sig, () => { void shutdown(sig); });
 
 server.listen(PORT, HOST, async () => {
-  console.log(`AaaS running at http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`);
+  console.log(`OrboBot running at http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`);
   { const u = String(process.env.APP_URL || '').trim();
     if (/^http:\/\//i.test(u) && !/^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?\/?$/i.test(u)) console.warn(`WARNING: APP_URL is ${u} (plain http). Composio sign-in, image posting and secure cookies need https. Run: sudo bash deploy/https/setup-https.sh  (see deploy/https/README.md)`); }
   try { const st = await store();
@@ -262,14 +262,14 @@ server.listen(PORT, HOST, async () => {
     const S = await import('./lib/settings.js'); await S.initSettings(st, secret);
     const U = await import('./lib/usage.js'); await U.initUsage(st, { onAlert: (t) => import('./lib/slack.js').then((m) => m.notifyOwner(t)).catch(() => {}) });
     S.onSettingsChanged(async (keys) => {
-      if (keys.some((k) => k.startsWith('SLACK_')) && process.env.AIDENTIFY_WORKERS !== 'off') {
+      if (keys.some((k) => k.startsWith('SLACK_')) && process.env.ORBOBOT_WORKERS !== 'off') {
         console.log('Settings: Slack settings changed, reconnecting the bot');
         const m = slackMod || await import('./lib/slack.js'); slackMod = m; await m.stopSlack(); m.startSlack().catch((e) => console.error('Slack bot failed to start:', e.message));
       }
     });
   } catch (e) { console.error('Settings failed to load (using .env only):', e.message); }
-  const workers = process.env.AIDENTIFY_WORKERS !== 'off'; // off = no routines, board worker or Slack (a test copy)
-  if (!workers) console.log('Workers: OFF (AIDENTIFY_WORKERS=off): routines, board worker and Slack are not started');
+  const workers = process.env.ORBOBOT_WORKERS !== 'off'; // off = no routines, board worker or Slack (a test copy)
+  if (!workers) console.log('Workers: OFF (ORBOBOT_WORKERS=off): routines, board worker and Slack are not started');
   if (workers) {
   // agents' scheduled routines run here every minute (on Vercel, call /api/cron/tick instead — see README)
   timers.push(setInterval(() => runDueRoutines().then((r) => { if (r.ran) console.log('Routines run:', r.ran); }).catch((e) => console.error('Routines:', e.message)), 60000));
@@ -283,7 +283,7 @@ server.listen(PORT, HOST, async () => {
   }
   // Demo account only when DEMO_MODE=1 (previews and local try-outs). The password is never printed.
   if (process.env.DEMO_MODE === '1') {
-    const demoEmail = process.env.DEMO_USER_EMAIL || 'demo@aidentify.local';
+    const demoEmail = process.env.DEMO_USER_EMAIL || 'demo@orbobot.local';
     const demoPass = process.env.DEMO_USER_PASSWORD || '';
     if (!demoPass) console.warn('DEMO_MODE=1 but DEMO_USER_PASSWORD is not set: no demo account was created.');
     else try { await handle({ method: 'POST', pathname: '/api/auth/signup', body: JSON.stringify({ email: demoEmail, name: 'Demo User', password: demoPass }), headers: {}, ip: 'seed' }); }

@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 process.env.AI_PROVIDER = 'mock'; process.env.AI_MOCK = 'on';
-process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'aaas-orch-'));
+process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'orbobot-orch-'));
 const { runAgent, tick, decideApproval, approvalBlocked } = await import('../lib/orchestrator.js');
 
 const memStore = () => { const m = new Map(); return { m, get: async (k) => (m.has(k) ? { v: m.get(k) } : null), put: async (k, v) => { if (v == null) m.delete(k); else m.set(k, v); }, all: async () => [...m].map(([k, v]) => ({ k, v })), listPrefix: async (p) => [...m].filter(([k]) => k.startsWith(p)).map(([k, v]) => ({ k, v })) }; };

@@ -240,7 +240,7 @@ test.describe('server: Auto mode + credits + admin dashboard', () => {
     srv = await startServer({ AI_CREDITS: 'on', AI_USD_INR: '93', AI_PROVIDER: 'openrouter', OPENROUTER_API_KEY: 'sk-or-v1-platform-' + 'p'.repeat(30), OPENROUTER_BASE_URL: or.url, ROUTER_LIVE_PRICES: 'off', RATE_LIMIT: 'off', ADMIN_PASSWORD: ADMIN_PW });
     const s = await srv.api('/api/auth/signup', { email: 'owner@demo.test', name: 'Owner', password: 'Correct-Horse-42!' });
     assert.equal(s.status, 200, JSON.stringify(s.d)); tok = s.d.token;
-    const a = await srv.api('/api/auth/login', { email: 'admin@aidentify.local', password: ADMIN_PW });
+    const a = await srv.api('/api/auth/login', { email: 'admin@orbobot.local', password: ADMIN_PW });
     assert.equal(a.status, 200, JSON.stringify(a.d)); admin = a.d.token;
   });
   test.after(async () => { await srv?.stop(); await or?.close(); });
@@ -311,7 +311,7 @@ test.describe('server: Auto mode + credits + admin dashboard', () => {
     const d = await srv.api('/api/admin/credits', undefined, admin);
     const acts = d.d.audit.map((a) => a.action);
     for (const a of ['deduct', 'user_options', 'config']) assert.ok(acts.includes(a), 'audit has ' + a);
-    assert.equal(d.d.audit[0].by, 'admin@aidentify.local');
+    assert.equal(d.d.audit[0].by, 'admin@orbobot.local');
     const led = await srv.api('/api/admin/credits/ledger?email=owner@demo.test', undefined, admin);
     assert.ok(led.d.ledger.some((e) => e.type === 'recharge'));
   });

@@ -1,6 +1,6 @@
-# Contributing to AaaS
+# Contributing to OrboBot
 
-AaaS is proprietary software (see [LICENSE](LICENSE)). **Contributions are by invitation only.** If you have not been
+OrboBot is proprietary software (see [LICENSE](LICENSE)). **Contributions are by invitation only.** If you have not been
 invited, please do not open pull requests.
 
 Before an invited contribution can be merged, you will be asked to sign a written agreement with the copyright holder
@@ -10,7 +10,7 @@ that document, not here.
 ## Development setup
 
 ```bash
-git clone https://github.com/aidendify/AaaS.git && cd AaaS
+git clone https://github.com/aidendify/orbobot.git && cd OrboBot
 npm install
 cp .env.example .env      # add OPENROUTER_API_KEY (or ANTHROPIC_API_KEY); leave the rest empty to start
 npm start                 # http://localhost:3000
@@ -57,7 +57,7 @@ an API key) and copy it.
 Anything that **changes** data in the connected app must go through `propose_action` / approvals, never directly.
 Add the new `.env` names to `.env.example` and mention the connector in the README if it needs setup.
 
-Not sure how to start? Open a [connector request](https://github.com/aidendify/AaaS/issues/new?template=connector_request.yml).
+Not sure how to start? Open a [connector request](https://github.com/aidendify/orbobot/issues/new?template=connector_request.yml).
 
 ## Agent tools
 
@@ -77,7 +77,7 @@ happened without a tool result.
 
 1. Move **Unreleased** items in `CHANGELOG.md` under a new version and bump `version` in `package.json`.
 2. Commit, then `git tag vX.Y.Z && git push origin main --tags`.
-3. `gh release create vX.Y.Z --title "AaaS vX.Y.Z" --notes-file <changelog section>`.
+3. `gh release create vX.Y.Z --title "OrboBot vX.Y.Z" --notes-file <changelog section>`.
    Installs and `npm run update` pick up the newest release automatically.
 
 Contributions are accepted only from invited contributors who have signed the written agreement described at the top

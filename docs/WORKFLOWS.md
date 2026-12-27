@@ -1,4 +1,4 @@
-# AIdentify user guide and workflows (v2.10)
+# OrboBot user guide and workflows (v2.10)
 
 Every business gets the same screens. Only the words (who you serve, what a booking is called), the suggestions and
 the checks follow your industry. The same guide is inside the app: **Guide** in the sidebar, written with your own
@@ -18,7 +18,7 @@ business name and services.
 | **Guide** | This workflow, in your business's words. |
 | **Settings** | Business profile · AI & API key · Integrations · Usage · Privacy & data. |
 
-Chief (bottom right) is the chat assistant. **Bot Mode** (top right) opens a full-screen Chief chat with a left menu for **New chat**, **Chat history**, **Apps** and **Scheduler**. Scheduler opens the existing Schedule work dialog. The same top control reads **Dashboard** and returns to AIdentify. The sun/moon control beside it switches both dashboards between light and dark themes.
+Chief (bottom right) is the chat assistant. **Bot Mode** (top right) opens a full-screen Chief chat with a left menu for **New chat**, **Chat history**, **Apps** and **Scheduler**. Scheduler opens the existing Schedule work dialog. The same top control reads **Dashboard** and returns to OrboBot. The sun/moon control beside it switches both dashboards between light and dark themes.
 
 ## 2. Setting up (about 2 minutes)
 

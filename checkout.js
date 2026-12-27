@@ -2,7 +2,7 @@
 // our team approves it and the plan or credits arrive. No card, no gateway, nothing added before approval.
 const $ = (s) => document.querySelector(s);
 const root = $('#co');
-const token = () => localStorage.getItem('aaas_clinic_token') || '';
+const token = () => localStorage.getItem('orbobot_clinic_token') || '';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
 const when = (t) => t ? new Date(t).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '';
@@ -26,7 +26,7 @@ function pickView() {
   const cur = pl.plan === 'free' ? 'You are on the <b>Free trial</b>.' : `You are on <b>${esc(pl.name)}</b> until <b>${esc(new Date(pl.until).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }))}</b>.`;
   const card = (it) => `<button class="co-card${it.popular ? ' pop' : ''}" data-kind="${it.kind}" data-id="${esc(it.id)}">${it.popular ? '<span class="co-pill approved">Most popular</span>' : ''}<b>${esc(it.kind === 'plan' ? it.name : it.name)}</b><b class="amt">${inr(it.inr)}${it.kind === 'plan' ? '<small class="muted"> / month</small>' : ''}</b><span class="muted">${it.kind === 'plan' ? `${it.credits.toLocaleString('en-IN')} AI credits${it.workspaces > 1 ? ' · ' + it.workspaces + ' workspaces' : ''}` : 'Lasts 12 months'}</span>${it.includes ? `<ul>${it.includes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</button>`;
   root.innerHTML = `<p class="lg-kicker">Plan &amp; billing</p><h1>Upgrade or add credits</h1><p class="sub">${cur} Pay by UPI from any app (Google Pay, PhonePe, Paytm, BHIM). We confirm the payment and add it to your account, usually within a few hours.</p>
-    ${info.upi.ready ? '' : '<div class="co-msg wait"><b>UPI payments are coming soon.</b> Your free credits keep working. Want a plan now? Email <a href="mailto:contact.aidentify@gmail.com">contact.aidentify@gmail.com</a>.</div>'}
+    ${info.upi.ready ? '' : '<div class="co-msg wait"><b>UPI payments are coming soon.</b> Your free credits keep working. Want a plan now? Email <a href="mailto:support@orbobot.com">support@orbobot.com</a>.</div>'}
     <h2 class="co-h">Monthly plans</h2><div class="co-grid">${info.catalog.plans.map(card).join('')}</div>
     <h2 class="co-h">Credit packs</h2><div class="co-grid">${info.catalog.packs.map(card).join('')}</div>
     <p class="muted small" style="margin-top:12px">Prices are before 18% GST; GST is shown as a separate line before you pay. Plan credits reset each billing date; top-up credits last 12 months and are used after plan credits. Plans are prepaid for 30 days and do not renew by themselves. <a href="/terms#payments">Payment and refund terms</a>.</p>
@@ -51,7 +51,7 @@ function payView(p, upi) {
       <ol class="co-steps"><li>Pay <b>${inr(p.inr)}</b> to the UPI ID above${upi.qr ? ' or scan the QR' : ''}. Keep <b>${esc(p.ref)}</b> in the note.</li><li>Open the payment in your UPI app and copy the <b>UPI transaction ID / UTR</b> (usually 12 digits).</li><li>Paste it below and press <b>I have paid</b>. We check it and add your ${p.kind === 'plan' ? 'plan and credits' : 'credits'}.</li></ol>
       ${p.status === 'approved' ? '<div class="co-msg ok"><b>Approved.</b> Your account is updated. Thank you!</div>' : p.status === 'pending' ? `<div class="co-msg wait"><b>Thanks! We are checking your payment</b> (UTR ${esc(p.utr)}). Most payments are confirmed within a few hours. You can close this page; we add it to your account as soon as it is confirmed.</div>` : p.status === 'rejected' ? `<div class="co-msg err"><b>We could not find that payment.</b> ${esc(p.reason)} Check the transaction ID and send it again, or email us.</div>` : ''}
       ${done ? '' : `<form id="utrF" novalidate><label for="utr" style="font-weight:600;font-size:14px">UPI transaction ID (UTR)</label><input id="utr" class="co-in" inputmode="numeric" autocomplete="off" maxlength="30" placeholder="e.g. 412345678901" required><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="co-btn pri" type="submit">I have paid</button><a class="co-btn" href="/checkout">Choose something else</a></div><div id="utrMsg"></div></form>`}
-      <p class="muted small">Nothing is added until our team confirms the payment in our bank account. Paid by mistake or twice? Email <a href="mailto:contact.aidentify@gmail.com?subject=Payment%20${esc(p.ref)}">contact.aidentify@gmail.com</a> with the reference.</p>
+      <p class="muted small">Nothing is added until our team confirms the payment in our bank account. Paid by mistake or twice? Email <a href="mailto:support@orbobot.com?subject=Payment%20${esc(p.ref)}">support@orbobot.com</a> with the reference.</p>
     </div></div>
   ${done ? '<p style="margin-top:16px"><a class="co-btn" href="/start">Back to dashboard</a> <a class="co-btn" href="/checkout">Plan &amp; billing</a></p>' : ''}`;
   root.querySelectorAll('[data-copy]').forEach((b) => b.onclick = () => { navigator.clipboard?.writeText(b.dataset.copy); b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); });

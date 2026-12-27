@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to AaaS are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+All notable changes to OrboBot are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
@@ -12,10 +12,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
   scope = no rows. Agency staff act on a client only when the account list proves the link. Only `admin` sees every
   account; the `pricing` team sees billing data only; Settings backup/restore are admin-only.
 - **Two database logins.** `npm run db:setup` keeps your login as the owner (`DATABASE_ADMIN_URL`) and points
-  `DATABASE_URL` at `aaas_app` (no superuser, no BYPASSRLS, does not own the tables). The server refuses to start on
+  `DATABASE_URL` at `orbobot_app` (no superuser, no BYPASSRLS, does not own the tables). The server refuses to start on
   a login that could bypass Row-Level Security (`ALLOW_DB_SUPERUSER=1` overrides on your own computer only).
   `TENANCY=audit` logs instead of refusing, for a first deploy on an existing database.
-- Agent project folders and S3 uploads are kept per account (`data/projects/<account key>/`, `aaas-media/<account key>/`).
+- Agent project folders and S3 uploads are kept per account (`data/projects/<account key>/`, `orbobot-media/<account key>/`).
   Before, two accounts using the same project name shared one folder.
 - Backups, exports and the users report run in system scope and refuse a read that did not, so they can never be
   silently empty. See `docs/DATABASE.md`.
@@ -105,7 +105,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 ### Fixed
 - `npm run users` and the report views failed with "invalid input syntax for type json" when a saved record had half
   an emoji (text cut in the middle of 🎉). Saves are cleaned, the views read every record safely
-  (`aaas_jsonb`), old records are repaired once (migrations 7–8), and `npm run users` brings the views up to date itself.
+  (`orbobot_jsonb`), old records are repaired once (migrations 7–8), and `npm run users` brings the views up to date itself.
 - Two tool calls in one model turn (e.g. two "remember"s) could overwrite each other's memory or routine change.
 - Saving a group crashed when the workspace held an empty agent slot.
 
@@ -130,8 +130,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 - `npm run db:setup` (local) and `scripts/setup-postgres.sh` (EC2); PostgreSQL in docker-compose.
-- Readable views `aaas_users`, `aaas_businesses`, `aaas_enquiries`, `aaas_leads`, `aaas_posts` (no secrets).
-- `aaas_logins`: every sign-up and sign-in recorded. `npm run users` (list / CSV). Guide docs/POSTGRES.md.
+- Readable views `orbobot_users`, `orbobot_businesses`, `orbobot_enquiries`, `orbobot_leads`, `orbobot_posts` (no secrets).
+- `orbobot_logins`: every sign-up and sign-in recorded. `npm run users` (list / CSV). Guide docs/POSTGRES.md.
 
 ## [2.15.4] - 2026-11-20 — Chief posting loop fixed, X through the app's browser
 
@@ -342,19 +342,19 @@ Full issue-by-issue status: `docs/FIX-REPORT.md`. Workflows and user guide: `doc
 - **Clinic workspace at `/clinic`.** An owner signs up, adds the business, and picks an industry. Seven packs share the same screens: Dental, Skin/Hair/Aesthetic, Coach/Consultant, Real estate, Salon/Gym/Studio, Interior/Home services, and Coaching institute. Each pack has its own names, sample rows and prompts. The six agents are Front Desk, Follow-up, Reviews & Referrals, Social Media, Owner Insights, and Billing & Invoicing.
 - **Dashboard.** The hero is rupees recovered this month, counted once from bookings, reactivated customers, referrals and paid invoices. A weekly WhatsApp summary is drafted into Approvals. Next month is a forecast from the last 28 days. Sample rows are marked DEMO.
 - **Approvals first.** Enquiries, reminders, review requests, posts, referrals and payment reminders stay drafts until the owner approves them. Approving records the OK. With no WhatsApp provider key, nothing is sent and the link stays a click-to-chat `wa.me` link.
-- **Billing for the owner’s customers.** Manual invoices, optional GST left blank when there is no GSTIN, print and PDF, paid or unpaid. A Razorpay test key adds a payment link; otherwise the invoice uses a UPI link. A signed webhook marks the invoice paid. The sample business can simulate that. AaaS does not take the payment.
+- **Billing for the owner’s customers.** Manual invoices, optional GST left blank when there is no GSTIN, print and PDF, paid or unpaid. A Razorpay test key adds a payment link; otherwise the invoice uses a UPI link. A signed webhook marks the invoice paid. The sample business can simulate that. OrboBot does not take the payment.
 - **WhatsApp.** Meta Cloud API and Gupshup can send one approved template when those env keys are set and the person has opted in. Opt-out blocks a later send. Without those keys, drafts stay click-to-chat.
 - **Connections.** CSV import, the public booking form, and Eka.care when server credentials are set. The sample business shows Connected (demo) and does not call Eka. Other software can POST a webhook when `CLINIC_CONNECTOR_WEBHOOK_SECRET` is set.
 - **15-minute setup.** Industry, business details, import (CSV, paste or Eka), WhatsApp number, a tone sample, and an AI key. It ends with the first three drafts in Approvals. Book a setup call saves the request and does not email anyone.
 - **Your own AI key, required.** Settings and the setup wizard save an OpenRouter, OpenAI, xAI, Gemini or Anthropic key. It is checked once, stored encrypted, and only the last 4 characters are shown. Clinic agent calls use that key only. Without a saved key they are refused. `CLINIC_DEMO_PLATFORM_KEY=1` (staging sample only) allows the server key, labelled “Demo key, demo only”, and the setup step shows “Continue with demo key (demo only)”. That button is absent when the flag is unset.
 - **Two plans, both bring-your-own-key.** Prices live in `lib/pricing.js`. Self-hosted is ₹2,999 a month for updates and support, plus a one-time setup and install of ₹9,999, waived on an annual plan. Hosted is ₹4,999 a month: we run it, with backups, uptime and updates, and no install. Both plans include the same agents. AI usage is paid by the client to their provider. The app does not charge a card.
 - **Bot Mode.** A switch at the top right of every clinic screen. On (`/clinic#bot`) opens the existing workplace chat for this account’s agents, and conversations continue there. Off returns to the dashboards. The choice is remembered per account. Drafts still need approval.
-- **Landing v2.** When `AIDENTIFY_SITE=landing`, `/` serves the small-business page. `/v2` still serves it. v1 stays at `/v1`. `/white-label` is the agency page.
+- **Landing v2.** When `ORBOBOT_SITE=landing`, `/` serves the small-business page. `/v2` still serves it. v1 stays at `/v1`. `/white-label` is the agency page.
 
 ### Changed
 - The cost meter is informational: “Usage on your <provider> key, paid to your provider”.
 - An old expiry stamp does not lock the clinic workspace.
-- The product name is AaaS (Agents as a Service) on titles, the app, emails, public pages and docs. Vercel projects, domains, env vars, the npm package name and database names are unchanged.
+- The product name is OrboBot (Agents as a Service) on titles, the app, emails, public pages and docs. Vercel projects, domains, env vars, the npm package name and database names are unchanged.
 
 ## [2.5.0] - 2026-10-20
 
@@ -597,7 +597,7 @@ Real-customer journeys tested from start to finish (stress-test plan, phase 1).
 A safe place to test (stress-test plan, phase 0). Nothing changes for demo users.
 
 ### Added
-- **Staging copy** at https://aidentify-staging.vercel.app. It has its own database area, its own $2 AI budget and its own passwords, so test runs never touch the live demo or its $10 AI budget. See `docs/STAGING.md`.
+- **Staging copy** at https://orbobot-staging.vercel.app. It has its own database area, its own $2 AI budget and its own passwords, so test runs never touch the live demo or its $10 AI budget. See `docs/STAGING.md`.
 - **Free test AI ("mock AI").** It gives fixed, made-up answers with made-up costs, so tests cost nothing. It only switches on when two separate settings are both set, and it never quietly falls back to paid AI.
 - **Request log.** Every API call now writes one short line with which page was called, whether it worked, how long it took, how many AI calls it made and what they cost. Accounts appear only as a scrambled id, never an email.
 - **Admin metrics page** (`/api/admin/metrics`). Admins see speed, errors and AI spend per API route, plus the shared AI budget.
@@ -608,8 +608,8 @@ A safe place to test (stress-test plan, phase 0). Nothing changes for demo users
 Hosted demo and public waitlist (launch-readiness step 2).
 
 ### Added
-- **Public demo on Vercel.** Sign up with email and password at https://aidentify-demo.vercel.app. The demo uses Neon Postgres (schema `demo`) and keeps Slack and the board worker on a separate always-on box.
-- **Marketing waitlist site.** https://aidentify.vercel.app explains Agents as a Service, who it is for, benefits and features, and lets people join the waitlist. The same form also lives at `/waitlist` and `/early-access` on the demo.
+- **Public demo on Vercel.** Sign up with email and password at https://orbobot-demo.vercel.app. The demo uses Neon Postgres (schema `demo`) and keeps Slack and the board worker on a separate always-on box.
+- **Marketing waitlist site.** https://orbobot-ai.vercel.app explains Agents as a Service, who it is for, benefits and features, and lets people join the waitlist. The same form also lives at `/waitlist` and `/early-access` on the demo.
 - **Waitlist form fields.** Name, email, business type, city and WhatsApp. Email is required and checked. One row per person: the same email or WhatsApp updates the existing row instead of adding a duplicate. Admins can export CSV from `/api/waitlist?format=csv`.
 - **Shared AI with a soft $10 cap.** New demo users can chat right away on a shared OpenRouter key. Soft limits stop the shared pool (total, daily, and per-customer). Staff still count toward the pool.
 - **Bring your own AI key (BYOK).** During onboarding or later in the user menu / Settings, paste an OpenRouter, OpenAI, xAI, Google Gemini or Anthropic key. It is checked once, stored encrypted, and never shown again. BYOK users are not limited by the shared pool.
@@ -621,7 +621,7 @@ Hosted demo and public waitlist (launch-readiness step 2).
 ## [1.6.0] - 2026-10-18
 
 ### Changed (please read)
-- **AaaS is now proprietary: all rights reserved.** From this version on, nobody may use, copy, change or share the code without written permission from Phanindra Malladi / AaaS. See LICENSE.
+- **OrboBot is now proprietary: all rights reserved.** From this version on, nobody may use, copy, change or share the code without written permission from Phanindra Malladi / OrboBot. See LICENSE.
 - **Earlier versions are not taken back.** Versions up to v1.5.0 were published under the MIT License. If you got one of those versions under MIT, you keep the MIT rights for that version. The new terms apply to v1.6.0 and later.
 - **Contributions by invitation only.** Invited contributors sign a written agreement (a contributor licence agreement or a copyright assignment) before their work is merged.
 - The README, contribution guide, app settings (About) and app details now say "all rights reserved" instead of MIT.
@@ -653,8 +653,8 @@ Security basics before launch. Existing servers keep working with no changes: if
   - Weak or common passwords are refused. Staff passwords need at least 12 characters.
   - **If your server still uses an old default password,** that login is now refused. Put a strong `ADMIN_PASSWORD` (or `TEAM_PASSWORD`) in `.env` and restart: the account takes the new password automatically.
 - **The demo account needs its own password.** With `DEMO_MODE=1` you must also set `DEMO_USER_PASSWORD`; there is no default demo password any more.
-- **New default staff emails.** If you never set `ADMIN_EMAIL` / `TEAM_EMAIL`, new servers now use `admin@aidentify.local` and `team@aidentify.local`. Existing accounts are not touched.
-- **The Android app has a new ID (`com.aidentify.app`).** Android treats it as a different app: people with the old app must install the new one and sign in again, and the old one can be removed. The desktop app ID is now `com.aidentify.desktop`. No new app builds come with this release, because the Android and Windows build tools are not set up on the build machine.
+- **New default staff emails.** If you never set `ADMIN_EMAIL` / `TEAM_EMAIL`, new servers now use `admin@orbobot.local` and `team@orbobot.local`. Existing accounts are not touched.
+- **The Android app has a new ID (`com.orbobot.app`).** Android treats it as a different app: people with the old app must install the new one and sign in again, and the old one can be removed. The desktop app ID is now `com.orbobot.desktop`. No new app builds come with this release, because the Android and Windows build tools are not set up on the build machine.
 - **Installing needs repository access.** The code repository is now private, so the old `curl … | bash` one-liner no longer works. Clone it with the GitHub CLI or SSH, then run `./install.sh`; `npm run update` keeps working from that clone.
 
 ### Added
@@ -673,7 +673,7 @@ Security basics before launch. Existing servers keep working with no changes: if
 - **`npm run social:snapshot`**: a read-only snapshot of X, LinkedIn and Facebook analytics, taken in the agents' browser.
 
 ### Fixed
-- Leftover "AgentSphere" names were replaced with AaaS. Internal names that existing data depends on (a database table name and two hash prefixes) were kept on purpose so nothing breaks.
+- Leftover "AgentSphere" names were replaced with OrboBot. Internal names that existing data depends on (a database table name and two hash prefixes) were kept on purpose so nothing breaks.
 
 ## [1.3.0] - 2026-10-17: read-only X, LinkedIn and Facebook analytics snapshot in the agents' browser profile. It writes a dated report, a TSV row and screenshots, and reports signed-out or wrong-account sites instead of guessing.
 
@@ -720,7 +720,7 @@ First public open-source release.
 - Open-source project files: MIT LICENSE, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, issue and PR templates, CI syntax check (`npm run check`).
 
 ### Changed
-- Rebranded to AaaS across the UI, emails, Slack messages, prompts, docs and app names.
+- Rebranded to OrboBot across the UI, emails, Slack messages, prompts, docs and app names.
 - Slack: DMs are answered asynchronously with an instant :eyes: reaction, missed DMs are answered after a reconnect, and a watchdog forces a reconnect about 60 seconds after a pause or dead socket.
 - Goal planning always chains two or more tasks; research tasks get 25 steps; longer model timeout.
 - README rewritten for installers and contributors; the previous long README is now `docs/guide.md`.
@@ -732,10 +732,10 @@ First public open-source release.
 ## [1.1.0] - 2026-10-17
 
 ### Added
-- Initial AaaS build: web workspace with sign-in (email + password, email code, Google), agents with knowledge bases, Chief of Staff orchestrator, routines, connectors (OAuth, API keys or Composio), Gmail, Buffer social posting, web search, real browser agents, customer share links and live apps, local file or Neon Postgres storage, and Vercel deployment.
+- Initial OrboBot build: web workspace with sign-in (email + password, email code, Google), agents with knowledge bases, Chief of Staff orchestrator, routines, connectors (OAuth, API keys or Composio), Gmail, Buffer social posting, web search, real browser agents, customer share links and live apps, local file or Neon Postgres storage, and Vercel deployment.
 
-[Unreleased]: https://github.com/aidendify/AaaS/compare/v1.4.0...HEAD
-[1.4.0]: https://github.com/aidendify/AaaS/releases/tag/v1.4.0
-[1.3.0]: https://github.com/aidendify/AaaS/releases/tag/v1.3.0
-[1.2.0]: https://github.com/aidendify/AaaS/releases/tag/v1.2.0
-[1.1.0]: https://github.com/aidendify/AaaS/commit/b63634d
+[Unreleased]: https://github.com/aidendify/orbobot/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/aidendify/orbobot/releases/tag/v1.4.0
+[1.3.0]: https://github.com/aidendify/orbobot/releases/tag/v1.3.0
+[1.2.0]: https://github.com/aidendify/orbobot/releases/tag/v1.2.0
+[1.1.0]: https://github.com/aidendify/orbobot/commit/b63634d

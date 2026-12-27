@@ -36,8 +36,8 @@ test('startBrowser: falls through to the next browser, remembers the one that wo
 test('db:setup: real reason instead of a blank "Could not connect:", and the hint matches it', () => {
   assert.equal(connectError(new AggregateError([Object.assign(new Error(''), { code: 'ECONNREFUSED' })], '')), 'ECONNREFUSED');
   assert.match(connectError({}), /no answer from the database server/);
-  assert.match(connectHint('password authentication failed for user "aidentify"'), /login is wrong/);
-  assert.match(connectHint('database "aidentify" does not exist'), /does not exist yet/);
+  assert.match(connectHint('password authentication failed for user "orbobot"'), /login is wrong/);
+  assert.match(connectHint('database "orbobot" does not exist'), /does not exist yet/);
   assert.match(connectHint('ECONNREFUSED'), /Start PostgreSQL first/);
 });
 

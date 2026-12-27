@@ -6,7 +6,7 @@
 //      password to the one in DATABASE_URL. Nothing in .env is changed and no password is printed.
 //   3. runs the normal table setup (npm run db:setup)
 // Options:  --admin-user postgres   --admin-password <pw>  (or env PGADMIN_PASSWORD; otherwise it asks)
-//           --app-role   (TEN-1) also create the app's own login aaas_app with the admin login, for when the owner login
+//           --app-role   (TEN-1) also create the app's own login orbobot_app with the admin login, for when the owner login
 //                        may not create logins; the setup then grants it and points DATABASE_URL at it.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,7 +17,7 @@ import crypto from 'node:crypto';
 import { connect, dbLoginProblem, appRoleSql, APP_ROLE } from '../lib/db.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ENV_FILE = process.env.AIDENTIFY_ENV_FILE || path.join(ROOT, '.env');
+const ENV_FILE = process.env.ORBOBOT_ENV_FILE || path.join(ROOT, '.env');
 const args = process.argv.slice(2);
 const opt = (n) => { const i = args.indexOf('--' + n); return i >= 0 && args[i + 1] ? args[i + 1] : ''; };
 const mask = (u) => String(u).replace(/(\/\/[^:/@]+:)[^@]*@/, '$1****@');
@@ -55,7 +55,7 @@ async function main() {
   const url = (process.env.DATABASE_URL || '').trim() || envFileValue('DATABASE_URL');
   if (!url) {
     console.log('DATABASE_URL is empty in .env, so the app uses its local file (data/kv.json). Nothing to fix.');
-    console.log('To use PostgreSQL, put e.g. DATABASE_URL=postgres://aidentify:CHOOSE-A-PASSWORD@127.0.0.1:5432/aidentify in .env and run npm run db:fix again.');
+    console.log('To use PostgreSQL, put e.g. DATABASE_URL=postgres://orbobot:CHOOSE-A-PASSWORD@127.0.0.1:5432/orbobot in .env and run npm run db:fix again.');
     return;
   }
   let u; try { u = new URL(url); } catch { console.error('DATABASE_URL in .env is not a valid address: ' + mask(url)); process.exit(2); }
@@ -69,7 +69,7 @@ async function main() {
     console.error('\nStart PostgreSQL first:\n  Windows: press Win+R, type services.msc, find "postgresql-x64-…", click Start.\n  Mac:     brew services start postgresql@16\n  Linux:   sudo service postgresql start\nThen run npm run db:fix again.');
     process.exit(2);
   }
-  if (!user || !pass) { console.error('DATABASE_URL must contain a user and a password, e.g. postgres://aidentify:PASSWORD@127.0.0.1:5432/aidentify'); process.exit(2); }
+  if (!user || !pass) { console.error('DATABASE_URL must contain a user and a password, e.g. postgres://orbobot:PASSWORD@127.0.0.1:5432/orbobot'); process.exit(2); }
 
   const adminUser = opt('admin-user') || 'postgres';
   let adminPw = opt('admin-password') || process.env.PGADMIN_PASSWORD || '';
@@ -90,7 +90,7 @@ async function main() {
     const pw = crypto.randomBytes(24).toString('base64url');
     for (const text of appRoleSql(opt('app-user') || APP_ROLE, pw)) await c.q(text);
     console.log('✓ App login "' + (opt('app-user') || APP_ROLE) + '" created (no superuser, no BYPASSRLS).');
-    appEnv = { AAAS_APP_PASSWORD: pw };
+    appEnv = { ORBOBOT_APP_PASSWORD: pw };
     if (!first) { await c.close(); return setup(appEnv); }
   }
   const role = await c.q('select 1 from pg_roles where rolname = $1', [user]);

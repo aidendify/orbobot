@@ -152,8 +152,8 @@ test('TEN-1.2: the pricing team sees billing rows only; only an admin reads ever
     const A = (await s.api('/api/auth/signup', { email: 'tp@example.com', name: 'TP', password: PW })).d.token;
     const data = { rev: 0, agents: [{ id: 1, name: 'Nudge', kind: 'nudge', status: 'active', kb: [{ title: 'Secret', text: 'TP-ONLY-SECRET' }] }] };
     assert.equal((await req(s, 'PUT', '/api/kv', { k: 'as_data:tp@example.com', v: JSON.stringify(data) }, A)).status, 200);
-    const team = (await s.api('/api/auth/login', { email: 'team@aidentify.local', password: STAFF })).d.token;
-    const admin = (await s.api('/api/auth/login', { email: 'admin@aidentify.local', password: STAFF })).d.token;
+    const team = (await s.api('/api/auth/login', { email: 'team@orbobot.local', password: STAFF })).d.token;
+    const admin = (await s.api('/api/auth/login', { email: 'admin@orbobot.local', password: STAFF })).d.token;
     assert.ok(team && admin, 'staff logins exist');
     const pricing = await s.api('/api/kv', undefined, team);
     assert.equal(pricing.status, 200);

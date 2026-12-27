@@ -59,7 +59,7 @@ test('fake sample phone never reaches a real account or a site; "book a booking"
   assert.equal(bookA({ meet: 'booking' }), 'make a booking'); assert.equal(bookA({ meet: 'appointment' }), 'book an appointment'); assert.equal(bookA({ meet: 'site visit' }), 'book a site visit');
   assert.equal(packPath('other'), '/dashboard'); assert.equal(packForPath('/Other'), 'other', 'the old URL still opens the dashboard'); assert.equal(packForPath('/dashboard'), 'other');
   const html = read('clinic.html');
-  assert.match(html, /<title>AIdentify · Your AI team<\/title>/);
+  assert.match(html, /<title>OrboBot · Your AI team<\/title>/);
   assert.match(html, /if \(!token\) \{ try \{ render\(\); \}/, 'the sign-in form paints before the meta fetch');
   assert.match(html, /function tourStart\(\)/); assert.doesNotMatch(html, /tourDue\(\)\) tourAt = 0/);
   assert.equal(JSON.parse(read('vercel.json')).redirects.some((r) => r.source === '/dashboard'), false);

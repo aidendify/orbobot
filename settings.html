@@ -180,12 +180,12 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button,a[d
   if(d.rall!=null){try{await api('/api/settings/routines',{all:true,paused:d.rall==='1'});toast(d.rall==='1'?'All routines paused':'All routines resumed');render()}catch(x){toast(x.message)}return}
   if(d.rt){try{await api('/api/settings/routines',{id:d.rt,paused:d.p==='1'});render()}catch(x){toast(x.message)}return}
   if(d.memdel||d.memall){if(d.memall&&!confirm('Forget every memory of this agent?'))return;try{await api('/api/settings/memory/delete',d.memall?{aid:d.memall,all:true}:{aid:d.aid,id:d.memdel});render()}catch(x){toast(x.message)}return}
-  if('memexp' in d){const m=await api('/api/settings/memory');dl('aaas-memories.json',JSON.stringify(m,null,2));return}
-  if('backup' in d){const r=await api('/api/settings/backup',null,true);if(!r.ok)return toast('Backup failed');const b=await r.blob();dl('aaas-backup-'+new Date().toISOString().slice(0,10)+'.json',b);return}
+  if('memexp' in d){const m=await api('/api/settings/memory');dl('orbobot-memories.json',JSON.stringify(m,null,2));return}
+  if('backup' in d){const r=await api('/api/settings/backup',null,true);if(!r.ok)return toast('Backup failed');const b=await r.blob();dl('orbobot-backup-'+new Date().toISOString().slice(0,10)+'.json',b);return}
   if('updcheck' in d){await api('/api/settings/update?force=1');return render()}
   if('pw' in d){const out=$('#pwres');try{const r=await api('/api/settings/password',{account:$('#pwacc').value,next:$('#pwnew').value});$('#pwnew').value='';out.innerHTML=`<span class="ok">Password changed for ${esc(r.account)}.</span>`;S=await api('/api/settings')}catch(x){out.innerHTML=`<span class="bad">${esc(x.message)}</span>`}return}
   if('signout' in d){if(!confirm('Sign out every other account on this server?'))return;try{const r=await api('/api/settings/signout-all',{exceptMe:true});$('#sores').innerHTML=`<span class="ok">${r.accounts} account(s) signed out.</span>`}catch(x){toast(x.message)}return}
-  if('diag' in d){const r=await api('/api/settings/diagnostics');dl('aaas-diagnostics.json',JSON.stringify(r,null,2));return}
+  if('diag' in d){const r=await api('/api/settings/diagnostics');dl('orbobot-diagnostics.json',JSON.stringify(r,null,2));return}
   if('relog' in d)return render();
   if(t.id==='menu')return $('nav')&&$('nav').classList.toggle('open');
 });

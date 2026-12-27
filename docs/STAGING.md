@@ -2,14 +2,14 @@
 
 ## Clinic team on a new Vercel project
 
-`/clinic` is already in `vercel.json` (static page, `/api` and `/book` rewrite to `api/index.js`). Create a **new** Vercel project for a CEO review. Do not link, deploy, or promote `aidentify` or `aidentify-demo`. The existing `aidentify-staging` project is a separate app; leave it alone unless someone asks to update that one.
+`/clinic` is already in `vercel.json` (static page, `/api` and `/book` rewrite to `api/index.js`). Create a **new** Vercel project for a CEO review. Do not link, deploy, or promote `orbobot` or `orbobot-demo`. The existing `orbobot-staging` project is a separate app; leave it alone unless someone asks to update that one.
 
 Minimum env for the new project: `SESSION_SECRET`, `DATABASE_URL`, `APP_URL`, `CRON_SECRET`. Add `CLINIC_DEMO=1` so **Explore the sample clinic** is visible, and `CLINIC_DEMO_PLATFORM_KEY=1` so that sample can run agent calls without asking for a key. The screen says Demo key, demo only. Leave `CLINIC_DEMO_PLATFORM_KEY` unset on a client’s own server. A real account still saves its own OpenRouter, OpenAI, xAI, Gemini or Anthropic key before agent calls run. `OPENROUTER_API_KEY` is the server key behind that demo flag. `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` turn on **Continue with Google**. The full table is in the README under “Small-business team”. No secrets belong in git.
 
 ## Staging copy
 
 ## Staging copy
-- URL: https://aidentify-staging.vercel.app (Vercel project `aidentify-staging`, team `aidentify`). Deploys are CLI-only, from a separate folder linked to that project, so a deploy can never land on `aidentify-demo` or `aidentify`.
+- URL: https://orbobot-staging.vercel.app (Vercel project `orbobot-staging`, team `orbobot`). Deploys are CLI-only, from a separate folder linked to that project, so a deploy can never land on `orbobot-demo` or `orbobot`.
 - Database: the same Neon database as the demo, but its own schema `staging`. The app creates the schema and tables on first start (`DATABASE_SCHEMA=staging`).
 - AI: the sample business uses `CLINIC_DEMO_PLATFORM_KEY=1` with the server key. `PLATFORM_AI_BUDGET_USD` is an internal cap on that demo key, not a product allowance. The project also has its own `SESSION_SECRET`, `CRON_SECRET` and admin password. The values live only in Vercel and in a chmod 600 file on the box, never in git.
 - Normally it runs on the **mock AI** (`AI_PROVIDER=mock` + `AI_MOCK=on`), so tests cost nothing. To run on real AI, remove those two variables and redeploy. When you're done, put them back.
@@ -30,7 +30,7 @@ Minimum env for the new project: `SESSION_SECRET`, `DATABASE_URL`, `APP_URL`, `C
 
 ## End-to-end scenarios (`test/e2e/run.mjs`)
 ```
-E2E_CRON_SECRET=… E2E_ADMIN_EMAIL=… E2E_ADMIN_PASSWORD=… npm run e2e -- --base https://aidentify-staging.vercel.app [--only a,b] [--label "…"]
+E2E_CRON_SECRET=… E2E_ADMIN_EMAIL=… E2E_ADMIN_PASSWORD=… npm run e2e -- --base https://orbobot-staging.vercel.app [--only a,b] [--label "…"]
 ```
 - Four scenarios: agency owner, lead flow, BYOK, and outside script. Each creates throwaway `e2e-<time>-<x>@example.com` accounts and deletes them at the end.
 - Results are appended to `test/e2e/REPORT.md`.
@@ -45,7 +45,7 @@ E2E_CRON_SECRET=… E2E_ADMIN_EMAIL=… E2E_ADMIN_PASSWORD=… npm run e2e -- --
   - Interval: every minute
 
   Due routines run on each call. Overlapping calls are safe, because each routine is locked for 10 minutes while it runs. Keep the secret only in the pinger's header settings.
-- The landing project (`aidentify`) shares `vercel.json`. Its cron gets 401 because it has no `CRON_SECRET`, which is harmless.
+- The landing project (`orbobot`) shares `vercel.json`. Its cron gets 401 because it has no `CRON_SECRET`, which is harmless.
 
 ## Region (v1.9.0)
 - `vercel.json` pins functions to `sin1` (Singapore), next to the Neon database (`ap-southeast-1`) and close to users in India. Before this, functions ran in `iad1` (Washington), and every database query crossed the Pacific (about 220 ms each).

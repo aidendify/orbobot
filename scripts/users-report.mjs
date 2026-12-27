@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const opt = (n) => { const i = args.indexOf('--' + n); return i >= 0 && args[i + 1] ? args[i + 1] : ''; };
 function loadEnv() {
-  const f = process.env.AIDENTIFY_ENV_FILE || path.join(ROOT, '.env');
+  const f = process.env.ORBOBOT_ENV_FILE || path.join(ROOT, '.env');
   if (!fs.existsSync(f)) return;
   for (const line of fs.readFileSync(f, 'utf8').split(/\r?\n/)) {
     const equals = line.indexOf('=');
@@ -35,7 +35,7 @@ function sinceMs(s) {
 }
 const COLS = ['email', 'name', 'signed_up_at', 'last_seen_at', 'sign_in_method', 'business', 'industry', 'city', 'business_phone', 'suspended'];
 
-// the same fields as the aaas_users view, from data/kv.json
+// the same fields as the orbobot_users view, from data/kv.json
 export function usersFromKv(kvObj) {
   const get = (k) => { const r = kvObj[k]; try { return r ? (typeof r.v === 'string' ? JSON.parse(r.v) : r.v) : null; } catch { return null; } };
   const users = get('as_users') || {};
@@ -56,10 +56,10 @@ async function main() {
   const since = sinceMs(opt('since')), url = (process.env.DATABASE_ADMIN_URL || process.env.DATABASE_URL || '').trim(), S = process.env.DATABASE_SCHEMA ? '"' + process.env.DATABASE_SCHEMA + '".' : '';
   let rows, from;
   if (args.includes('--logins')) {
-    if (!url) { console.error('Sign-in history is kept in PostgreSQL (aaas_logins). Set it up first: npm run db:setup'); process.exit(2); }
+    if (!url) { console.error('Sign-in history is kept in PostgreSQL (orbobot_logins). Set it up first: npm run db:setup'); process.exit(2); }
     const c = await openSystem(url, { migrate: false }); // TEN-1: the owner login, reading in system scope (RLS would show nothing otherwise)
     await upToDate(c);
-    rows = (await c.sys(`select email, event, method, to_char(at at time zone 'Asia/Kolkata', 'YYYY-MM-DD HH24:MI') as at_ist from ${S}aaas_logins where at >= to_timestamp($1::double precision / 1000) order by at desc`, [since])).map((r) => ({ ...r }));
+    rows = (await c.sys(`select email, event, method, to_char(at at time zone 'Asia/Kolkata', 'YYYY-MM-DD HH24:MI') as at_ist from ${S}orbobot_logins where at >= to_timestamp($1::double precision / 1000) order by at desc`, [since])).map((r) => ({ ...r }));
     await c.close();
     console.log(`${rows.length} sign-ups/sign-ins${since ? ' since ' + opt('since') : ''}:`);
     console.table(rows.slice(0, 200));
@@ -70,10 +70,10 @@ async function main() {
     const c = await openSystem(url, { migrate: false }); // TEN-1: the owner login, reading in system scope (RLS would show nothing otherwise)
     await upToDate(c);
     rows = (await c.sys(`select email, name, to_char(signed_up_at, 'YYYY-MM-DD HH24:MI') as signed_up_at, to_char(last_seen_at, 'YYYY-MM-DD HH24:MI') as last_seen_at, sign_in_method, business, industry, city, business_phone, suspended, account_type
-      from ${S}aaas_users where signed_up_at >= (to_timestamp($1::double precision / 1000) at time zone 'Asia/Kolkata') order by signed_up_at desc nulls last`, [since]));
+      from ${S}orbobot_users where signed_up_at >= (to_timestamp($1::double precision / 1000) at time zone 'Asia/Kolkata') order by signed_up_at desc nulls last`, [since]));
     await c.close(); from = 'PostgreSQL';
   } else {
-    const dataDir = process.env.AIDENTIFY_DATA_DIR ? path.resolve(process.env.AIDENTIFY_DATA_DIR) : path.join(ROOT, 'data'), kv = path.join(dataDir, 'kv.json');
+    const dataDir = process.env.ORBOBOT_DATA_DIR ? path.resolve(process.env.ORBOBOT_DATA_DIR) : path.join(ROOT, 'data'), kv = path.join(dataDir, 'kv.json');
     if (!fs.existsSync(kv)) { console.error('No data yet (no DATABASE_URL and no data/kv.json).'); process.exit(2); }
     rows = usersFromKv(JSON.parse(fs.readFileSync(kv, 'utf8')) || {}).filter((u) => u.joined >= since).sort((a, b) => b.joined - a.joined);
     from = 'data/kv.json (no DATABASE_URL — run npm run db:setup to move to PostgreSQL)';

@@ -1,6 +1,6 @@
 # Landing v2 research
 
-Date: 20 October 2026. Public pages and docs only. No accounts were created, and no numbers below are copied onto the AaaS page unless they are a fact about AaaS itself.
+Date: 20 October 2026. Public pages and docs only. No accounts were created, and no numbers below are copied onto the OrboBot page unless they are a fact about OrboBot itself.
 
 v1 (`waitlist.html`) is a dark, black-canvas page aimed at agencies and digital / email marketers. v2 is a different audience: the owner of one small business. Agency white-label stays off that page.
 
@@ -52,13 +52,13 @@ Reviewed: GoHighLevel / HighLevel, Relevance AI, Lindy, Sintra, Artisan, 11x, Ma
 
 ## Patterns to refuse
 
-- **Invented proof.** Logo walls, star ratings, “40,000 businesses”, “$100M influenced” and testimonial carousels are the category default. AaaS does not have that evidence. A blank “early access” line is more credible than a fake one.
+- **Invented proof.** Logo walls, star ratings, “40,000 businesses”, “$100M influenced” and testimonial carousels are the category default. OrboBot does not have that evidence. A blank “early access” line is more credible than a fake one.
 - **Cute fictional staff with stock faces.** Named characters work for Sintra. They also imply a person. Use role names that match the product (Chief of Staff, Front desk, Follow-up).
 - **“Autopilot” and “stop hiring humans”.** Artisan and 11x sell unattended outbound. That fights the approvals-first product, and it is the wrong tone for a clinic.
-- **“1,500 integrations”.** Lindy and Sintra can say it. AaaS’s customer channels are WhatsApp, SMS, Gmail, Google Calendar and website chat. Slack exists for the product’s own bot, not as a customer inbox promise.
+- **“1,500 integrations”.** Lindy and Sintra can say it. OrboBot’s customer channels are WhatsApp, SMS, Gmail, Google Calendar and website chat. Slack exists for the product’s own bot, not as a customer inbox promise.
 - **Agency on the homepage.** GoHighLevel leads with agencies because that is their market. Here it pulls the page back to v1. One nav link is enough.
 - **Crossed-out discount prices.** Sintra’s $97 → $48.50 trains distrust. Publish the rupee figure once.
-- **A public marketplace.** Sintra has one. AaaS’s playbooks are three built-in starters plus a file you export and install. Installed workflows stay drafts. Calling that a marketplace would be false.
+- **A public marketplace.** Sintra has one. OrboBot’s playbooks are three built-in starters plus a file you export and install. Installed workflows stay drafts. Calling that a marketplace would be false.
 - **Voice, one-click WhatsApp signup, DLT registration, card checkout.** None of these exist. The front desk cannot be set to full auto. A payment step never charges anyone. Saving a hostname does not buy a domain or issue a certificate.
 
 ## What v2 should make someone believe
@@ -95,7 +95,7 @@ These are facts about the current product (v2.4), or they are labelled as target
 - **No fake social proof.** A strip of product facts only, each one qualified (target, default, or a count of channels).
 - **White Label** is a nav item and its own page. The main page does not explain resale, client workspaces or the agency price.
 - **Same waitlist.** `POST /api/waitlist`, the same fields, honeypot and consent. Business types are the 14 from `lib/waitlist.js`, empty first option, `required`. The white-label form may preselect Agency.
-- **Home is v2 on the landing site.** `AIDENTIFY_SITE=landing` copies `landing-v2.html` to `index.html`. `/v2` still serves that page. v1 stays at `/v1` as `waitlist.html`. `/white-label` is the agency page. The product server (no `AIDENTIFY_SITE=landing`) still serves the app at `/`.
+- **Home is v2 on the landing site.** `ORBOBOT_SITE=landing` copies `landing-v2.html` to `index.html`. `/v2` still serves that page. v1 stays at `/v1` as `waitlist.html`. `/white-label` is the agency page. The product server (no `ORBOBOT_SITE=landing`) still serves the app at `/`.
 
 ## Sources
 

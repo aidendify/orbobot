@@ -36,18 +36,18 @@ test('each pack path serves the app and the account reports its own path', async
     // "/" is the public home page whose Sign in opens /clinic; the workplace app is at /app and still answers /?bot=1 (Bot Mode frame)
     const homePage = await (await fetch(s.base + '/')).text();
     assert.match(homePage, /Hire an AI team\./); assert.match(homePage, /href="\/Aesthetic" class="hide-sm">Sign in/); assert.match(homePage, /href="\/Aesthetic#signup" data-start class="btn-dark">Get started/);
-    for (const route of ['/why-aidentify', '/benefits', '/how-it-works', '/who-its-for', '/features', '/faq']) {
+    for (const route of ['/why-orbobot', '/benefits', '/how-it-works', '/who-its-for', '/features', '/faq']) {
       for (const path of [route, `${route}/`]) {
         const response = await fetch(s.base + path);
         assert.equal(response.status, 200, path);
         assert.match(await response.text(), /<script src="\/home\.js"><\/script>/, path);
       }
     }
-    const logo = await fetch(s.base + '/aidentify-logo-horizontal-on-dark.svg');
+    const logo = await fetch(s.base + '/orbobot-logo-horizontal-on-dark.svg');
     assert.equal(logo.status, 200);
     assert.match(logo.headers.get('content-type'), /^image\/svg\+xml/);
-    assert.equal((await fetch(s.base + '/logos/aidentify.png')).status === 200, false, 'the old face-profile logo is gone');
-    const mark = await fetch(s.base + '/brand/aidentify-logo.svg');
+    assert.equal((await fetch(s.base + '/logos/orbobot.png')).status === 200, false, 'the old face-profile logo is gone');
+    const mark = await fetch(s.base + '/brand/orbobot-logo.svg');
     assert.equal(mark.status, 200);
     assert.match(mark.headers.get('content-type'), /^image\/svg\+xml/);
     assert.match(await mark.text(), /<svg[\s\S]*#F28A3A/); // new single-idea mark (brand kit Dec 15)

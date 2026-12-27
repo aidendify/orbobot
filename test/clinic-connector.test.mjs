@@ -82,7 +82,7 @@ test('demo connector, webhook, visit notes and health stay inside the account', 
     const formToken = clinic.d.formPath.split('/').pop();
     const hooked = await fetch(s.base + '/api/clinic/connectors/webhook/' + formToken, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-aaas-connector-secret': 'hook-secret-test' },
+      headers: { 'content-type': 'application/json', 'x-orbobot-connector-secret': 'hook-secret-test' },
       body: JSON.stringify({ patients: [{ name: 'Webhook Patient', phone: '919000000333', last_visit: '2026-10-01' }], csv: '' }),
     });
     const hookedBody = await hooked.json();
@@ -125,7 +125,7 @@ test('webhook stays closed when the secret is unset', async () => {
     const clinic = await s.api('/api/clinic/role', { role: 'dental' }, demo.d.token);
     const token = clinic.d.formPath.split('/').pop();
     const res = await fetch(s.base + '/api/clinic/connectors/webhook/' + token, {
-      method: 'POST', headers: { 'content-type': 'application/json', 'x-aaas-connector-secret': 'anything' },
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-orbobot-connector-secret': 'anything' },
       body: JSON.stringify({ patients: [{ name: 'Closed', phone: '919000000444' }] }),
     });
     assert.equal(res.status, 404);

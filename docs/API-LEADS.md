@@ -32,7 +32,7 @@ Bad input gets `400 bad_lead` with a plain message.
 **Safety:** writes run under the per-customer data lock and bump the workspace revision. An open browser tab with older data gets the usual "updated from another session" merge instead of overwriting. Writing leads never sends, posts or queues anything.
 
 ```bash
-B=https://aidentify-demo.vercel.app
+B=https://orbobot-demo.vercel.app
 TOKEN=$(curl -s -X POST $B/api/auth/login -H 'Content-Type: application/json' -d '{"email":"you@example.com","password":"…"}' | jq -r .token)
 curl -s -X POST $B/api/leads -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -d '{"name":"Ravi Kumar","email":"ravi@example.com","phone":"+91 90000 00000","source":"Website","notes":"Agency owner, wants WhatsApp lead follow-ups for 5 clients","followUp":{"in_days":3,"message":"Check if Ravi saw the proposal"}}'

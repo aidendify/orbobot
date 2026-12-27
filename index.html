@@ -1608,7 +1608,7 @@ function profile(){
 $('#pwBtn').innerHTML=ic('eye',18);
 $('#pwBtn').onclick=()=>{const i=$('#aPass'),show=i.type==='password';i.type=show?'text':'password';$('#pwBtn').innerHTML=ic(show?'eyeoff':'eye',18);$('#pwBtn').setAttribute('aria-label',show?'Hide password':'Show password')};
 // password rules: same as the server (min 8 for customers, no common/easy ones); the server has the final say
-const PW_COMMON=/^(password|passw0rd|qwerty|qwertyuiop|letmein|welcome|changeme|admin|team|demo|iloveyou|aidentify|aaas|abc|12345678|123456789|1234567890|11111111|00000000)\d*$/i;
+const PW_COMMON=/^(password|passw0rd|qwerty|qwertyuiop|letmein|welcome|changeme|admin|team|demo|iloveyou|orbobot|abc|12345678|123456789|1234567890|11111111|00000000)\d*$/i;
 function pwRules(inp,ul){if(!inp||!ul)return true;const v=inp.value,len=v.length>=8,easy= !(PW_COMMON.test(v)||/^(.)\1+$/.test(v)||/^\d+$/.test(v));
   ul.querySelectorAll('li').forEach(li=>{const ok=li.dataset.r==='len'?len:easy;li.classList.toggle('ok',!!v&&ok);li.classList.toggle('bad',!!v&&!ok)});return len&&easy}
 $('#aPass').addEventListener('input',()=>{if(mode==='up')pwRules($('#aPass'),$('#aRules'))});
@@ -2212,7 +2212,7 @@ function deployModal(id,msg){
     go.disabled=true;li.forEach(x=>x.className='');li[0].className='on';bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;bar.style.transition='width 3.6s linear';bar.style.width='100%';
     [0,1,2,3].forEach(i=>setTimeout(()=>{const l=document.querySelectorAll('#depSteps li');if(!l[i])return;l[i].className='ok';if(l[i+1])l[i+1].className='on'},900*(i+1)));
     setTimeout(()=>{
-      const ver='1.0.'+a.deploys.length,url=`https://${slug(a)}${env==='staging'?'.staging':''}.aaas.example`;
+      const ver='1.0.'+a.deploys.length,url=`https://${slug(a)}${env==='staging'?'.staging':''}.orbobot.example`;
       a.deploys.forEach(x=>{if(x.env===env&&x.status==='live')x.status='replaced'});
       const d={env,version:ver,at:Date.now(),url,status:'live'};a.deploys.unshift(d);a.deploy=d;a.version=ver;
       log(a.kind,a.name+' deployed to '+env,'Version '+ver);refresh();
@@ -2368,7 +2368,7 @@ function newKey(){
   },'Create');
 }
 function revKey(id){const u=users[user.email];if(!u)return;okd('Revoke this key?',()=>{u.keys=(u.keys||[]).filter(k=>k.id!==id);saveUsers();renderTab();say('Key revoked')},'Revoke')}
-function exportData(){loadReqs();dlFile('aaas-data.json',JSON.stringify({exportedAt:new Date().toISOString(),profile:{name:user.name,email:user.email},agents:isStaff()?[]:agents,tasks:isStaff()?[]:tasks,requests:reqs.filter(r=>r.by===user.email)},null,2))}
+function exportData(){loadReqs();dlFile('orbobot-data.json',JSON.stringify({exportedAt:new Date().toISOString(),profile:{name:user.name,email:user.email},agents:isStaff()?[]:agents,tasks:isStaff()?[]:tasks,requests:reqs.filter(r=>r.by===user.email)},null,2))}
 function resetData(){okd('Reset your agents and activity to the sample data?',()=>{ST.del('as_data:'+user.email);loadData();refresh();say('Sample data restored')},'Reset')}
 function delAccount(){
   const u=users[user.email];if(!u||user.imp)return say('Not available for this account.');
@@ -3836,7 +3836,7 @@ async function wpSend(text,retryOf,opt){opt=opt||{};
   if(!liveC.msgs.includes(m)){const oldM=liveC.msgs.find(x=>String(x.id)===String(m.id));if(oldM)Object.assign(oldM,m);else liveC.msgs.push(m)}
   wpTrim();saveData();wpPaint(m);
   if(!$('#wpm-'+m.id)||$('#wpm-'+m.id).textContent.includes('Thinking…'))renderTab();
-  if((botMode||miniMode)&&window.parent&&window.parent!==window){try{window.parent.postMessage({type:'aaas-sync'},location.origin)}catch(_){}}
+  if((botMode||miniMode)&&window.parent&&window.parent!==window){try{window.parent.postMessage({type:'orbobot-sync'},location.origin)}catch(_){}}
   if($('#wpGo')){$('#wpGo').disabled=false;$('#wpGo').classList.remove('busy')}
   if(ag)log(ag.kind,ag.name+' replied',text.slice(0,80));else log('research','Workplace question answered',text.slice(0,80));
 }
@@ -4004,7 +4004,7 @@ function wpCnDone(d){if(!d||d.type!=='as-conn')return;
 let wpCxWait=null;
 window.addEventListener('message',e=>{if(e.origin===location.origin)wpCnDone(e.data)});
 // The owner app hands Chief a task ("Publish now with Chief"): send it as the owner's message once signed in.
-let wpAskSeen='';window.addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;if(e.data.type==='aaas-reload-kv'){if(!wpRun&&typeof SYNC.reload==='function')SYNC.reload().catch(()=>{});return}if(e.data.type!=='aaas-ask')return;const t=String(e.data.text||'').slice(0,4000);if(!t)return;try{e.source.postMessage({type:'aaas-ask-ok'},location.origin)}catch(_){}if(wpAskSeen===t)return;const go=()=>{if(!user||typeof wpSend!=='function'){setTimeout(go,400);return}wpAskSeen=t;try{if(tab!=='My Workplace'){tab='My Workplace';renderTab()}}catch(_){}wpSend(t)};go()});
+let wpAskSeen='';window.addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;if(e.data.type==='orbobot-reload-kv'){if(!wpRun&&typeof SYNC.reload==='function')SYNC.reload().catch(()=>{});return}if(e.data.type!=='orbobot-ask')return;const t=String(e.data.text||'').slice(0,4000);if(!t)return;try{e.source.postMessage({type:'orbobot-ask-ok'},location.origin)}catch(_){}if(wpAskSeen===t)return;const go=()=>{if(!user||typeof wpSend!=='function'){setTimeout(go,400);return}wpAskSeen=t;try{if(tab!=='My Workplace'){tab='My Workplace';renderTab()}}catch(_){}wpSend(t)};go()});
 try{new BroadcastChannel('as-conn').onmessage=e=>wpCnDone(e.data)}catch(e){}
 function wpLogo(x,sz,dot){const src=x.img||WP_LOGOS[x.id];
   return `<span class="wp-ctw"><span class="wp-ct${sz>30?' lg':''}${sz<20?' xs':''}" style="--h:${x.hue}">${src?`<img src="${esc(src)}" alt="" width="${sz}" height="${sz}" data-f="${esc(ic(x.icon||'plug',sz))}" onerror="this.outerHTML=this.dataset.f">`:ic(x.icon,sz)}</span>${dot?`<i class="wp-cdot ${dot}" aria-hidden="true"></i>`:''}</span>`}
@@ -4027,7 +4027,7 @@ const wpApOwn=()=>wpCnAll().filter(x=>x.custom||!WP_TOOLKIT[x.id]&&!x.cx);
 function wpApOwnHtml(){const L=wpApOwn();
   return `<div class="ap-hrow"><h2 class="ap-h">With your own key <small>${L.length}</small></h2><button type="button" class="link" data-act="wpCnNew">+ New connector</button></div><p class="ap-sub">payments, WhatsApp and your own custom connectors: paste a key or token once.</p>
     <div class="ap-grid">${L.map(x=>`<button type="button" class="ap-card" data-act="wpApOld" data-k="${esc(x.id)}">${wpLogo(x,30,wpCnState(x.id))}<div><div class="ap-nm"><span>${esc(x.name)}</span></div><div class="ap-meta">${esc(x.sd||x.cat||'')}</div></div>${wpCnState(x.id)?'<span class="ap-act">1 Active</span>':''}</button>`).join('')}</div>`}
-function wpAppsOpen(){if(miniMode){try{parent.postMessage({type:'aaas-mini',full:true},location.origin)}catch(e){}}
+function wpAppsOpen(){if(miniMode){try{parent.postMessage({type:'orbobot-mini',full:true},location.origin)}catch(e){}}
   wpRmClose&&wpRmClose();Object.assign(wpAp,{open:null,info:null,msg:null});
   $('#modal').innerHTML=`<div class="ov wp-apov" id="ov"><div class="modal wp-apps${botMode&&!miniMode?' bf':''}" role="dialog" aria-modal="true" aria-label="Apps"><div class="ap-top"><button type="button" class="btn gh sm ap-back" data-act="close" aria-label="Close Apps">← Back</button><div class="ap-tabs" role="tablist" id="apTabs"></div><div class="ap-q">${ic('search',15)}<input id="apQ" type="search" placeholder="Search apps" value="${esc(wpAp.q)}" aria-label="Search apps" autocomplete="off"></div></div><div class="ap-body"><div class="ap-main" id="apMain"><div class="ap-empty">Loading apps…</div></div><aside class="ap-side" id="apSide"></aside></div><div id="apDr"></div></div></div>`;
   const q=$('#apQ');let t=null;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{wpAp.q=q.value.trim();wpApLoad()},220)};q.focus();

@@ -23,7 +23,7 @@ pipeline {
 ```
 
 Names in quotes (`node20`, `SonarQube`) are whatever the Jenkins server calls its Node.js tool and SonarQube server.
-If the SonarQube project key is not `AIdentify`, pass it: `sonar-scanner -Dsonar.projectKey=<key>`.
+If the SonarQube project key is not `OrboBot`, pass it: `sonar-scanner -Dsonar.projectKey=<key>`.
 
 Optional: set `DATABASE_URL_TEST` to an empty PostgreSQL database to also run the PostgreSQL tests (they use their own
 schema and remove it afterwards).

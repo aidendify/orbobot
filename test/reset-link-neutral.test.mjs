@@ -1,4 +1,4 @@
-// Dec 15 clinic test: the reset link must open the neutral AIdentify page (/start), not an industry page like /Aesthetic.
+// Dec 15 clinic test: the reset link must open the neutral OrboBot page (/start), not an industry page like /Aesthetic.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

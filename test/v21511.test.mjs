@@ -29,7 +29,7 @@ test('Chief panel inside the dashboard follows the app theme (light after sign-i
 
 test('landing sign-up hands the typed email to the create-account screen only', () => {
   const clinic = read('clinic.html');
-  assert.match(clinic, /sessionStorage\.getItem\('aidentify_intent'\)/);
+  assert.match(clinic, /sessionStorage\.getItem\('orbobot_intent'\)/);
   assert.match(clinic, /authEmail = intent\.email\.slice\(0, 200\)/);
   const js = read('home.js');
   assert.doesNotMatch(js, /fetch\(|XMLHttpRequest|sendBeacon/, 'the landing never sends what was typed anywhere');

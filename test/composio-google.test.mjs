@@ -27,7 +27,7 @@ function fakeComposio() {
 test('server key: a user who never signed in to Composio can connect Gmail, Calendar and Drive as their own Composio user', async () => {
   const { srv, log } = fakeComposio();
   await new Promise((r) => srv.listen(0, '127.0.0.1', r));
-  const s = await startServer({ RATE_LIMIT: 'off', COMPOSIO_API_KEY: 'test-composio-key', COMPOSIO_BASE_URL: 'http://127.0.0.1:' + srv.address().port + '/api/v3.1', APP_URL: 'https://aaas.example' });
+  const s = await startServer({ RATE_LIMIT: 'off', COMPOSIO_API_KEY: 'test-composio-key', COMPOSIO_BASE_URL: 'http://127.0.0.1:' + srv.address().port + '/api/v3.1', APP_URL: 'https://orbobot.example' });
   try {
     const tok = (await s.api('/api/auth/signup', { email: 'g@example.com', name: 'G', password: PW })).d.token;
     const info = await s.api('/api/connectors', undefined, tok);

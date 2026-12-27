@@ -13,7 +13,7 @@ test('local image links become public links inside tool calls; copies are made o
   let uploads = 0, form = '';
   const host = http.createServer(async (req, res) => { let b = ''; for await (const c of req) b += c.toString('latin1'); uploads++; form = b; res.end('https://litter.catbox.moe/abc123.png'); });
   await new Promise((r) => host.listen(0, '127.0.0.1', r));
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aaas-media-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'orbobot-media-'));
   Object.assign(process.env, { DATA_DIR: dir, IMAGE_HOST_URL: 'http://127.0.0.1:' + host.address().port + '/up', APP_URL: 'http://127.0.0.1:3000' });
   try {
     const M = await import('../lib/media.js?pub1');
@@ -61,13 +61,13 @@ test('S3 signed links match AWS Signature V4 (AWS documentation example)', async
   const c = { key: 'AKIAIOSFODNN7EXAMPLE', secret: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY', region: 'us-east-1', host: 'examplebucket.s3.amazonaws.com' };
   const u = M.s3Sign(c, 'GET', 'test.txt', { query: true, expires: 86400, now: new Date('2013-05-24T00:00:00Z') }).url;
   assert.match(u, /X-Amz-Signature=aeeed9bbccd4d02ee5c0109b86d86835f995330da4c265957d157751f604d404$/);
-  const put = M.s3Sign(c, 'PUT', 'aaas-media/a.jpg', { headers: { 'content-type': 'image/jpeg' } });
+  const put = M.s3Sign(c, 'PUT', 'orbobot-media/a.jpg', { headers: { 'content-type': 'image/jpeg' } });
   assert.match(put.headers.authorization, /^AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE\/\d{8}\/us-east-1\/s3\/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date, Signature=[a-f0-9]{64}$/);
 });
 
 test('the laptop tunnel serves only post images, never the app', async () => {
   const { mediaServer } = await import('../lib/media-tunnel.js');
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aaas-tun-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'orbobot-tun-'));
   const id = 'a'.repeat(32); fs.writeFileSync(path.join(dir, id + '.jpg'), Buffer.from('ffd8ffe0', 'hex'));
   const srv = mediaServer((i, x) => path.join(dir, i + '.' + x));
   await new Promise((r) => srv.listen(0, '127.0.0.1', r));

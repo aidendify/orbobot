@@ -5,8 +5,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const DATA = fs.mkdtempSync(path.join(os.tmpdir(), 'aaas-files-'));
-process.env.AIDENTIFY_DATA_DIR = DATA; // never the real data/ folder
+const DATA = fs.mkdtempSync(path.join(os.tmpdir(), 'orbobot-files-'));
+process.env.ORBOBOT_DATA_DIR = DATA; // never the real data/ folder
 const { factoryTools } = await import('../lib/factory.js');
 const { tenantKey } = await import('../lib/tenancy.js');
 const { s3Key } = await import('../lib/media.js');
@@ -31,6 +31,6 @@ test('account keys are stable, distinct and not the email; S3 keys carry them', 
   assert.equal(tenantKey('Alice@Biz.test'), tenantKey(A), 'case does not matter');
   assert.notEqual(tenantKey(A), tenantKey(B));
   assert.match(tenantKey(A), /^[0-9a-f]{20}$/);
-  assert.equal(s3Key('f'.repeat(32) + '.png', A), 'aaas-media/' + tenantKey(A) + '/' + 'f'.repeat(32) + '.png');
-  assert.equal(s3Key('f'.repeat(32) + '.png', ''), 'aaas-media/shared/' + 'f'.repeat(32) + '.png', 'a picture with no account');
+  assert.equal(s3Key('f'.repeat(32) + '.png', A), 'orbobot-media/' + tenantKey(A) + '/' + 'f'.repeat(32) + '.png');
+  assert.equal(s3Key('f'.repeat(32) + '.png', ''), 'orbobot-media/shared/' + 'f'.repeat(32) + '.png', 'a picture with no account');
 });

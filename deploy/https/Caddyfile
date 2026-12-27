@@ -1,4 +1,4 @@
-# HTTPS in front of AaaS. Caddy gets and renews a free Let's Encrypt certificate by itself.
+# HTTPS in front of OrboBot. Caddy gets and renews a free Let's Encrypt certificate by itself.
 # DOMAIN: your own (app.example.com, pointed at this server) or, with no domain, <your-ip>.sslip.io
 {$DOMAIN} {
 	encode gzip

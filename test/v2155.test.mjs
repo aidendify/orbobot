@@ -1,5 +1,5 @@
-// v2.15.5: PostgreSQL holds who signed up and signed in. Readable views (aaas_users, aaas_businesses, aaas_enquiries,
-// aaas_leads, aaas_posts) and the aaas_logins table, checked against a real (in-memory) PostgreSQL engine; sign-ups and
+// v2.15.5: PostgreSQL holds who signed up and signed in. Readable views (orbobot_users, orbobot_businesses, orbobot_enquiries,
+// orbobot_leads, orbobot_posts) and the orbobot_logins table, checked against a real (in-memory) PostgreSQL engine; sign-ups and
 // sign-ins are recorded; `npm run users` lists and exports them; db:setup helpers.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,29 +34,29 @@ test('PostgreSQL: tables + readable views show every user, business, enquiry, le
   await st.put('as_clinic:broken@x.com', 'not json', Date.now()); // a bad row never breaks the views
   await st.logEvent('owner@x.com', 'signup', 'password'); await st.logEvent('owner@x.com', 'login', 'password'); await st.logEvent('g@x.com', 'signup', 'google');
 
-  const cols = (await db.query(`select column_name from information_schema.columns where table_name = 'aaas_users'`)).rows.map((r) => r.column_name);
+  const cols = (await db.query(`select column_name from information_schema.columns where table_name = 'orbobot_users'`)).rows.map((r) => r.column_name);
   assert.ok(!cols.some((c) => /hash|password|token|secret/i.test(c)), 'no password column: ' + cols.join(','));
-  const users = (await db.query(`select * from aaas_users order by signed_up_at desc`)).rows;
+  const users = (await db.query(`select * from orbobot_users order by signed_up_at desc`)).rows;
   assert.equal(users.length, 4);
   assert.ok(!JSON.stringify(users).includes('SECRET'), 'password hash never shown');
   const ravi = users.find((u) => u.email === 'owner@x.com');
   assert.equal(ravi.name, 'Ravi Kumar'); assert.equal(ravi.business, 'Bright Smile'); assert.equal(ravi.industry, 'dental'); assert.equal(ravi.city, 'Hyderabad'); assert.equal(ravi.sign_in_method, 'password');
-  assert.equal((await db.query(`select to_char(signed_up_at, 'YYYY-MM-DD HH24:MI') t from aaas_users where email = 'owner@x.com'`)).rows[0].t, '2026-11-15 10:00', 'India time');
+  assert.equal((await db.query(`select to_char(signed_up_at, 'YYYY-MM-DD HH24:MI') t from orbobot_users where email = 'owner@x.com'`)).rows[0].t, '2026-11-15 10:00', 'India time');
   assert.equal(users.find((u) => u.email === 'g@x.com').sign_in_method, 'google');
   assert.equal(users.find((u) => u.email === 'old@x.com').suspended, true);
   // the promotion question: who signed up since 15 Nov
-  const promo = (await db.query(`select email from aaas_users where account_type = 'customer' and signed_up_at >= '2026-11-15' order by signed_up_at`)).rows.map((r) => r.email);
+  const promo = (await db.query(`select email from orbobot_users where account_type = 'customer' and signed_up_at >= '2026-11-15' order by signed_up_at`)).rows.map((r) => r.email);
   assert.deepEqual(promo, ['owner@x.com', 'g@x.com']);
-  const biz = (await db.query(`select * from aaas_businesses`)).rows;
+  const biz = (await db.query(`select * from orbobot_businesses`)).rows;
   assert.equal(biz.length, 1); assert.equal(biz[0].enquiries, 1); assert.equal(biz[0].leads, 1); assert.equal(biz[0].posts, 1); assert.equal(biz[0].customers, 2);
-  assert.equal((await db.query(`select * from aaas_enquiries`)).rows[0].message, 'Braces price?');
-  assert.equal((await db.query(`select * from aaas_leads`)).rows[0].stage, 'new');
-  const post = (await db.query(`select * from aaas_posts`)).rows[0]; assert.equal(post.networks, 'LinkedIn, X'); assert.equal(post.published, 'published');
-  const logins = (await db.query(`select email, event, method from aaas_logins order by id`)).rows;
+  assert.equal((await db.query(`select * from orbobot_enquiries`)).rows[0].message, 'Braces price?');
+  assert.equal((await db.query(`select * from orbobot_leads`)).rows[0].stage, 'new');
+  const post = (await db.query(`select * from orbobot_posts`)).rows[0]; assert.equal(post.networks, 'LinkedIn, X'); assert.equal(post.published, 'published');
+  const logins = (await db.query(`select email, event, method from orbobot_logins order by id`)).rows;
   assert.deepEqual(logins.map((l) => l.event + ':' + l.method), ['signup:password', 'login:password', 'signup:google']);
   // running the setup again changes nothing and keeps the data
   const st2 = sqlStore(async (text, params = []) => (await db.query(text, params)).rows); await st2.init();
-  assert.equal((await db.query(`select count(*)::int n from aaas_logins`)).rows[0].n, 3);
+  assert.equal((await db.query(`select count(*)::int n from orbobot_logins`)).rows[0].n, 3);
   await db.close();
 });
 
@@ -73,25 +73,25 @@ test('every sign-up and sign-in is recorded (data/logins.jsonl without a databas
 });
 
 test('npm run users: list since a date and save a CSV (no passwords)', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aaas-users-')), data = path.join(dir, 'data'); fs.mkdirSync(data);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'orbobot-users-')), data = path.join(dir, 'data'); fs.mkdirSync(data);
   const kv = { as_users: { k: 'as_users', v: JSON.stringify({ 'a@x.com': { name: 'A', hash: 'SECRETHASH', joined: ms('2026-11-16T10:00:00+05:30'), last: ms('2026-11-17T10:00:00+05:30') }, 'b@x.com': { name: 'B, Jr', hash: 'h', joined: ms('2026-11-01T10:00:00+05:30') } }) }, 'as_clinic:a@x.com': { k: 'as_clinic:a@x.com', v: JSON.stringify({ biz: 'A Dental', role: 'dental', city: 'Pune', phone: '919000000000' }) } };
   fs.writeFileSync(path.join(data, 'kv.json'), JSON.stringify(kv)); fs.writeFileSync(path.join(dir, '.env'), '');
   const rows = usersFromKv(kv); assert.equal(rows.length, 2); assert.equal(rows.find((r) => r.email === 'a@x.com').business, 'A Dental');
   assert.equal(toCsv([{ name: 'B, Jr' }], ['name']), 'name\n"B, Jr"\n');
   const csv = path.join(dir, 'out.csv');
-  const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'users-report.mjs'), '--since', '2026-11-15', '--csv', csv], { env: { PATH: process.env.PATH, AIDENTIFY_DATA_DIR: data, AIDENTIFY_ENV_FILE: path.join(dir, '.env'), DATABASE_URL: '' }, encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'users-report.mjs'), '--since', '2026-11-15', '--csv', csv], { env: { PATH: process.env.PATH, ORBOBOT_DATA_DIR: data, ORBOBOT_ENV_FILE: path.join(dir, '.env'), DATABASE_URL: '' }, encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /1 user signed up since 2026-11-15/);
   const out = fs.readFileSync(csv, 'utf8'); assert.match(out, /^email,name,signed_up_at/); assert.match(out, /a@x\.com,A,2026-11-16 10:00/); assert.ok(!/b@x\.com/.test(out)); assert.ok(!/SECRETHASH/.test(out));
 });
 
 test('db:setup writes DATABASE_URL into .env once and never prints the password', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aaas-env-')), f = path.join(dir, '.env');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'orbobot-env-')), f = path.join(dir, '.env');
   fs.writeFileSync(f, 'SESSION_SECRET=abc\nDATABASE_URL=\nAPP_URL=http://localhost:3000\n');
-  writeEnvUrl(f, 'postgres://aaas:s3cret@localhost:5432/aaas');
+  writeEnvUrl(f, 'postgres://orbobot:s3cret@localhost:5432/orbobot');
   const txt = fs.readFileSync(f, 'utf8');
-  assert.match(txt, /^DATABASE_URL=postgres:\/\/aaas:s3cret@localhost:5432\/aaas$/m); assert.match(txt, /^SESSION_SECRET=abc$/m); assert.match(txt, /^APP_URL=/m);
+  assert.match(txt, /^DATABASE_URL=postgres:\/\/orbobot:s3cret@localhost:5432\/orbobot$/m); assert.match(txt, /^SESSION_SECRET=abc$/m); assert.match(txt, /^APP_URL=/m);
   assert.equal(txt.match(/DATABASE_URL=/g).length, 1);
-  assert.equal(mask('postgres://aaas:s3cret@localhost:5432/aaas'), 'postgres://aaas:****@localhost:5432/aaas');
+  assert.equal(mask('postgres://orbobot:s3cret@localhost:5432/orbobot'), 'postgres://orbobot:****@localhost:5432/orbobot');
   const compose = fs.readFileSync(path.join(ROOT, 'docker-compose.yml'), 'utf8');
-  assert.match(compose, /image: postgres:16/); assert.match(compose, /DATABASE_ADMIN_URL: postgres:\/\/aaas:/); assert.match(compose, /\bDATABASE_URL: postgres:\/\/aaas_app:/); // TEN-1: the app runs as aaas_app, never the superuser assert.match(compose, /127\.0\.0\.1:5432:5432/);
+  assert.match(compose, /image: postgres:16/); assert.match(compose, /DATABASE_ADMIN_URL: postgres:\/\/orbobot:/); assert.match(compose, /\bDATABASE_URL: postgres:\/\/orbobot_app:/); // TEN-1: the app runs as orbobot_app, never the superuser assert.match(compose, /127\.0\.0\.1:5432:5432/);
 });

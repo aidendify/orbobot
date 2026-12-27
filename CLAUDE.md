@@ -1,4 +1,4 @@
-# AIdentify (AaaS) — repo rules for Claude Code
+# OrboBot (OrboBot) — repo rules for Claude Code
 
 Claude Code loads this file automatically. The full task brief is `docs/CLAUDE_MASTER_PROMPT.md`.
 Current status of every issue is `docs/FIX-REPORT.md`.

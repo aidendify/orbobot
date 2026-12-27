@@ -681,7 +681,7 @@ const PILL = { new:'New', booked:'Booked', closed:'Closed', completed:'Completed
 const pill = (s) => `<span class="pill ${esc(s)}">${esc(PILL[s] || s || '')}</span>`;
 const SCREENS = ['website','credits','crm','outreach','skills','guide','dash','front','recall','reviews','social','insights','billing','approvals','connections','pricing','usage','privacy','visit','settings','setup'];
 
-let token = localStorage.getItem('aaas_clinic_token') || '';
+let token = localStorage.getItem('orbobot_clinic_token') || '';
 let meta = { demoLogin:false };
 let state = null;
 let screen = 'login';
@@ -694,8 +694,8 @@ let authEmail = '', authName = ''; // carried across auth errors and mode switch
 let resetTok = '', notice = '', planHint = '';
 try {
   const qp = (new URLSearchParams(location.search).get('plan') || '').trim().toLowerCase();
-  if (/^(free|free_byok|standard|premium|agency)$/.test(qp)) { planHint = qp; sessionStorage.setItem('aidentify_plan_hint', qp); }
-  else planHint = sessionStorage.getItem('aidentify_plan_hint') || '';
+  if (/^(free|free_byok|standard|premium|agency)$/.test(qp)) { planHint = qp; sessionStorage.setItem('orbobot_plan_hint', qp); }
+  else planHint = sessionStorage.getItem('orbobot_plan_hint') || '';
 } catch (e) {}
 function isByokSignup() { return !!((state && state.plan === 'free_byok') || planHint === 'free_byok' || (ob && ob.plan === 'free_byok')); }
 let byokKeyLater = false; // Free (BYOK): "add the key later" hides the key step for this page load; AI stays blocked until a key is saved
@@ -709,10 +709,10 @@ let botMode = false;
 const START_PATH = (((p) => { let i = p.length; while (i > 0 && p[i - 1] === '/') i--; return p.slice(0, i); })(location.pathname.replace(/\.html$/i, '')).replace(/^\/index$/, '') || '/dashboard');
 // "/" lists every industry; each industry path (/clinic, /Realestate, …) has its own sign-in for that industry.
 const ON_ROOT = /^\/(index(\.html)?|start)?$/.test(location.pathname); // "/start" is the neutral sign-in: no industry until the business is known
-try { if (!ON_ROOT) sessionStorage.setItem('aaas_link', START_PATH); else sessionStorage.removeItem('aaas_link'); } catch (e) {}
+try { if (!ON_ROOT) sessionStorage.setItem('orbobot_link', START_PATH); else sessionStorage.removeItem('orbobot_link'); } catch (e) {}
 function toRoot() { if (location.pathname !== '/start' || location.hash) history.replaceState(null, '', '/start'); }
 // the industry of the link this tab came in on (signed-out sign-in page, and "For this link" on the industry picker)
-function entryPack() { let l = ''; try { l = (sessionStorage.getItem('aaas_link') || '').toLowerCase(); } catch (e) {} return l ? ((state && state.packs) || meta.packs || []).find((p) => p.path && p.path.toLowerCase() === l) : null; }
+function entryPack() { let l = ''; try { l = (sessionStorage.getItem('orbobot_link') || '').toLowerCase(); } catch (e) {} return l ? ((state && state.packs) || meta.packs || []).find((p) => p.path && p.path.toLowerCase() === l) : null; }
 function homePath() { return (state && state.role && state.rolePath) || (token ? START_PATH : '/start'); }
 function syncPath() {
   if (!state || !state.role || !state.rolePath) return;
@@ -724,12 +724,12 @@ function syncPath() {
 function viewHint() {
   const h = location.hash.replace('#', '');
   if (h && !h.includes('=')) return h;
-  try { return sessionStorage.getItem('aaas_view') || ''; } catch (e) { return ''; }
+  try { return sessionStorage.getItem('orbobot_view') || ''; } catch (e) { return ''; }
 }
 // Each screen has its own address (/Marketing#crm) so it can be bookmarked, shared and reached with Back (QA 12 Dec, L4).
 const viewUrl = (v) => homePath() + (v && v !== 'dash' && SCREENS.includes(v) ? '#' + v : '');
 function setView(v) {
-  try { sessionStorage.setItem('aaas_view', v); } catch (e) {}
+  try { sessionStorage.setItem('orbobot_view', v); } catch (e) {}
   const want = viewUrl(v);
   const hs = history.state || {};
   // The entry remembers its screen, so Back to it (even the first page load) shows that screen again.
@@ -759,7 +759,7 @@ async function api(path, body, confirmed) {
   try { r = await fetch(path, { method: body === undefined ? 'GET' : 'POST', headers: { 'content-type':'application/json', ...(confirmed ? { 'x-confirm-credits': '1' } : {}), ...(token ? { authorization:'Bearer ' + token } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) }); }
   catch (e) { throw new Error('The server could not be reached. Check your internet connection, or that the server is running, and try again.'); } // was a bare “Failed to fetch”
   const d = await r.json().catch(() => ({}));
-  if (r.status === 401) { const had = !!token && !/\/api\/auth\/(login|signup)$/.test(path); token = ''; localStorage.removeItem('aaas_clinic_token'); state = null; screen = 'login'; if (had) { mode = 'signin'; notice = 'Your session expired. Sign in to continue. Your progress is saved.'; dropBot(); toRoot(); } throw new Error(had ? 'Your session expired. Sign in to continue.' : (d.message || 'Your email or password is incorrect.')); }
+  if (r.status === 401) { const had = !!token && !/\/api\/auth\/(login|signup)$/.test(path); token = ''; localStorage.removeItem('orbobot_clinic_token'); state = null; screen = 'login'; if (had) { mode = 'signin'; notice = 'Your session expired. Sign in to continue. Your progress is saved.'; dropBot(); toRoot(); } throw new Error(had ? 'Your session expired. Sign in to continue.' : (d.message || 'Your email or password is incorrect.')); }
   if (r.status === 409 && d.error === 'confirm' && !confirmed) { if (window.confirm(d.message || 'This uses credits. Continue?')) return api(path, body, true); const e = new Error('Cancelled. No credits were used.'); e.code = 'cancelled'; throw e; } // METER: big actions ask first
   if (r.status === 402) credLive = null; // the balance changed: the dashboard cue reloads it
   if (!r.ok) { const e = new Error(d.message || 'That did not work.'); e.fields = d.fields || null; e.code = d.error || ''; e.existing = d.existing || null; throw e; }
@@ -783,7 +783,7 @@ function domainsCard(cur) {
     ${cur ? '<a class="small" href="/">All industries</a>' : ''}</section>`;
 }
 // The idea typed on the home page ("/") waits in this browser until the account reaches the dashboard, then goes to Chief once.
-const PENDING_PROMPT = 'aidentify_pending_prompt';
+const PENDING_PROMPT = 'orbobot_pending_prompt';
 function peekPendingPrompt() {
   try { const o = JSON.parse(localStorage.getItem(PENDING_PROMPT) || 'null'); if (!o || !o.text || Date.now() - Number(o.at || 0) > 7 * 864e5) return ''; return String(o.text).slice(0, 2000); } catch (e) { return ''; }
 }
@@ -902,7 +902,7 @@ async function saveAiFrom(f) {
 // Back, Forward and Refresh return to the same step with everything typed so far.
 const R = window.OBRules;
 const OB_ICONS = { marketing: '📣', dental: '🦷', aesthetic: '✨', coach: '🧭', realestate: '🏠', studio: '💪', home: '🛋️', institute: '🎓', other: '➕' };
-const OB_DRAFT = 'aaas_ob_draft';
+const OB_DRAFT = 'orbobot_ob_draft';
 const OB_LISTS = { locations: 'location', services: 'services', audience: 'audience', offers: 'offers' };
 let ob = null;
 function obDraft() { try { return JSON.parse(sessionStorage.getItem(OB_DRAFT) || 'null') || {}; } catch (e) { return {}; } }
@@ -1726,8 +1726,8 @@ function pollPublishing() { clearTimeout(pollT); pollT = null; if (!(state.posts
 function askChief(text) {
   miniOpen = true; render();
   const m = document.getElementById('chiefMini'), f = m && m.querySelector('iframe'); if (!f) return;
-  let n = 0; const send = () => { n++; try { f.contentWindow.postMessage({ type: 'aaas-ask', text }, location.origin); } catch { /* not ready */ } };
-  const ack = (e) => { if (e.origin === location.origin && e.data && e.data.type === 'aaas-ask-ok') { clearInterval(t); window.removeEventListener('message', ack); } };
+  let n = 0; const send = () => { n++; try { f.contentWindow.postMessage({ type: 'orbobot-ask', text }, location.origin); } catch { /* not ready */ } };
+  const ack = (e) => { if (e.origin === location.origin && e.data && e.data.type === 'orbobot-ask-ok') { clearInterval(t); window.removeEventListener('message', ack); } };
   window.addEventListener('message', ack);
   const t = setInterval(() => { if (n > 40) { clearInterval(t); window.removeEventListener('message', ack); return; } send(); }, 500); send();
 }
@@ -2108,7 +2108,7 @@ const TOUR = [
   ['approvals', 'Approvals', 'Nothing leaves the business until you approve it here.'],
 ];
 let tourAt = -1;
-const tourKey = () => 'aaas_tour:' + ((state && state.account) || '');
+const tourKey = () => 'orbobot_tour:' + ((state && state.account) || '');
 function tourDue() { try { return !!(state && state.role) && !state.tourDone && localStorage.getItem(tourKey()) !== 'done'; } catch (e) { return false; } }
 // The tour shows once per user: it is marked seen when it opens (on this device and on the account), so a reload never restarts it.
 function tourStart() { tourAt = 0; try { localStorage.setItem(tourKey(), 'done'); } catch (e) {} if (state && !state.tourDone) { state.tourDone = true; api('/api/clinic/tour', {}).catch(() => {}); } }
@@ -2223,8 +2223,8 @@ async function loadWeb() {
 // re-renders (moving an iframe reloads it), placed over the #wbslot box after every render.
 let wbFrame = null, wbIdea = '', wbOpen = '';
 // ---- the website builds in the background after sign-up ----
-let wbBuild = (() => { try { return JSON.parse(sessionStorage.getItem('aaas_wb_build') || 'null'); } catch (e) { return null; } })();
-function saveBuild() { try { sessionStorage.setItem('aaas_wb_build', JSON.stringify(wbBuild)); } catch (e) {} }
+let wbBuild = (() => { try { return JSON.parse(sessionStorage.getItem('orbobot_wb_build') || 'null'); } catch (e) { return null; } })();
+function saveBuild() { try { sessionStorage.setItem('orbobot_wb_build', JSON.stringify(wbBuild)); } catch (e) {} }
 async function startSiteBuild(prompt) {
   if (wbBuild && wbBuild.status === 'building') return;
   wbBuild = { status: 'building', at: Date.now(), prompt: String(prompt).slice(0, 2000) }; saveBuild(); render();
@@ -2467,7 +2467,7 @@ function website() {
 function placeWb() {
   const slot = document.getElementById('wbslot');
   if (!slot || screen !== 'website' || botMode) { if (wbFrame) wbFrame.style.display = 'none'; return; }
-  try { localStorage.setItem('aaas_clinic_token', token); } catch (e) {}
+  try { localStorage.setItem('orbobot_clinic_token', token); } catch (e) {}
   if (!wbFrame || wbIdea || wbOpen) {
     const src = '/website?embed=1' + (wbIdea ? '&idea=' + encodeURIComponent(wbIdea) : '') + (wbOpen ? '#/site/' + wbOpen : '');
     wbIdea = ''; wbOpen = '';
@@ -3004,7 +3004,7 @@ function setCredits() {
       ${planLine}
       <h3 class="cred-h">Recharge ${test ? '<span class="pill pending">Test mode: no money is charged</span>' : ''}</h3>
       <div class="cred-packs">${packs}</div>
-      ${test ? '' : upi ? '<p class="small">Pay by UPI. We confirm the payment and add the credits, usually within a few hours. <a class="link" href="/checkout">Plan &amp; billing</a></p>' : '<p class="small">UPI payments are coming soon. Your free credits keep working. Need more now? Email contact.aidentify@gmail.com.</p>'}
+      ${test ? '' : upi ? '<p class="small">Pay by UPI. We confirm the payment and add the credits, usually within a few hours. <a class="link" href="/checkout">Plan &amp; billing</a></p>' : '<p class="small">UPI payments are coming soon. Your free credits keep working. Need more now? Email support@orbobot.com.</p>'}
     </section>
     <h3 class="cred-h">Recent use</h3>
     <ul class="cred-list">${rows || '<li><div><b>Nothing yet</b><span class="small">Your free credits and every AI job show up here.</span></div></li>'}</ul>
@@ -3189,14 +3189,14 @@ function chat() {
     ${chatOpen?`<section class="chat" aria-label="Ask your team"><header>Ask your team</header><div class="log">${chatLog.map((m) => `<div class="bubble ${m.r}">${m.r==='a'?chatMd(m.t):esc(m.t)}</div>`).join('') || `<div class="small">Try “How many ${esc(who)} in the last 2 months?”</div>`}${chatBusy?'<div class="small">Checking the records…</div>':''}</div>
       <form data-act="chat"><input id="chatIn" name="message" value="${esc(chatDraft)}" placeholder="How many ${esc(who)} in the last 2 months?" autocomplete="off"><button class="btn" type="submit">Send</button></form></section>`:''}`;
 }
-function botStoreKey() { return 'aaas_advanced:' + ((state && state.account) || ''); }
+function botStoreKey() { return 'orbobot_advanced:' + ((state && state.account) || ''); }
 function readAdvanced() {
   try {
     return localStorage.getItem(botStoreKey()) === '1';
   } catch (e) { return false; }
 }
 function writeAdvanced(on) { try { localStorage.setItem(botStoreKey(), on ? '1' : '0'); } catch (e) {} }
-function botModeKey() { return 'aaas_bot_mode:' + ((state && state.account) || ''); }
+function botModeKey() { return 'orbobot_bot_mode:' + ((state && state.account) || ''); }
 function readBot() { try { return localStorage.getItem(botModeKey()) === '1'; } catch (e) { return false; } }
 function writeBot(on) { try { localStorage.setItem(botModeKey(), on ? '1' : '0'); } catch (e) {} }
 // Bot Mode shows the main OrboBot workplace (http://host/) signed in with this clinic session.
@@ -3259,7 +3259,7 @@ function syncMini() {
   }
 }
 // "Meet Chief" callout beside the Chief button: shown after onboarding and on first visits until dismissed.
-function chiefTipKey() { return 'aaas_chief_tip:' + ((state && state.account) || ''); }
+function chiefTipKey() { return 'orbobot_chief_tip:' + ((state && state.account) || ''); }
 function chiefTipShown() {
   if (!state || !state.role || botMode || miniOpen || !advanced) return false;
   if (screen !== 'dash') return false; // only on the Dashboard: never over Settings › Integrations or other pages (QA 12 Dec, L7)
@@ -3356,7 +3356,7 @@ async function consumeLaunchPrompt() {
   let p = '';
   try { p = sessionStorage.getItem('launch_prompt') || ''; } catch (e) {}
   if (!p) p = peekPendingPrompt();
-  if (!botMode && state && state.role) { try { const h = sessionStorage.getItem('aidentify_plan_hint'); if (h) { planHint = h; sessionStorage.removeItem('aidentify_plan_hint'); } } catch (e) {} }
+  if (!botMode && state && state.role) { try { const h = sessionStorage.getItem('orbobot_plan_hint'); if (h) { planHint = h; sessionStorage.removeItem('orbobot_plan_hint'); } } catch (e) {} }
   if (!p || !state || !state.role || botMode) return false;
   if (wizSaved()) return false; /* mid step-by-step setup: the home-page idea waits, so a reload does not jump to the dashboard and start a build (H3) */
   try { sessionStorage.removeItem('launch_prompt'); } catch (e) {}
@@ -3420,14 +3420,14 @@ async function act(name, el) {
     if (name === 'bot-mode' || name === 'advanced') {
       meOpen = false; botMode = !botMode;
       writeBot(botMode);
-      if (botMode) { if (SCREENS.includes(screen)) botReturn = screen; setView('bot'); render(); try { document.getElementById('botFrame')?.contentWindow?.postMessage({ type: 'aaas-reload-kv' }, location.origin); } catch (e) {} return; }
+      if (botMode) { if (SCREENS.includes(screen)) botReturn = screen; setView('bot'); render(); try { document.getElementById('botFrame')?.contentWindow?.postMessage({ type: 'orbobot-reload-kv' }, location.origin); } catch (e) {} return; }
       advanced = true; writeAdvanced(true); screen = SCREENS.includes(botReturn) ? botReturn : 'dash'; setView(screen === 'dash' ? 'advanced' : screen);
       await reload(); return;
     }
     if (name === 'me-menu') { meOpen = !meOpen; render(); if (meOpen) { const f = document.querySelector('.me-menu button'); if (f) f.focus(); } return; }
     if (name === 'me-settings') { meOpen = false; if (botMode) { botMode = false; writeBot(false); } advanced = true; writeAdvanced(true); go('settings'); return; }
     if (name === 'wb-view') { wbOpen = (wbBuild && wbBuild.id) || ''; if (wbBuild) { wbBuild.seen = true; saveBuild(); } go('website'); return; }
-    if (name === 'dismiss-plan-hint') { planHint = ''; try { sessionStorage.removeItem('aidentify_plan_hint'); } catch (e) {} render(); return; }
+    if (name === 'dismiss-plan-hint') { planHint = ''; try { sessionStorage.removeItem('orbobot_plan_hint'); } catch (e) {} render(); return; }
     if (name === 'inbox-refresh') { inbox = null; render(); return; }
     if (name === 'sitechat-toggle') { await api('/api/clinic/sitechat', { on: el.dataset.on === '1' }); flash(el.dataset.on === '1' ? 'Funnel chat AI is on.' : 'Funnel chat AI is off. Visitors are told the team will reply.'); inbox = null; await reload(); return; }
     if (name === 'wb-hide') { if (wbBuild) { wbBuild.hidden = true; saveBuild(); } render(); return; }
@@ -3588,10 +3588,10 @@ async function act(name, el) {
       if (id === 'cx:twitter' && !(integ && integ.x && integ.x.own)) { integMsg[id] = { t: 'X can’t be connected here yet: X only allows it through this app’s own X developer app, which isn’t set up on this server. Meanwhile use Post on X (free) on Social Media.', err: 1 }; render(); return; }
       integBusy = id;
       // open the window during the click, so the browser does not block it
-      let w = null; try { w = window.open('', 'aaas_connect', 'width=560,height=720'); if (w) w.document.body.innerHTML = '<p style="font:15px system-ui;padding:32px;color:#555">Opening the sign-in…</p>'; } catch (e) {}
+      let w = null; try { w = window.open('', 'orbobot_connect', 'width=560,height=720'); if (w) w.document.body.innerHTML = '<p style="font:15px system-ui;padding:32px;color:#555">Opening the sign-in…</p>'; } catch (e) {}
       render();
       const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
-      const show = (url) => { if (w && !w.closed) { try { w.location.href = url; return true; } catch (e) {} } w = window.open(url, 'aaas_connect', 'width=560,height=720'); return !!w; };
+      const show = (url) => { if (w && !w.closed) { try { w.location.href = url; return true; } catch (e) {} } w = window.open(url, 'orbobot_connect', 'width=560,height=720'); return !!w; };
       const closed = () => { try { return !w || w.closed; } catch (e) { return false; } };
       try {
         let r;
@@ -3693,7 +3693,7 @@ async function act(name, el) {
     }
     if (name === 'chat-toggle') { chatOpen = !chatOpen; render(); return; }
     if (name === 'theme-toggle') { meOpen = false; const h = document.documentElement, dark = h.dataset.theme !== 'dark'; h.dataset.theme = dark ? 'dark' : 'light'; try { localStorage.setItem('as_theme', dark ? 'dark' : 'light'); } catch (e) {} ['botFrame'].forEach((id) => { const f = document.getElementById(id); try { if (f && f.contentWindow) f.contentWindow.postMessage({ type: 'as-theme', dark }, location.origin); } catch (e) {} }); const mini = document.querySelector('#chiefMini iframe'); try { if (mini && mini.contentWindow) mini.contentWindow.postMessage({ type: 'as-theme', dark }, location.origin); } catch (e) {} render(); return; }
-    if (name === 'logout') { meOpen = false; meUser = null; wbBuild = null; try { sessionStorage.removeItem('aaas_wb_build'); } catch (e) {} staffMe = null; ob = null; obDraftClear(); cbReset(); dropBot(); integ = null; tourAt = -1; modal = null; notice = ''; err = ''; if (token) fetch('/api/auth/logout', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token }, body: '{}' }).catch(() => {}); try { sessionStorage.removeItem('aaas_view'); sessionStorage.setItem('aaas_link', (state && state.rolePath) || '/dashboard'); } catch (e) {} history.replaceState(null, '', (state && state.rolePath) || '/start'); document.title = 'OrboBot · ' + ((state && state.roleTitle) || 'Sign in'); botMode = false; miniOpen = false; dropMini(); token = ''; localStorage.removeItem('aaas_clinic_token'); state = null; screen = 'login'; skipProfile = false; render(); return; }
+    if (name === 'logout') { meOpen = false; meUser = null; wbBuild = null; try { sessionStorage.removeItem('orbobot_wb_build'); } catch (e) {} staffMe = null; ob = null; obDraftClear(); cbReset(); dropBot(); integ = null; tourAt = -1; modal = null; notice = ''; err = ''; if (token) fetch('/api/auth/logout', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token }, body: '{}' }).catch(() => {}); try { sessionStorage.removeItem('orbobot_view'); sessionStorage.setItem('orbobot_link', (state && state.rolePath) || '/dashboard'); } catch (e) {} history.replaceState(null, '', (state && state.rolePath) || '/start'); document.title = 'OrboBot · ' + ((state && state.roleTitle) || 'Sign in'); botMode = false; miniOpen = false; dropMini(); token = ''; localStorage.removeItem('orbobot_clinic_token'); state = null; screen = 'login'; skipProfile = false; render(); return; }
     if (name === 'auth') {
       const f = Object.fromEntries(new FormData(el).entries());
       authEmail = String(f.email || '').trim(); if (mode === 'create') { authName = String(f.name || '').trim();
@@ -3701,21 +3701,21 @@ async function act(name, el) {
         if (nm.length < 2 || !/\p{L}/u.test(nm)) throw new Error('Enter your name.');
         if (!R.email(f.email).ok) throw new Error(R.MSG.email);
         if (String(f.password || '').length < 8) throw new Error('Use a password of at least 8 characters.');
-        if (f.signupPlan === 'free_byok') { planHint = 'free_byok'; try { sessionStorage.setItem('aidentify_plan_hint', 'free_byok'); } catch (e) {} }
-        else if (f.signupPlan === 'credits' && planHint === 'free_byok') { planHint = ''; try { sessionStorage.removeItem('aidentify_plan_hint'); } catch (e) {} }
+        if (f.signupPlan === 'free_byok') { planHint = 'free_byok'; try { sessionStorage.setItem('orbobot_plan_hint', 'free_byok'); } catch (e) {} }
+        else if (f.signupPlan === 'credits' && planHint === 'free_byok') { planHint = ''; try { sessionStorage.removeItem('orbobot_plan_hint'); } catch (e) {} }
         const d = await api('/api/auth/signup', { email: f.email, password: f.password, name: nm });
         // Fewer screens: sign-up opens the session straight away (the server already issued it).
-        if (d && d.token) { token = d.token; localStorage.setItem('aaas_clinic_token', token); err = ''; notice = ''; authEmail = ''; authName = ''; skipProfile = false; ob = null; if (planHint === 'free_byok') { await api('/api/clinic/plan', { plan: 'free_byok' }).catch(() => {}); } await reload(); if (state && state.role) { screen = 'dash'; applyBot(); render(); } return; }
+        if (d && d.token) { token = d.token; localStorage.setItem('orbobot_clinic_token', token); err = ''; notice = ''; authEmail = ''; authName = ''; skipProfile = false; ob = null; if (planHint === 'free_byok') { await api('/api/clinic/plan', { plan: 'free_byok' }).catch(() => {}); } await reload(); if (state && state.role) { screen = 'dash'; applyBot(); render(); } return; }
         mode = 'signin'; err = ''; authEmail = String(f.email || '').trim(); notice = 'Account created. Sign in with your email and password to continue.';
         render(); const pw = document.getElementById('auth-password'); if (pw) pw.focus(); return;
       }
       const d = await api('/api/auth/login', { email: f.email, password: f.password });
-      token = d.token; localStorage.setItem('aaas_clinic_token', token); err = ''; notice = ''; authEmail = ''; authName = ''; skipProfile = false; ob = null;
+      token = d.token; localStorage.setItem('orbobot_clinic_token', token); err = ''; notice = ''; authEmail = ''; authName = ''; skipProfile = false; ob = null;
       await reload(); if (state && state.role) { screen = 'dash'; applyBot(); if (tourDue()) tourStart(); render(); } return;
     }
     if (name === 'demo') {
       const d = await api('/api/clinic/demo', {});
-      token = d.token; localStorage.setItem('aaas_clinic_token', token);
+      token = d.token; localStorage.setItem('orbobot_clinic_token', token);
       skipProfile = true; await reload(); if (state && state.role) { screen = 'dash'; applyBot(); render(); } return;
     }
     if (name === 'setup-industry') {
@@ -3795,7 +3795,7 @@ async function act(name, el) {
       await reload(); render(); return;
     }
     if (name === 'byok-credits') {
-      planHint = 'free'; try { sessionStorage.setItem('aidentify_plan_hint', 'free'); } catch (e) {}
+      planHint = 'free'; try { sessionStorage.setItem('orbobot_plan_hint', 'free'); } catch (e) {}
       if (ob) ob.plan = 'free';
       await api('/api/clinic/plan', { plan: 'free' }).catch(() => {});
       err = ''; flash('Switched to included AI credits. No API key needed.');
@@ -4029,7 +4029,7 @@ async function act(name, el) {
       const password = new FormData(el).get('password');
       if (!password) throw new Error('Enter your password to confirm.');
       await api('/api/auth/delete', { password });
-      token = ''; localStorage.removeItem('aaas_clinic_token'); state = null; screen = 'login'; ob = null; obDraftClear(); cbReset(); dropBot(); integ = null; mode = 'signin'; notice = 'Your account and its data were deleted.';
+      token = ''; localStorage.removeItem('orbobot_clinic_token'); state = null; screen = 'login'; ob = null; obDraftClear(); cbReset(); dropBot(); integ = null; mode = 'signin'; notice = 'Your account and its data were deleted.';
       flash('Account deleted.'); render(); return;
     }
     else if (name === 'csv') {
@@ -4115,7 +4115,7 @@ root.addEventListener('click', (e) => {
   const steps = obSteps();
   if (b.dataset.ob === 'next') obNext();
   else if (b.dataset.ob === 'back') { obSave(f); ob.locQ = ''; obShow(ob.step - 1); }
-  else if (b.dataset.ob === 'skip') { const k = f.querySelector('[name="key"]'); if (k) k.value = ''; if (isByokSignup() && meta && meta.credits) { ob.plan = 'free'; planHint = 'free'; try { sessionStorage.setItem('aidentify_plan_hint', 'free'); } catch (e) {} api('/api/clinic/plan', { plan: 'free' }).then((r) => { if (r) state = { ...(state || {}), ...r }; }).catch(() => {}); flash('Switched to included AI credits. No API key needed.'); obShow(ob.step); } else { ob.aiSkipped = true; flash('Skipped. Add your AI key later in Settings › AI & API key. Agents stay off until then.'); obShow(ob.step + 1); } }
+  else if (b.dataset.ob === 'skip') { const k = f.querySelector('[name="key"]'); if (k) k.value = ''; if (isByokSignup() && meta && meta.credits) { ob.plan = 'free'; planHint = 'free'; try { sessionStorage.setItem('orbobot_plan_hint', 'free'); } catch (e) {} api('/api/clinic/plan', { plan: 'free' }).then((r) => { if (r) state = { ...(state || {}), ...r }; }).catch(() => {}); flash('Switched to included AI credits. No API key needed.'); obShow(ob.step); } else { ob.aiSkipped = true; flash('Skipped. Add your AI key later in Settings › AI & API key. Agents stay off until then.'); obShow(ob.step + 1); } }
   else if (b.dataset.ob === 'goto') {
     const t = steps.findIndex((x) => x.id === b.dataset.to);
     if (t < 0) return;
@@ -4179,7 +4179,7 @@ window.addEventListener('popstate', (e) => {
   const s = e.state || {};
   if (ob && state && !state.role && token) { const i = typeof s.ob === 'number' ? s.ob : 0; const steps = obSteps(); const firstBad = steps.findIndex((x) => !obStepOk(x.id)); obSave(root.querySelector('.ob-form')); ob.locQ = ''; obShow(Math.min(i, firstBad < 0 ? steps.length - 1 : firstBad), { push: false }); return; }
   if (state && state.role && token && !s.screen && !s.ob) { const h = location.hash.replace('#', ''); s.screen = h && SCREENS.includes(h) ? h : 'dash'; }
-  if (state && state.role && token && s.screen && SCREENS.includes(s.screen)) { botMode = false; advanced = true; screen = s.screen; tabs[s.screen] = s.tab || tabs[s.screen]; modal = null; drawer = null; try { sessionStorage.setItem('aaas_view', screen); } catch (x) {} render(); }
+  if (state && state.role && token && s.screen && SCREENS.includes(s.screen)) { botMode = false; advanced = true; screen = s.screen; tabs[s.screen] = s.tab || tabs[s.screen]; modal = null; drawer = null; try { sessionStorage.setItem('orbobot_view', screen); } catch (x) {} render(); }
 });
 root.addEventListener('click', (e) => {
   const toggle = e.target.closest('[data-password-toggle]');
@@ -4274,27 +4274,27 @@ root.addEventListener('change', (e) => { const t = e.target; if (t && t.matches 
 root.addEventListener('input', (e) => { const t = e.target; if (t && t.matches && t.matches('[data-digits10]')) { let d = t.value.replace(/\D/g, ''); if (d.length === 12 && d.startsWith('91')) d = d.slice(2); else if (d.length === 11 && d.startsWith('0')) d = d.slice(1); d = d.slice(0, 10); if (d !== t.value) t.value = d; } });
 (async () => {
   const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
-  if (hash.get('as_auth')) { token = hash.get('as_auth'); localStorage.setItem('aaas_clinic_token', token); history.replaceState(null, '', location.pathname); }
+  if (hash.get('as_auth')) { token = hash.get('as_auth'); localStorage.setItem('orbobot_clinic_token', token); history.replaceState(null, '', location.pathname); }
   if (hash.get('as_autherr')) { err = hash.get('as_autherr'); toast = err; history.replaceState(null, '', location.pathname); }
   if (location.hash === '#signup') { mode = 'create'; history.replaceState(null, '', location.pathname); }
   if (location.hash === '#forgot') { mode = 'forgot'; token = ''; history.replaceState(null, '', location.pathname); } // this tab shows the form even if another tab is signed in
-  if (hash.get('as_reset')) { resetTok = hash.get('as_reset'); mode = 'reset'; token = ''; localStorage.removeItem('aaas_clinic_token'); history.replaceState(null, '', location.pathname); }
+  if (hash.get('as_reset')) { resetTok = hash.get('as_reset'); mode = 'reset'; token = ''; localStorage.removeItem('orbobot_clinic_token'); history.replaceState(null, '', location.pathname); }
   if (!token) { try { render(); } catch (e) { /* painted again once meta arrives */ } } // the sign-in form is on the page at once, not after a fetch
   try { meta = await (await fetch('/api/clinic/meta')).json(); } catch { /* offline */ }
   if (!token) { const ep = entryPack(); if (ep) { if (location.pathname !== ep.path || location.hash) history.replaceState(null, '', ep.path); document.title = 'OrboBot · ' + ep.title; } else toRoot(); }
   window.addEventListener('message', (e) => {
     const mini = document.querySelector('#chiefMini iframe');
-    if (e.origin === location.origin && e.data && e.data.type === 'aaas-mini' && mini && e.source === mini.contentWindow) {
+    if (e.origin === location.origin && e.data && e.data.type === 'orbobot-mini' && mini && e.source === mini.contentWindow) {
       const m = document.getElementById('chiefMini'); if (m && !m.hidden && e.data.full) setMiniFull(m, true); return;
     }
     if (e.origin === location.origin && e.data && e.data.type === 'as-theme') { document.documentElement.dataset.theme = e.data.dark ? 'dark' : 'light'; try { localStorage.setItem('as_theme', e.data.dark ? 'dark' : 'light'); } catch (ex) {} render(); return; }
-    if (e.origin === location.origin && e.data && e.data.type === 'aaas-sync') { if (token) reload(); return; }
-    if (e.origin !== location.origin || !e.data || e.data.type !== 'aaas-bot' || e.data.on !== false) return;
+    if (e.origin === location.origin && e.data && e.data.type === 'orbobot-sync') { if (token) reload(); return; }
+    if (e.origin !== location.origin || !e.data || e.data.type !== 'orbobot-bot' || e.data.on !== false) return;
     botMode = false; writeBot(false); advanced = true; writeAdvanced(true); screen = 'dash'; setView('advanced'); reload();
   });
   const qs = new URLSearchParams(location.search);
   if (qs.get('prompt')) { try { sessionStorage.setItem('launch_prompt', qs.get('prompt')); } catch (e) {} }
-  if (qs.get('screen') && SCREENS.includes(qs.get('screen'))) { try { sessionStorage.setItem('aaas_view', qs.get('screen')); } catch (e) {} }
+  if (qs.get('screen') && SCREENS.includes(qs.get('screen'))) { try { sessionStorage.setItem('orbobot_view', qs.get('screen')); } catch (e) {} }
   if (token) { try { await reload(); if (state && state.role) { applyBot(); const built = await consumeLaunchPrompt(); if (!built && tourDue() && !botMode) tourStart(); render(); } } catch { token = ''; screen = 'login'; toRoot(); render(); } }
   else render();
 })();

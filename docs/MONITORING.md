@@ -18,12 +18,12 @@ Set up for **staging first**, then prod with the owner's approval. Alerts go to 
 
 ## One-command rollback (Vercel)
 ```bash
-scripts/vercel-rollback.sh aidentify-staging list         # recent production deployments
-scripts/vercel-rollback.sh aidentify-staging              # back to the previous one (instant, no rebuild)
-scripts/vercel-rollback.sh aidentify-staging <url>        # back to an exact deployment
-scripts/vercel-rollback.sh aidentify-staging undo         # promote the newest again
+scripts/vercel-rollback.sh orbobot-staging list         # recent production deployments
+scripts/vercel-rollback.sh orbobot-staging              # back to the previous one (instant, no rebuild)
+scripts/vercel-rollback.sh orbobot-staging <url>        # back to an exact deployment
+scripts/vercel-rollback.sh orbobot-staging undo         # promote the newest again
 ```
-- `aidentify-demo` (live) asks you to type `yes` first. Only do it with the owner's go-ahead.
+- `orbobot-demo` (live) asks you to type `yes` first. Only do it with the owner's go-ahead.
 - Rollback changes the code only. If a release changed data, restore a backup too (docs/BACKUPS.md).
 - After a Vercel rollback, new `--prod` deploys are **not** put on the domain automatically. Run `undo` (or `vercel promote <url>`) once the fix is out.
 

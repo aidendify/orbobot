@@ -28,7 +28,7 @@ if (fs.existsSync('zips')) { fs.mkdirSync(`${OUT}/zips`); for (const z of fs.rea
 fs.writeFileSync(`${OUT}/app.html`, fs.readFileSync('index.html'));
 const HOME = applyPriceTokens(fs.readFileSync('home.html', 'utf8'));
 fs.writeFileSync(`${OUT}/index.html`, HOME);
-for (const p of ['why-aidentify', 'benefits', 'how-it-works', 'who-its-for', 'features', 'faq']) {
+for (const p of ['why-orbobot', 'benefits', 'how-it-works', 'who-its-for', 'features', 'faq']) {
   fs.mkdirSync(`${OUT}/${p}`, { recursive: true });
   fs.writeFileSync(`${OUT}/${p}/index.html`, HOME);
 }

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { startServer } from './helpers.mjs';
 
 const PW = 'Pay-pass-123!x';
-const ENV = { RATE_LIMIT: 'off', AI_CREDITS: 'on', AI_PROVIDER: 'mock', AI_MOCK: 'on', ADMIN_EMAIL: 'boss@example.com', ADMIN_PASSWORD: PW, UPI_VPA: 'aidentify@okhdfcbank', UPI_PAYEE_NAME: 'AIdentify' };
+const ENV = { RATE_LIMIT: 'off', AI_CREDITS: 'on', AI_PROVIDER: 'mock', AI_MOCK: 'on', ADMIN_EMAIL: 'boss@example.com', ADMIN_PASSWORD: PW, UPI_VPA: 'orbobot@okhdfcbank', UPI_PAYEE_NAME: 'OrboBot' };
 
 test('UPI checkout → UTR → pending → admin approves → credits and plan arrive once', async () => {
   const s = await startServer(ENV);
@@ -26,7 +26,7 @@ test('UPI checkout → UTR → pending → admin approves → credits and plan a
     const p = co.d.payment;
     assert.match(p.ref, /^AID[0-9A-F]{8}$/);
     assert.equal(p.status, 'created');
-    assert.match(co.d.upi.link, /^upi:\/\/pay\?pa=aidentify%40okhdfcbank&pn=AIdentify&am=499\.00&cu=INR&tn=AIdentify%20AID/);
+    assert.match(co.d.upi.link, /^upi:\/\/pay\?pa=orbobot%40okhdfcbank&pn=OrboBot&am=499\.00&cu=INR&tn=OrboBot%20AID/);
     assert.ok(co.d.upi.link.includes(p.ref));
     assert.match(co.d.upi.qr, /^data:image\/png;base64,/);
     // the same checkout comes back on refresh (one reference)

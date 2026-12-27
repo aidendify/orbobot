@@ -23,7 +23,7 @@ export default function handler(req, res) {
 }
 async function inner(req, res) {
   const url = new URL(req.url, 'http://localhost');
-  const sitePath = String(req.headers['x-aidentify-site-path'] || '');
+  const sitePath = String(req.headers['x-orbobot-site-path'] || '');
   if (/^\/api\/site-host(\/[a-z0-9-]{1,40})?$/.test(sitePath) && (!/^\/(api|c|book)\//.test(url.pathname) || url.pathname === '/api/index.js' || url.pathname.startsWith('/api/site-host'))) url.pathname = sitePath;
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'vercel';
   res.setHeader('Cache-Control', 'no-store');

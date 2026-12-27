@@ -39,12 +39,12 @@ test('Meta and Gupshup template calls stay on the adapter and omit the keys from
   assert.equal(meta.opts.headers.authorization, 'Bearer ' + TOKEN);
   const body = JSON.parse(meta.opts.body);
   assert.equal(body.type, 'template');
-  assert.equal(body.template.name, 'aaas_note');
+  assert.equal(body.template.name, 'orbobot_note');
   assert.equal(body.template.components[0].parameters[0].text, 'Hello there');
   assert.equal(live.id, 'wamid.REAL1');
   assert.doesNotMatch(JSON.stringify(live), new RegExp(TOKEN));
   let gup = null;
-  const gupEnv = { CLINIC_WA_PROVIDER: 'gupshup', CLINIC_WA_GUPSHUP_API_KEY: 'gup_key_unit', CLINIC_WA_GUPSHUP_SOURCE: '919000000000', CLINIC_WA_GUPSHUP_APP_NAME: 'AaaSApp' };
+  const gupEnv = { CLINIC_WA_PROVIDER: 'gupshup', CLINIC_WA_GUPSHUP_API_KEY: 'gup_key_unit', CLINIC_WA_GUPSHUP_SOURCE: '919000000000', CLINIC_WA_GUPSHUP_APP_NAME: 'OrboBotApp' };
   const sent = await sendTemplate({
     to: '919000000001', body: 'Pay this',
     env: gupEnv,
@@ -54,7 +54,7 @@ test('Meta and Gupshup template calls stay on the adapter and omit the keys from
   assert.equal(gup.opts.headers.apikey, 'gup_key_unit');
   const form = new URLSearchParams(gup.opts.body);
   assert.equal(form.get('source'), '919000000000');
-  assert.equal(JSON.parse(form.get('template')).id, 'aaas_note');
+  assert.equal(JSON.parse(form.get('template')).id, 'orbobot_note');
   assert.equal(sent.provider, 'gupshup');
   assert.doesNotMatch(JSON.stringify(sent), /gup_key_unit/);
   const inbound = parseWaWebhook('meta', { entry: [{ changes: [{ value: { statuses: [{ id: 'wamid.REAL1', status: 'delivered', recipient_id: '919000000001' }], messages: [{ from: '919000000001', type: 'text', text: { body: 'STOP' }, id: 'in1' }] } }] }] });
@@ -142,7 +142,7 @@ test('an approved draft sends only when the provider is configured and the perso
 test('a Gupshup webhook secret is required and a reject does not send', async () => {
   const env = {
     ...MOCK, CLINIC_WA_MOCK: 'on', CLINIC_WA_PROVIDER: 'gupshup',
-    CLINIC_WA_GUPSHUP_API_KEY: 'gup_key_unit', CLINIC_WA_GUPSHUP_SOURCE: '919000000000', CLINIC_WA_GUPSHUP_APP_NAME: 'AaaSApp',
+    CLINIC_WA_GUPSHUP_API_KEY: 'gup_key_unit', CLINIC_WA_GUPSHUP_SOURCE: '919000000000', CLINIC_WA_GUPSHUP_APP_NAME: 'OrboBotApp',
   };
   const closed = await startServer(env);
   try {
@@ -163,7 +163,7 @@ test('a Gupshup webhook secret is required and a reject does not send', async ()
     const seen = await s.api('/api/clinic', undefined, signed.d.token);
     assert.equal(seen.d.drafts.find((d) => d.id === draft.d.draft.id).waMessageId || '', '');
     const raw = JSON.stringify({ type: 'message', payload: { source: person.phone, type: 'text', payload: { text: 'START' }, id: 'g1' } });
-    const bad = await fetch(s.base + '/api/clinic/whatsapp/webhook', { method: 'POST', headers: { 'content-type': 'application/json', 'x-aaas-wa-secret': 'nope' }, body: raw });
+    const bad = await fetch(s.base + '/api/clinic/whatsapp/webhook', { method: 'POST', headers: { 'content-type': 'application/json', 'x-orbobot-wa-secret': 'nope' }, body: raw });
     assert.equal(bad.status, 401);
     assert.doesNotMatch(s.log(), /gupshup\.io/);
   } finally { await s.stop(); }

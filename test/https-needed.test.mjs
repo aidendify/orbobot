@@ -1,4 +1,4 @@
-// On a plain-http public address Composio refuses the sign-in; AaaS says exactly how to fix it (deploy/https).
+// On a plain-http public address Composio refuses the sign-in; OrboBot says exactly how to fix it (deploy/https).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { startServer } from './helpers.mjs';

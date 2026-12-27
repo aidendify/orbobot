@@ -27,15 +27,15 @@ async function setup() {
   await sysO.put('as_users', '{}', 1);
   await sysO.put('as_tok:' + 'f'.repeat(32), '{"email":"' + A + '"}', 1);
   // the app's own login: no superuser, no BYPASSRLS, data rights only
-  await q(`create role aaas_app_t login nosuperuser nobypassrls nocreaterole nocreatedb`);
-  await q(`grant usage on schema public to aaas_app_t`);
-  await q(`grant select on agentsphere_migrations to aaas_app_t`);
-  await q(`grant select, insert, update, delete on agentsphere_kv, agentsphere_locks, aaas_logins to aaas_app_t`);
-  await q(`grant usage on sequence aaas_logins_id_seq to aaas_app_t`);
-  await q(`grant execute on function aaas_tenant_id(text) to aaas_app_t`);
-  await q(`set role aaas_app_t`);
+  await q(`create role orbobot_app_t login nosuperuser nobypassrls nocreaterole nocreatedb`);
+  await q(`grant usage on schema public to orbobot_app_t`);
+  await q(`grant select on agentsphere_migrations to orbobot_app_t`);
+  await q(`grant select, insert, update, delete on agentsphere_kv, agentsphere_locks, orbobot_logins to orbobot_app_t`);
+  await q(`grant usage on sequence orbobot_logins_id_seq to orbobot_app_t`);
+  await q(`grant execute on function orbobot_tenant_id(text) to orbobot_app_t`);
+  await q(`set role orbobot_app_t`);
   const who = (await q(`select current_user as u, (select rolsuper from pg_roles where rolname = current_user) as su, (select rolbypassrls from pg_roles where rolname = current_user) as by`))[0];
-  assert.deepEqual(who, { u: 'aaas_app_t', su: false, by: false }, 'the test really runs as a role under RLS');
+  assert.deepEqual(who, { u: 'orbobot_app_t', su: false, by: false }, 'the test really runs as a role under RLS');
   const app = sqlStore(q, { tx }); // the app's store (migrations already ran)
   return { db, q, tx, app, sys: systemStore(app, 'test') };
 }
@@ -99,15 +99,15 @@ test('migration: rows written before TEN-1 get their owner\'s tenant; an unknown
   const pre = sqlStore(q); await pre.init();
   await q(`delete from agentsphere_migrations where version >= 9`);
   await q(`alter table agentsphere_kv disable row level security`); await q(`alter table agentsphere_kv no force row level security`);
-  await q(`drop policy if exists aaas_tenant_rows on agentsphere_kv`);
+  await q(`drop policy if exists orbobot_tenant_rows on agentsphere_kv`);
   await q(`alter table agentsphere_kv drop constraint if exists agentsphere_kv_tenant_fk`);
   await q(`alter table agentsphere_kv drop column tenant_id`);
-  for (const p of ['aaas_logins_add', 'aaas_logins_read', 'aaas_logins_remove']) await q(`drop policy if exists ${p} on aaas_logins`);
+  for (const p of ['orbobot_logins_add', 'orbobot_logins_read', 'orbobot_logins_remove']) await q(`drop policy if exists ${p} on orbobot_logins`);
   await q(`insert into agentsphere_kv (k, v) values ('as_data:${A}', '{}'), ('as_users', '{}'), ('as_mystery:x', '{}')`);
   await assert.rejects(sqlStore(q).init(), /no known key family.*as_mystery/, 'never guessed as shared');
   await q(`delete from agentsphere_kv where k = 'as_mystery:x'`);
   await sqlStore(q).init();
-  const rows = await q(`select k, tenant_id::text as t, (select email from aaas_tenants where id = tenant_id) as e from agentsphere_kv order by k`);
+  const rows = await q(`select k, tenant_id::text as t, (select email from orbobot_tenants where id = tenant_id) as e from agentsphere_kv order by k`);
   assert.deepEqual(rows.map((r) => [r.k, r.e]), [['as_data:' + A, A], ['as_users', '__system__']]);
   assert.equal(rows[1].t, SYSTEM_TENANT);
   const nn = (await q(`select is_nullable from information_schema.columns where table_name = 'agentsphere_kv' and column_name = 'tenant_id'`))[0];

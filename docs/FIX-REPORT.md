@@ -46,14 +46,14 @@ environment, either run `npm run db:setup` against it first, or deploy with `TEN
 
 | Rule (from the brief) | Before | Now |
 |---|---|---|
-| 1 tenant_id NOT NULL UUID FK | no tenant column; isolation only by key naming in app code | `aaas_tenants(id uuid)`; `agentsphere_kv.tenant_id uuid not null references aaas_tenants`, backfilled from the keys (an unknown key family stops the migration and is listed) |
+| 1 tenant_id NOT NULL UUID FK | no tenant column; isolation only by key naming in app code | `orbobot_tenants(id uuid)`; `agentsphere_kv.tenant_id uuid not null references orbobot_tenants`, backfilled from the keys (an unknown key family stops the migration and is listed) |
 | 2 tenant-first indexes | `k` only | `(tenant_id, k text_pattern_ops)` |
-| 3 RLS + FORCE | none | enabled + forced on `agentsphere_kv` and `aaas_logins`; views `security_invoker` on PG 15+ |
+| 3 RLS + FORCE | none | enabled + forced on `agentsphere_kv` and `orbobot_logins`; views `security_invoker` on PG 15+ |
 | 4 never trust the client's tenant | already from the signed token | unchanged; delegation (agency, wallet) checked centrally against `as_users` |
 | 5 SET LOCAL per transaction, no pool leakage | no transactions | every store operation = one transaction with `set_config(…, true)`; a failed one is rolled back and its connection discarded |
 | 6 composite tenant FKs | n/a | n/a: rows are JSON values with no SQL relations; the one FK is kv → tenants |
-| 7 no superuser / BYPASSRLS, fail closed | the app used whatever login `.env` had | `aaas_app` login; start-up guard refuses superuser, BYPASSRLS, table owner, RLS not forced; no scope = no rows |
-| Files / S3 | `data/projects/<slug>` shared by every account; `aaas-media/<id>` | `data/projects/<account key>/<slug>`; `aaas-media/<account key>/<id>` |
+| 7 no superuser / BYPASSRLS, fail closed | the app used whatever login `.env` had | `orbobot_app` login; start-up guard refuses superuser, BYPASSRLS, table owner, RLS not forced; no scope = no rows |
+| Files / S3 | `data/projects/<slug>` shared by every account; `orbobot-media/<id>` | `data/projects/<account key>/<slug>`; `orbobot-media/<account key>/<id>` |
 
 Verified (`npm test`, PGlite = PostgreSQL 18 in-process, real roles and RLS):
 - `test/tenancy.test.mjs`: key ownership, scoped store refusals, delegation, `reach`/`across`.
@@ -61,21 +61,21 @@ Verified (`npm test`, PGlite = PostgreSQL 18 in-process, real roles and RLS):
 - `test/tenancy-jobs.test.mjs`: each background job works on one account's scope.
 - `test/tenancy-rls.test.mjs`: as a non-superuser login with the JS guard bypassed, A sees no B rows; no scope = 0 rows and
   inserts fail; a failed transaction leaves no scope behind; compare-and-swap under 8 writers; migration backfill.
-- `test/tenancy-roles.test.mjs`: guard verdicts (superuser, owner, not forced, BYPASSRLS refused; `aaas_app` accepted),
-  `aaas_app` cannot disable RLS or migrate, blind reads refused, audit mode, idempotent `.env` plan.
+- `test/tenancy-roles.test.mjs`: guard verdicts (superuser, owner, not forced, BYPASSRLS refused; `orbobot_app` accepted),
+  `orbobot_app` cannot disable RLS or migrate, blind reads refused, audit mode, idempotent `.env` plan.
 - `test/tenancy-files.test.mjs`: two accounts with the same project name keep separate files; S3 keys carry the account key.
 - Each new test failed before its change. Full suite at TEN-1.6: 521 pass, 0 fail, 11 skipped.
 
 Not done (said plainly):
 - `as_users` (every account, with password hashes) is still one system row readable in every scope. Next step: its own table with RLS.
-- RLS here keys off a setting the app sets: it stops app bugs, not SQL injection running as `aaas_app`.
+- RLS here keys off a setting the app sets: it stops app bugs, not SQL injection running as `orbobot_app`.
 - **Open decision:** the documented read-only reporting login no longer works on PG 15+ (the views need the raw table under `security_invoker`). Cheap alternative: use `security_invoker` only when the owner is a superuser/BYPASSRLS; otherwise plain views owned by the (forced) owner, and a reporting role with view grants plus `ALTER ROLE … SET app.scope = 'system'`.
 - Old project folders (`data/projects/<slug>`) are left in place and not used.
 
 **UNVERIFIED** (a human must run):
-- `npm run db:fix` (the local login fails with 28P01 today), then `npm run db:setup`, then `npm start`. In psql as `aaas_app`, `select count(*) from agentsphere_kv` must return 0.
+- `npm run db:fix` (the local login fails with 28P01 today), then `npm run db:setup`, then `npm start`. In psql as `orbobot_app`, `select count(*) from agentsphere_kv` must return 0.
 - `npm run db:fix -- --app-role` when the owner has no CREATEROLE.
-- `docker compose up -d` (the server creates `aaas_app` from `DATABASE_ADMIN_URL`) and `sudo bash scripts/setup-postgres.sh` on EC2.
+- `docker compose up -d` (the server creates `orbobot_app` from `DATABASE_ADMIN_URL`) and `sudo bash scripts/setup-postgres.sh` on EC2.
 - Real PostgreSQL in CI (`test/storage.test.mjs`, needs `DATABASE_URL_TEST`), Neon (`sql.transaction` path, `neon_superuser` refused), a Vercel deploy.
 - An existing production database: deploy with `TENANCY=audit` first, check the log, then remove it.
 - A real S3 upload under the new prefix.
@@ -397,7 +397,7 @@ Lint with the same SonarJS rules (eslint-plugin-sonarjs 4.2): **260 findings bef
 Re-scan in SonarQube to confirm.
 
 Tests: `npm test` 234 (232 pass, 2 skipped, 0 fail), new `test/v2157.test.mjs`. Browser suites 229/229.
-Real PostgreSQL 16: `npm run db:setup` → sign-ups and sign-ins land in `aaas_users` / `aaas_logins`, `npm run users`
+Real PostgreSQL 16: `npm run db:setup` → sign-ups and sign-ins land in `orbobot_users` / `orbobot_logins`, `npm run users`
 lists them; `test/storage.test.mjs` passes against it.
 
 ## v2.15.6 — 20 Nov evening: browser Take over, X picture
@@ -415,8 +415,8 @@ Tests: `npm test` 224 (222 pass, 2 skipped, 0 fail), new `test/v2156.test.mjs`. 
 | Need | Done |
 |---|---|
 | See everyone who signed up / signed in, and what they entered | `DATABASE_URL` was empty, so data was in `data/kv.json`. Now: `docker compose up -d db` + `npm run db:setup` (local) or `sudo bash scripts/setup-postgres.sh` (EC2) — creates the tables, copies kv.json in (checked), writes `DATABASE_URL` |
-| Readable data, no secrets | Views `aaas_users`, `aaas_businesses`, `aaas_enquiries`, `aaas_leads`, `aaas_posts` (India time, no password hashes / tokens / keys) |
-| Sign-in history | New table `aaas_logins`: every sign-up and sign-in (password, Google, email link). Without a database: `data/logins.jsonl` |
+| Readable data, no secrets | Views `orbobot_users`, `orbobot_businesses`, `orbobot_enquiries`, `orbobot_leads`, `orbobot_posts` (India time, no password hashes / tokens / keys) |
+| Sign-in history | New table `orbobot_logins`: every sign-up and sign-in (password, Google, email link). Without a database: `data/logins.jsonl` |
 | Quick list / Excel | `npm run users -- --since 2026-11-10 [--csv file]`, `--logins` for sign-in history |
 | Guide | docs/POSTGRES.md: setup (Docker, Windows, EC2, RDS), pgAdmin/DBeaver/psql, ready-made queries, read-only login, backups |
 
@@ -639,7 +639,7 @@ CRM agent (the CRM is now a screen in the owner app); the v2.8 rule "names may c
 ---
 
 
-Sources: `Fixing issues using Grokbot.docx`, `Issues1.pdf`, `GrokBot_Master_Prompt_AIdentify.md`.
+Sources: `Fixing issues using Grokbot.docx`, `Issues1.pdf`, `GrokBot_Master_Prompt_OrboBot.md`.
 Stack confirmed from the code: Node 20 ESM, no framework, single-file pages (`clinic.html` owner app, `index.html`
 workplace / Chief / Bot Mode), key-value storage. The Grok prompt assumed React, Zod, an ORM and BullMQ; none exist.
 
@@ -832,7 +832,7 @@ Before: approving a draft in CRM / Front Desk could end with "Approved." and not
 |---|---|---|---|
 | WA-1 | The `wa.me` / email link shows only after the app could not send (`delivery.status === 'manual'`), labelled as a backup | FIXED | `test/wa-direct-send.test.mjs` |
 | WA-2 | Approve flashes the real result (sent, or why not) instead of "Approved."; failures stay on screen longer | FIXED | same |
-| WA-3 | Billing "Send on WhatsApp" queues an approval instead of opening `wa.me`; the stale "AaaS does not send this" lines are gone from the text customers read | FIXED | same, `test/clinic.test.mjs` |
+| WA-3 | Billing "Send on WhatsApp" queues an approval instead of opening `wa.me`; the stale "OrboBot does not send this" lines are gone from the text customers read | FIXED | same, `test/clinic.test.mjs` |
 | WA-4 | `/api/agents/approvals/batch` runs `clinicAfterDecision`, so batch approval really delivers. **Test fails on the old code** | FIXED | `WA-4` test |
 | WA-5 | The message box says whether WhatsApp is connected | FIXED | same |
 | ACT-1..3 | `lib/customer-activity.js`: one record keyed by phone (last 10 digits), email or `network:handle`, never by name. A capped event log plus a per-contact rollup that is never truncated. Own lock, never throws | FIXED | `test/customer-activity.test.mjs` |

@@ -1,5 +1,5 @@
 # Example for an existing EC2 box. Replace the server name.
-# AaaS listens on 127.0.0.1:3000 only. nginx is the public door.
+# OrboBot listens on 127.0.0.1:3000 only. nginx is the public door.
 # Certbot can turn the port-80 server into the TLS server: sudo certbot --nginx -d clinic.example.com
 
 server {

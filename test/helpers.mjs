@@ -1,4 +1,4 @@
-// Starts a real AaaS server on a free port with its own temp data dir and env file (never the real .env or data/).
+// Starts a real OrboBot server on a free port with its own temp data dir and env file (never the real .env or data/).
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -12,13 +12,13 @@ const freePort = () => new Promise((ok) => { const s = net.createServer(); s.lis
 
 // seed: { key: value } rows written to data/kv.json before start (value is JSON-stringified like the app does)
 export async function startServer(env = {}, { seed = null } = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aidentify-test-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'orbobot-test-'));
   if (seed) { fs.mkdirSync(path.join(dir, 'data')); fs.writeFileSync(path.join(dir, 'data', 'kv.json'), JSON.stringify(Object.fromEntries(Object.entries(seed).map(([k, v]) => [k, { k, v: JSON.stringify(v), at: Date.now() }])))); }
   const envFile = path.join(dir, 'test.env'); fs.writeFileSync(envFile, '');
   const port = await freePort();
   const child = spawn(process.execPath, ['server.js'], {
     cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'],
-    env: { PATH: process.env.PATH, HOME: dir, PORT: String(port), HOST: '127.0.0.1', AIDENTIFY_DATA_DIR: path.join(dir, 'data'), AIDENTIFY_ENV_FILE: envFile, AIDENTIFY_WORKERS: 'off', SAMPLE_DATA: 'on', MEDIA_TUNNEL: 'off', SESSION_SECRET: crypto.randomBytes(24).toString('hex'), ...env },
+    env: { PATH: process.env.PATH, HOME: dir, PORT: String(port), HOST: '127.0.0.1', ORBOBOT_DATA_DIR: path.join(dir, 'data'), ORBOBOT_ENV_FILE: envFile, ORBOBOT_WORKERS: 'off', SAMPLE_DATA: 'on', MEDIA_TUNNEL: 'off', SESSION_SECRET: crypto.randomBytes(24).toString('hex'), ...env },
   });
   let log = ''; child.stdout.on('data', (d) => { log += d; }); child.stderr.on('data', (d) => { log += d; });
   const base = `http://127.0.0.1:${port}`;

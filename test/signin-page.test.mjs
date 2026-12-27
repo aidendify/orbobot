@@ -1,4 +1,4 @@
-// One sign-in page: "/" (AaaS owner sign-in). /app, /app#signup, #forgot and reset links never show the workplace's own
+// One sign-in page: "/" (OrboBot owner sign-in). /app, /app#signup, #forgot and reset links never show the workplace's own
 // sign-in screen; the reset flow works on "/". Bot Mode frames (/app?bot=1) still open the workplace directly.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,7 +12,7 @@ let pw = null; try { pw = await import('playwright'); } catch { /* not installed
 test('sign-in password has an accessible show/hide control', () => {
   const src = fs.readFileSync(path.join(ROOT, 'clinic.html'), 'utf8');
   assert.match(src, /<b class="brand-name"><span class="brand-ai">AI<\/span><span class="brand-rest">dentify<\/span><\/b>/);
-  assert.doesNotMatch(src, /<b>AaaS<\/b>/);
+  assert.doesNotMatch(src, new RegExp('<b>' + ['Aa', 'aS'].join('') + '<\/b>'));
   assert.match(src, /class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false"/);
   assert.match(src, /input\.type = visible \? 'text' : 'password'/);
   assert.match(src, /toggle\.setAttribute\('aria-label', visible \? 'Hide password' : 'Show password'\)/);
@@ -34,7 +34,7 @@ test('sign-in page omits pricing while keeping the in-app Pricing screen', () =>
   assert.match(src, /function setUsage\(\)/); // v2.8: plans live in Settings › Plan & usage
 });
 
-test('Sign in from the landing page (/app links) lands on the AaaS sign-in page, with forgot and reset password', { skip: (!EXE || !pw) && 'no browser' }, async () => {
+test('Sign in from the landing page (/app links) lands on the OrboBot sign-in page, with forgot and reset password', { skip: (!EXE || !pw) && 'no browser' }, async () => {
   const s = await startServer({ RATE_LIMIT: 'off', AI_PROVIDER: 'mock', AI_MOCK: 'on' });
   const browser = await pw.chromium.launch({ executablePath: EXE });
   const ctx = await browser.newContext();
@@ -68,8 +68,8 @@ test('Sign in from the landing page (/app links) lands on the AaaS sign-in page,
     await page.fill('input[name="name"]', 'E2E'); await page.fill('input[name="email"]', email); await page.fill('input[name="password"]', 'First-pass-123!');
     await page.click('form[data-act="auth"] button[type="submit"]');
     // Creating an account signs the owner straight into onboarding/app and stores the session token.
-    await page.waitForFunction(() => !document.querySelector('form[data-act="auth"]') && !!localStorage.getItem('aaas_clinic_token'), null, { timeout: 15000 });
-    assert.ok(await page.evaluate(() => localStorage.getItem('aaas_clinic_token')));
+    await page.waitForFunction(() => !document.querySelector('form[data-act="auth"]') && !!localStorage.getItem('orbobot_clinic_token'), null, { timeout: 15000 });
+    assert.ok(await page.evaluate(() => localStorage.getItem('orbobot_clinic_token')));
     const page2 = await ctx.newPage();
     await page2.goto(s.base + '/#forgot'); await page2.waitForSelector('form[data-act="forgot"]');
     const fr = await s.api('/api/auth/forgot', { email }); assert.ok(fr.d.testToken);

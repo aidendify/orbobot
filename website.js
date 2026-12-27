@@ -1,7 +1,7 @@
 // OrboBot Funnel builder (the "Funnel" tab; the files and /api/sites keep the old website/site names). Plain JS, no framework. Talks to /api/sites (lib/sites/routes.js).
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const token = () => localStorage.getItem('aaas_clinic_token') || localStorage.getItem('aidentify_launch_token') || '';
+const token = () => localStorage.getItem('orbobot_clinic_token') || localStorage.getItem('orbobot_launch_token') || '';
 const EMBED = new URLSearchParams(location.search).get('embed') === '1';
 const app = $('#app');
 
@@ -94,7 +94,7 @@ async function deleteSite(id, name) {
 async function generate(body) {
   if (generating) return; generating = true;
   const steps = body.template ? ['Loading the template', 'Adding your details', 'Wiring lead form + chat'] : ['Understanding your business', 'Writing the copy', 'Designing sections and colours', 'Wiring lead form + AI chat'];
-  app.innerHTML = `<div class="gen" id="main"><span class="logo" style="justify-content:center"><img class="brand-logo" src="/aidentify-mark.svg" alt="" width="40" height="40"></span><h2 style="margin-top:14px">Building your Funnel…</h2><p class="muted">${body.prompt ? esc(body.prompt.slice(0, 140)) : 'Starting from a template'}</p><ol class="steps">${steps.map((s, i) => `<li class="${i ? '' : 'on'}"><span class="dot"></span>${s}</li>`).join('')}</ol></div>`;
+  app.innerHTML = `<div class="gen" id="main"><span class="logo" style="justify-content:center"><img class="brand-logo" src="/orbobot-mark.svg" alt="" width="40" height="40"></span><h2 style="margin-top:14px">Building your Funnel…</h2><p class="muted">${body.prompt ? esc(body.prompt.slice(0, 140)) : 'Starting from a template'}</p><ol class="steps">${steps.map((s, i) => `<li class="${i ? '' : 'on'}"><span class="dot"></span>${s}</li>`).join('')}</ol></div>`;
   let i = 0;
   const lis = [...app.querySelectorAll('.steps li')];
   const tick = setInterval(() => { if (i < lis.length - 1) { lis[i].className = 'done'; i++; lis[i].className = 'on'; } }, body.template ? 350 : 4000);

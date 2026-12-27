@@ -47,20 +47,20 @@ test('every niche template renders a full page with a lead form', () => {
 });
 
 test('host routing: app hosts pass, customer domains go to the site', () => {
-  const env = { APP_URL: 'https://app.aidentify.in', VERCEL_PROJECT_PRODUCTION_URL: 'aidentify-launch.vercel.app', SITES_DOMAIN: 'aidentify.site' };
-  assert.equal(isAppHost('app.aidentify.in', env), true);
-  assert.equal(isAppHost('aidentify-launch-git-main-aidentify.vercel.app', env), true);
+  const env = { APP_URL: 'https://app.orbobot.in', VERCEL_PROJECT_PRODUCTION_URL: 'orbobot.vercel.app', SITES_DOMAIN: 'orbobot-ai.vercel.app' };
+  assert.equal(isAppHost('app.orbobot.in', env), true);
+  assert.equal(isAppHost('orbobot-git-main-orbobot-ai.vercel.app', env), true);
   assert.equal(isAppHost('localhost:3000', env), true);
-  assert.equal(isAppHost('aidentify.site', env), true);
+  assert.equal(isAppHost('orbobot-ai.vercel.app', env), true);
   assert.equal(isAppHost('drsmile.in', env), false);
-  assert.equal(isAppHost('dr-smile.aidentify.site', env), false);
+  assert.equal(isAppHost('dr-smile.orbobot-ai.vercel.app', env), false);
   assert.equal(isAppHost('someone-else.vercel.app', env), false);
   assert.equal(siteHostRewrite('drsmile.in', '/', env), '/api/site-host');
   assert.equal(siteHostRewrite('drsmile.in', '/diwali-offer', env), '/api/site-host/diwali-offer');
   assert.equal(siteHostRewrite('drsmile.in', '/../etc/passwd', env), '/api/site-host/x--not-found');
   assert.equal(siteHostRewrite('drsmile.in', '/api/sites/public/lead', env), null);
   assert.equal(siteHostRewrite('drsmile.in', '/c/abc.js', env), null);
-  assert.equal(siteHostRewrite('app.aidentify.in', '/', env), null);
+  assert.equal(siteHostRewrite('app.orbobot.in', '/', env), null);
 });
 
 test('self-hosted domains: records point at our server, DNS check, not live until it points at us', async () => {

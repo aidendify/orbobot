@@ -13,8 +13,8 @@ test('Chief + menu and the sidebar open the Apps page', () => {
   assert.match(src, /data-act="wpCnMenu"/);
   assert.match(src, /act==='wpCnMenu'\)\{wpRmClose\(\);wpAppsOpen\(\)\}/);
   assert.match(src, /data-act="wpApps"/);
-  assert.match(src, /function wpAppsOpen\(\)\{if\(miniMode\)\{try\{parent\.postMessage\(\{type:'aaas-mini',full:true\}/);
-  assert.match(fs.readFileSync(path.join(ROOT, 'clinic.html'), 'utf8'), /e\.data\.type === 'aaas-mini'/);
+  assert.match(src, /function wpAppsOpen\(\)\{if\(miniMode\)\{try\{parent\.postMessage\(\{type:'orbobot-mini',full:true\}/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'clinic.html'), 'utf8'), /e\.data\.type === 'orbobot-mini'/);
 });
 
 test('OAuth callback needs the starting browser cookie and works once', async () => {

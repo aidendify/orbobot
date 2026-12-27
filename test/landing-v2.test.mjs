@@ -1,4 +1,4 @@
-// Landing site (AIDENTIFY_SITE=landing): v2 is /. v1 stays at /v1. /v2 and /white-label keep working.
+// Landing site (ORBOBOT_SITE=landing): v2 is /. v1 stays at /v1. /v2 and /white-label keep working.
 // The product server still serves the app at /.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,7 +10,7 @@ import { BUSINESS_TYPES } from '../lib/waitlist.js';
 import { applyPriceTokens, SELF_HOSTED_INR, HOSTED_INR, SETUP_INR } from '../lib/pricing.js';
 
 const read = (name) => fs.readFileSync(path.join(ROOT, name), 'utf8');
-const SECTION_ROUTES = [['/why-aidentify', 'problem'], ['/benefits', 'benefits'], ['/how-it-works', 'how'], ['/who-its-for', 'who'], ['/features', 'features'], ['/faq', 'faq']];
+const SECTION_ROUTES = [['/why-orbobot', 'problem'], ['/benefits', 'benefits'], ['/how-it-works', 'how'], ['/who-its-for', 'who'], ['/features', 'features'], ['/faq', 'faq']];
 
 test('landing v2 reuses the waitlist business types, with no default on the main page', () => {
   const js = read('landing-v2.js');
@@ -25,8 +25,8 @@ test('landing v2 reuses the waitlist business types, with no default on the main
   const wl = read('white-label.html');
   const productHome = read('home.html');
   const homeBrand = productHome.match(/<a class="brand"[^>]*>([\s\S]*?)<\/a>/)?.[1] || '';
-  assert.match(homeBrand, /<img class="brand-lockup" src="\/aidentify-logo-horizontal-on-dark\.svg" alt="AIdentify"/); // brand kit Dec 15: one horizontal lockup
-  assert.doesNotMatch(homeBrand, /aidentify-logo\.svg|brand-rest/);
+  assert.match(homeBrand, /<img class="brand-lockup" src="\/orbobot-logo-horizontal-on-dark\.svg" alt="OrboBot"/); // brand kit Dec 15: one horizontal lockup
+  assert.doesNotMatch(homeBrand, /orbobot-logo\.svg|brand-rest/);
   // v2.15.11: the home page is the dark "Hire an AI team." landing with the chat composer and four plans
   assert.match(productHome, /<h1 id="hero-title">Hire an AI team\.<\/h1>/);
   assert.match(productHome, /<textarea id="prompt"/);
@@ -38,7 +38,7 @@ test('landing v2 reuses the waitlist business types, with no default on the main
   for (const plan of ['Free', 'Standard', 'Premium', 'Agency']) assert.match(homeJs, new RegExp(`name: '${plan}'`));
   for (const agent of ['Front desk agent', 'Follow-up agent', 'Social media agent', 'Invoice agent']) assert.ok(homeJs.includes(agent), agent);
   assert.match(homeJs, /SIGNUP_URL = '\/Aesthetic#signup'/);
-  assert.match(homeJs, /sessionStorage\.setItem\('aidentify_intent'/);
+  assert.match(homeJs, /sessionStorage\.setItem\('orbobot_intent'/);
   assert.doesNotMatch(homeJs, /https?:\/\//, 'sign-up stays on this site');
   const homeCss = read('home.css');
   assert.match(homeCss, /--bg: #140E0C/); // UI-9: Molten
@@ -85,12 +85,12 @@ test('landing build serves v2 at / and keeps v1 as waitlist.html', () => {
   const build = (env) => execFileSync(process.execPath, ['scripts/vercel-build.mjs'], { cwd: ROOT, env: { ...process.env, ...env } });
   const pub = (name) => fs.readFileSync(path.join(ROOT, 'public', name), 'utf8');
   try {
-    build({ AIDENTIFY_SITE: '' });
+    build({ ORBOBOT_SITE: '' });
     assert.equal(pub('index.html'), read('home.html'), 'product build serves the home page at /; Sign in opens /clinic');
-    assert.deepEqual(fs.readFileSync(path.join(ROOT, 'public', 'brand', 'aidentify-logo.svg')), fs.readFileSync(path.join(ROOT, 'brand', 'aidentify-logo.svg')), 'Vercel output includes the AIdentify mark unchanged');
+    assert.deepEqual(fs.readFileSync(path.join(ROOT, 'public', 'brand', 'orbobot-logo.svg')), fs.readFileSync(path.join(ROOT, 'brand', 'orbobot-logo.svg')), 'Vercel output includes the OrboBot mark unchanged');
     for (const f of ['index.html', 'clinic.html', 'app.html', 'landing-v2.html', 'waitlist.html', 'white-label.html']) {
       const html = pub(f);
-      assert.match(html, /src="\/brand\/aidentify-mark-small\.svg"/, f);
+      assert.match(html, /src="\/brand\/orbobot-mark-small\.svg"/, f);
       assert.match(html, /class="brand-ai">AI<\/span>/, f);
       assert.match(html, /class="brand-rest">dentify<\/span>/, f);
     }
@@ -106,7 +106,7 @@ test('landing build serves v2 at / and keeps v1 as waitlist.html', () => {
       assert.deepEqual(fs.readFileSync(path.join(ROOT, 'public', 'assets', 'landing', f)), fs.readFileSync(path.join(ROOT, 'assets', 'landing', f)), `Vercel output includes ${f}`);
     }
     assert.equal(pub('app.html'), read('index.html'), 'the workplace app moves to /app');
-    build({ AIDENTIFY_SITE: 'landing' });
+    build({ ORBOBOT_SITE: 'landing' });
     assert.equal(pub('index.html'), applyPriceTokens(read('landing-v2.html')));
     assert.match(pub('index.html'), /class="brand-ai">AI<\/span>/);
     assert.match(pub('index.html'), /class="brand-rest">dentify<\/span>/);
@@ -136,7 +136,7 @@ test('server serves /v2 and /white-label and leaves / on the app', async (t) => 
   assert.doesNotMatch(html, /\bsms\b/);
   const wl = await fetch(s.base + '/white-label');
   assert.equal(wl.status, 200);
-  assert.match(await wl.text(), /Resell AaaS under your brand/);
+  assert.match(await wl.text(), /Resell OrboBot under your brand/);
   const css = await fetch(s.base + '/landing-v2.css');
   assert.equal(css.status, 200);
   assert.match(css.headers.get('content-type'), /text\/css/);
@@ -168,7 +168,7 @@ test('server serves /v2 and /white-label and leaves / on the app', async (t) => 
 });
 
 test('landing site serves v2 at / and v1 at /v1', async (t) => {
-  const s = await startServer({ AIDENTIFY_SITE: 'landing' });
+  const s = await startServer({ ORBOBOT_SITE: 'landing' });
   t.after(s.stop);
   const home = await fetch(s.base + '/');
   assert.equal(home.status, 200);
@@ -182,5 +182,5 @@ test('landing site serves v2 at / and v1 at /v1', async (t) => {
   assert.match(v1Html, /Never miss a lead again/);
   assert.doesNotMatch(v1Html, /landing-v2/);
   const wl = await fetch(s.base + '/white-label');
-  assert.match(await wl.text(), /Resell AaaS under your brand/);
+  assert.match(await wl.text(), /Resell OrboBot under your brand/);
 });

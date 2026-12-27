@@ -1,12 +1,12 @@
-# AIdentify v2.15.12 — test it on your computer
+# OrboBot v2.15.12 — test it on your computer
 
 You need **Node.js 20 or newer** (https://nodejs.org → LTS → install with the defaults). PostgreSQL is **not** needed.
 
 ## Start it (first time, ~5 minutes)
 1. Unzip this folder to **Desktop** or **Documents** (not inside OneDrive, not inside the zip itself).
-2. In the AaaS folder, make a copy of `.env.example` and name the copy `.env`.
+2. In the OrboBot folder, make a copy of `.env.example` and name the copy `.env`.
    (Windows: show file extensions first: File Explorer → View → Show → File name extensions.)
-3. Open a terminal in the AaaS folder: in File Explorer click the address bar, type `powershell`, press Enter.
+3. Open a terminal in the OrboBot folder: in File Explorer click the address bar, type `powershell`, press Enter.
 4. Run `npm install`  (once; takes a minute or two).
 5. Run `npm start`  and leave that window open.
 6. Open **http://localhost:3000/Aesthetic** in Chrome → **Create account** → then **Sign in**.

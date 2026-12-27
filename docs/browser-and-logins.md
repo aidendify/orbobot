@@ -1,6 +1,6 @@
 # Agents' browser and sign-ins
 
-AaaS agents can use a real Chromium (`lib/browser.js`). By default every session is a fresh headless browser with no cookies. To let agents use sites you are signed in to (Gumroad dashboard, marketplaces, Gmail web), give them **one persistent profile** and sign in to it yourself.
+OrboBot agents can use a real Chromium (`lib/browser.js`). By default every session is a fresh headless browser with no cookies. To let agents use sites you are signed in to (Gumroad dashboard, marketplaces, Gmail web), give them **one persistent profile** and sign in to it yourself.
 
 ## Set up
 
@@ -21,7 +21,7 @@ AaaS agents can use a real Chromium (`lib/browser.js`). By default every session
 
 - Passwords are typed only by you, in that window. They never go through chat, Slack, the knowledge base or the server.
 - Agents' clicks on "sign in", "buy", "pay", "submit", "delete" and typing into password/OTP fields still stop for your approval.
-- One process uses the profile at a time (`<profile>/aidentify.lock`). While your sign-in window is open the agents' browser says "in use"; while an agent is browsing, the sign-in script tells you to wait (the agents' browser closes after 10 idle minutes).
+- One process uses the profile at a time (`<profile>/orbobot.lock`). While your sign-in window is open the agents' browser says "in use"; while an agent is browsing, the sign-in script tells you to wait (the agents' browser closes after 10 idle minutes).
 - The profile folder holds live session cookies: it lives under `data/` (git-ignored, mode 700). Delete the folder to sign everything out.
 - Prefer an API over the dashboard when one exists (Gumroad: `GUMROAD_ACCESS_TOKEN` gives agents the read-only `gumroad_stats` tool).
 
@@ -34,9 +34,9 @@ Open the agents' shared browser from anywhere to sign in to sites, watch the age
 - What runs (lib/remote-browser.js): a dedicated Xvfb display (:90 and up, never the box desktop), Google Chrome on the agents' profile with the same plain flags as `npm run browser:login` (Google accepts it), x11vnc on 127.0.0.1 with a random VNC password, websockify + noVNC on 127.0.0.1, a token gate on 127.0.0.1 that serves only `/<128-bit random token>/...` (everything else is 404), and a public tunnel.
 - Protection: the link carries the random path token and the VNC password. Neither is logged (the log shows only the first 4 token characters). Pages are sent with `no-store`, `no-referrer` and `noindex`. Anyone with the link can use the browser until it closes, so keep it private.
 - Auto-close: after `REMOTE_BROWSER_IDLE_MIN` minutes (default 20) with no input from a viewer, or when a process dies, or on `close browser`, or on server shutdown. Every process is killed by its own PID; the profile lock is released. Auto-closes are announced in your DM.
-- While it is open, `<profile>/aidentify.lock` holds the session Chrome's pid, so agent browser steps fail with "in use … close browser" (same as the sign-in window). If an agent is using the browser when you ask, you are told to try again (it frees after 10 idle minutes).
+- While it is open, `<profile>/orbobot.lock` holds the session Chrome's pid, so agent browser steps fail with "in use … close browser" (same as the sign-in window). If an agent is using the browser when you ask, you are told to try again (it frees after 10 idle minutes).
 - Tunnel (`REMOTE_BROWSER_TUNNEL`): `auto` (default) uses ngrok when `NGROK_AUTHTOKEN` is set, otherwise a cloudflared quick tunnel. cloudflared needs no account but needs outbound port 7844, which is blocked on the current box, so **set `NGROK_AUTHTOKEN`** (free account at dashboard.ngrok.com, Sign in with Google, copy the authtoken, add it to `.env` through the secure form, restart the server). ngrok free shows a one-time "Visit Site" warning page on first open; tap it once and noVNC loads (the websocket itself is not affected; verified Oct 17, 2026). `none` gives a local-only link (testing).
-- Binaries: Xvfb, x11vnc, websockify and noVNC come from apt. cloudflared and ngrok are in /usr/local/bin with copies in /workspace/aaas-run/bin (survives a box reset); override with `CLOUDFLARED_BIN` / `NGROK_BIN`. No new npm packages.
+- Binaries: Xvfb, x11vnc, websockify and noVNC come from apt. cloudflared and ngrok are in /usr/local/bin with copies in /workspace/orbobot-run/bin (survives a box reset); override with `CLOUDFLARED_BIN` / `NGROK_BIN`. No new npm packages.
 
 ## Email (Gmail)
 
@@ -49,7 +49,7 @@ Open the agents' shared browser from anywhere to sign in to sites, watch the age
 
 ## Read-only social analytics snapshot
 
-`npm run social:snapshot` opens the agents' browser profile and reads X, LinkedIn and Facebook analytics and profile pages. It never likes, follows, posts or changes settings. It writes `analytics-YYYY-MM-DD.md` and appends a row to `x-verified-followers.tsv` (source `aidentify-browser`) in `SOCIAL_ANALYTICS_DIR` (default `/workspace/social/analytics`). Screenshots go to `shots/`.
+`npm run social:snapshot` opens the agents' browser profile and reads X, LinkedIn and Facebook analytics and profile pages. It never likes, follows, posts or changes settings. It writes `analytics-YYYY-MM-DD.md` and appends a row to `x-verified-followers.tsv` (source `orbobot-browser`) in `SOCIAL_ANALYTICS_DIR` (default `/workspace/social/analytics`). Screenshots go to `shots/`.
 
 - A site that is signed out, or signed in as a different account, is reported that way and no numbers are guessed. Public profile follower counts are still recorded and labelled.
 - If the profile is in use (sign-in window, remote browser or the server's agents), it waits `SOCIAL_RETRY_MIN` minutes (default 4) and tries once more.

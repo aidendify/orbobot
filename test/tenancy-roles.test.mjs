@@ -26,11 +26,11 @@ async function db() {
 test('startup guard: a superuser, the table owner, and RLS that is not forced are refused; the app login passes', { skip }, async () => {
   const { q } = await db();
   assert.match((await rlsProblems(q)).join(' '), /not in force/, 'PGlite\'s default login is a superuser');
-  for (const text of appRoleSql('aaas_app')) await q(text); // no password: PGlite has no network logins
-  assert.equal(await applyGrants(q, 'aaas_app'), true);
-  const attrs = (await q(`select rolsuper, rolbypassrls, rolcreaterole, rolcreatedb, rolcanlogin from pg_roles where rolname = 'aaas_app'`))[0];
+  for (const text of appRoleSql('orbobot_app')) await q(text); // no password: PGlite has no network logins
+  assert.equal(await applyGrants(q, 'orbobot_app'), true);
+  const attrs = (await q(`select rolsuper, rolbypassrls, rolcreaterole, rolcreatedb, rolcanlogin from pg_roles where rolname = 'orbobot_app'`))[0];
   assert.deepEqual(attrs, { rolsuper: false, rolbypassrls: false, rolcreaterole: false, rolcreatedb: false, rolcanlogin: true });
-  await q('set role aaas_app');
+  await q('set role orbobot_app');
   assert.deepEqual(await rlsProblems(q), [], 'the app login is under Row-Level Security and cannot switch it off');
   await q('reset role');
   // the table owner (not a superuser) could switch RLS off: refused
@@ -41,7 +41,7 @@ test('startup guard: a superuser, the table owner, and RLS that is not forced ar
   await q('reset role');
   // RLS enabled but not forced: refused
   await q(`alter table agentsphere_kv no force row level security`);
-  await q('set role aaas_app');
+  await q('set role orbobot_app');
   assert.match((await rlsProblems(q)).join(' '), /not in force/);
   await q('reset role');
   // BYPASSRLS: refused
@@ -55,9 +55,9 @@ test('the app login works through its grants, and sees only its context\'s rows'
   const { q, tx, owner } = await db();
   const so = systemStore(owner, 'seed');
   await so.put('as_data:' + A, '{"a":1}', 1); await so.put('as_data:' + B, '{"b":1}', 1);
-  for (const text of appRoleSql('aaas_app')) await q(text);
-  await applyGrants(q, 'aaas_app');
-  await q('set role aaas_app');
+  for (const text of appRoleSql('orbobot_app')) await q(text);
+  await applyGrants(q, 'orbobot_app');
+  await q('set role orbobot_app');
   const app = sqlStore(q, { tx }); await app.init(); // schema current: no DDL by the app login
   const sys = systemStore(app, 'test');
   const a = sys.forTenant(A);
@@ -65,26 +65,26 @@ test('the app login works through its grants, and sees only its context\'s rows'
   await a.put('as_rt:' + A, '[]', 2);
   await a.logEvent(A, 'login', 'password');
   assert.equal((await sys.all()).filter((r) => r.k.startsWith('as_data:')).length, 2, 'system scope sees all');
-  assert.equal((await q('select count(*)::int as n from aaas_logins'))[0].n, 0, 'sign-in lines are readable only in system scope');
-  assert.equal((await tx(SYSTEM_PRE, 'select count(*)::int as n from aaas_logins'))[0].n, 1);
+  assert.equal((await q('select count(*)::int as n from orbobot_logins'))[0].n, 0, 'sign-in lines are readable only in system scope');
+  assert.equal((await tx(SYSTEM_PRE, 'select count(*)::int as n from orbobot_logins'))[0].n, 1);
   await assert.rejects(q(`alter table agentsphere_kv disable row level security`), /must be owner/, 'the app login cannot switch RLS off');
 });
 
 test('the app login never runs DDL: a schema behind this version stops with what to run', { skip }, async () => {
   const { q } = await db();
-  for (const text of appRoleSql('aaas_app')) await q(text);
-  await applyGrants(q, 'aaas_app');
+  for (const text of appRoleSql('orbobot_app')) await q(text);
+  await applyGrants(q, 'orbobot_app');
   await q(`delete from agentsphere_migrations where version = 25`);
-  await q('set role aaas_app');
+  await q('set role orbobot_app');
   await assert.rejects(sqlStore(q).init(), /npm run db:setup/);
 });
 
 test('scripts refuse a read that did not run in system scope (no empty or partial backup that looks complete)', { skip }, async () => {
   const { q, tx, owner } = await db();
   await systemStore(owner, 'seed').put('as_data:' + A, '{}', 1);
-  for (const text of appRoleSql('aaas_app')) await q(text);
-  await applyGrants(q, 'aaas_app');
-  await q('set role aaas_app');
+  for (const text of appRoleSql('orbobot_app')) await q(text);
+  await applyGrants(q, 'orbobot_app');
+  await q('set role orbobot_app');
   const app = sqlStore(q, { tx });
   const blind = await app.all();
   assert.equal(blind.length, 0, 'an unbound read sees nothing under RLS…');
@@ -98,9 +98,9 @@ test('scripts refuse a read that did not run in system scope (no empty or partia
 test('TENANCY=audit: the database runs as system (the JS guard only logs), for a first deploy on an existing database', { skip }, async () => {
   const { q, tx, owner } = await db();
   await systemStore(owner, 'seed').put('as_data:' + B, '{}', 1);
-  for (const text of appRoleSql('aaas_app')) await q(text);
-  await applyGrants(q, 'aaas_app');
-  await q('set role aaas_app');
+  for (const text of appRoleSql('orbobot_app')) await q(text);
+  await applyGrants(q, 'orbobot_app');
+  await q('set role orbobot_app');
   const app = sqlStore(q, { tx });
   const before = process.env.TENANCY;
   try {
@@ -113,19 +113,19 @@ test('TENANCY=audit: the database runs as system (the JS guard only logs), for a
 
 test('server start with both URLs (Docker): the owner creates the app login once, safe, and never changes it after', { skip }, async () => {
   const { q } = await db();
-  const OWNER = 'postgres://postgres:ownerpw@db:5432/aaas', APP = 'postgres://aaas_app:first-pw@db:5432/aaas';
+  const OWNER = 'postgres://postgres:ownerpw@db:5432/orbobot', APP = 'postgres://orbobot_app:first-pw@db:5432/orbobot';
   assert.equal(await ensureAppLogin(q, OWNER, OWNER), 'same', 'one login for both: nothing to create (the guard then refuses it)');
   assert.equal(await ensureAppLogin(q, APP, OWNER), 'created');
-  const attrs = (await q(`select rolsuper, rolbypassrls, rolcreaterole, rolcreatedb, rolcanlogin from pg_roles where rolname = 'aaas_app'`))[0];
+  const attrs = (await q(`select rolsuper, rolbypassrls, rolcreaterole, rolcreatedb, rolcanlogin from pg_roles where rolname = 'orbobot_app'`))[0];
   assert.deepEqual(attrs, { rolsuper: false, rolbypassrls: false, rolcreaterole: false, rolcreatedb: false, rolcanlogin: true });
-  assert.equal(await ensureAppLogin(q, 'postgres://aaas_app:other-pw@db:5432/aaas', OWNER), 'exists', 'an existing login is left as it is (no password change)');
-  assert.equal(await ensureAppLogin(q, 'postgres://nopass_app@db:5432/aaas', OWNER), 'skipped', 'no password: not created');
-  await q('set role aaas_app');
+  assert.equal(await ensureAppLogin(q, 'postgres://orbobot_app:other-pw@db:5432/orbobot', OWNER), 'exists', 'an existing login is left as it is (no password change)');
+  assert.equal(await ensureAppLogin(q, 'postgres://nopass_app@db:5432/orbobot', OWNER), 'skipped', 'no password: not created');
+  await q('set role orbobot_app');
   assert.deepEqual(await rlsProblems(q), [], 'the created login passes the start-up guard');
 });
 
 test('db:setup .env plan: the owner moves to DATABASE_ADMIN_URL once; a re-run changes nothing', () => {
-  const OWNER = 'postgres://aidentify:ownerpw@127.0.0.1:5432/aidentify', APP = withLogin(OWNER, 'aaas_app', 'apppw');
+  const OWNER = 'postgres://orbobot:ownerpw@127.0.0.1:5432/orbobot', APP = withLogin(OWNER, 'orbobot_app', 'apppw');
   // first run: DATABASE_URL is the owner
   assert.deepEqual(planLogins({ url: OWNER }), { owner: OWNER, appUrl: '', moveOwner: true });
   // re-run: both set → the admin URL is the owner, the app URL is kept, nothing moves
@@ -135,7 +135,7 @@ test('db:setup .env plan: the owner moves to DATABASE_ADMIN_URL once; a re-run c
   // --url wins as the owner
   assert.equal(planLogins({ arg: OWNER, url: APP }).owner, OWNER);
   // .env writes replace one line each and keep everything else
-  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'aaas-env-')), '.env');
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'orbobot-env-')), '.env');
   fs.writeFileSync(f, '# keep me\nDATABASE_URL=' + OWNER + '\nOTHER=1\n');
   writeEnvKey(f, 'DATABASE_ADMIN_URL', OWNER); writeEnvKey(f, 'DATABASE_URL', APP);
   writeEnvKey(f, 'DATABASE_ADMIN_URL', OWNER); writeEnvKey(f, 'DATABASE_URL', APP); // a second run: same file

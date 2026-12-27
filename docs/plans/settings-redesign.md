@@ -56,7 +56,7 @@ lucide-style icons (Box, MessageCircle, Palette, Monitor, Lock, Globe, Brain, Mi
 
 ---
 
-## 2. What AaaS has today (audit)
+## 2. What OrboBot has today (audit)
 
 **Settings tab** (`index.html`, `settingsHtml()`, around line 1803): Profile, Password & security (change password,
 sign out everywhere), Appearance (system / light / dark), Preferences (task progress card, speak replies), "API keys"
@@ -217,7 +217,7 @@ Export all (JSON, secrets excluded or encrypted), scheduled backups to a folder 
 **restore** from a file with a dry-run diff, reset workspace (E: today "reset" and "export my data").
 
 ### 5.13 Updates (phase 2)
-Current version (`package.json`), latest release from `GET https://api.github.com/repos/aidendify/AaaS/releases/latest`,
+Current version (`package.json`), latest release from `GET https://api.github.com/repos/aidendify/orbobot/releases/latest`,
 changelog excerpt, "Check now", the update command (`npm run update`), and optional one-click update when the
 server runs under a supervisor (runs `install.sh --update`, then restarts). Update channel: stable releases / main.
 
@@ -263,8 +263,8 @@ Each phase: unit tests for precedence/masking/validation, a migration that impor
 
 ## 8. Deliberately skipped
 
-Hermes features that do not fit AaaS (a hosted web app, not a desktop coding agent): terminal backends
+Hermes features that do not fit OrboBot (a hosted web app, not a desktop coding agent): terminal backends
 (Docker/SSH/Modal/Daytona/…), keybinds, desktop pet, quick entry and screenshot shortcuts, voice STT/TTS settings,
 local model downloads and hardware panel (Ollama URL is enough), MoA / mixture of agents, context compression and
-prompt-caching knobs, plugin marketplace, billing, uninstall, telemetry (AaaS has none). Telegram, WhatsApp and
+prompt-caching knobs, plugin marketplace, billing, uninstall, telemetry (OrboBot has none). Telegram, WhatsApp and
 Discord gateways are out of scope until the Slack path is solid. No editing of `.env` itself from the UI.

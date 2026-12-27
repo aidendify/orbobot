@@ -50,9 +50,9 @@ The per-owner daily allowance applies whenever the server has a real key, even w
 ### 1. Hard cap at OpenRouter (recommended, do this once)
 OpenRouter enforces a credit limit per API key, so the demo can never spend more than the limit even if the app is wrong.
 1. Go to https://openrouter.ai/settings/keys and click **Create API key**.
-2. Name: `aidentify-demo`. **Credit limit: 10** (USD). Reset: **No reset** (a one-off $10 pool) — or Weekly/Monthly if you want it to refill.
+2. Name: `orbobot-demo`. **Credit limit: 10** (USD). Reset: **No reset** (a one-off $10 pool) — or Weekly/Monthly if you want it to refill.
 3. Copy the key and replace the Vercel value (never paste it into Slack or git):
-   `printf '%s' "<key>" | vercel env add OPENROUTER_API_KEY production --scope aidentify --yes --force` (and `preview`), then `vercel deploy --prod --scope aidentify`.
+   `printf '%s' "<key>" | vercel env add OPENROUTER_API_KEY production --scope orbobot --yes --force` (and `preview`), then `vercel deploy --prod --scope orbobot`.
 4. Check: `curl -s -H "Authorization: Bearer <key>" https://openrouter.ai/api/v1/key` shows `limit: 10`.
 An existing key's limit can also be edited on the same page (⋯ → Edit → Credit limit).
 

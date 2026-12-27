@@ -28,10 +28,10 @@ test('chat is the default and Bot Mode opens the main workplace', () => {
   assert.match(clinic, /document\.documentElement\.dataset\.theme = next/);
   assert.match(clinic, /window\.addEventListener\('storage', \(e\) => \{\s*if \(e\.key !== 'as_theme'\) return;/);
   assert.doesNotMatch(clinic, /homePath\(\) \+ '#/);
-  assert.match(clinic, /sessionStorage.setItem\('aaas_view'/);
+  assert.match(clinic, /sessionStorage.setItem\('orbobot_view'/);
   assert.match(clinic, /data-act="go" data-screen="dash"/);
-  assert.match(clinic, /aaas_advanced:/);
-  assert.match(clinic, /aaas_bot_mode:/);
+  assert.match(clinic, /orbobot_advanced:/);
+  assert.match(clinic, /orbobot_bot_mode:/);
   assert.match(clinic, /setView\('chat'\)/);
   assert.match(clinic, /setView\('advanced'\)/);
   assert.match(clinic, /data-act="chief-mini"/);

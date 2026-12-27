@@ -1,9 +1,9 @@
-# HTTPS for AaaS on AWS (needed for Composio, image posts and secure sign-in)
+# HTTPS for OrboBot on AWS (needed for Composio, image posts and secure sign-in)
 
 Composio's sign-in only returns to an `https://` address (or `localhost`). On a plain `http://<ip>:3000` server it fails with
 **"Invalid redirect URI"**. Instagram, Facebook, X and LinkedIn also download post images from `APP_URL`, so it must be public `https://`.
 
-This folder puts AaaS behind **Caddy**, which gets and renews a free Let's Encrypt certificate by itself.
+This folder puts OrboBot behind **Caddy**, which gets and renews a free Let's Encrypt certificate by itself.
 No domain yet? It uses `<your-ip-with-dashes>.sslip.io` (for `54.81.208.96` that is `https://54-81-208-96.sslip.io`),
 a free name that points to your IP, so a real certificate works straight away. Switch to your own domain any time.
 
@@ -11,20 +11,20 @@ a free name that points to your IP, so a real certificate works straight away. S
 
 Inbound: **80** and **443** from `0.0.0.0/0` (Let's Encrypt and visitors). 22 from your IP. You can close 3000.
 
-## 2a. AaaS runs directly on the server (`npm start`, pm2, systemd)
+## 2a. OrboBot runs directly on the server (`npm start`, pm2, systemd)
 
 ```bash
-cd /path/to/AaaS
+cd /path/to/OrboBot
 git pull
 npm install
 sudo bash deploy/https/setup-https.sh                 # no domain → https://<ip>.sslip.io
 # or: sudo bash deploy/https/setup-https.sh app.yourdomain.com   (DNS A record → this server's IP first)
-pm2 restart all        # or: sudo systemctl restart aaas   — so AaaS reads the new APP_URL
+pm2 restart all        # or: sudo systemctl restart orbobot   — so OrboBot reads the new APP_URL
 ```
 
 The script installs Caddy, writes `/etc/caddy/Caddyfile`, and sets `APP_URL=https://…` in `.env`.
 
-## 2b. AaaS runs in Docker
+## 2b. OrboBot runs in Docker
 
 ```bash
 git pull
@@ -36,9 +36,9 @@ DOMAIN=54-81-208-96.sslip.io docker compose -f deploy/https/docker-compose.https
 
 ## 3. Check
 
-- Open `https://<domain>`: the padlock shows, AaaS loads. The first visit can take ~30 s while the certificate is issued.
+- Open `https://<domain>`: the padlock shows, OrboBot loads. The first visit can take ~30 s while the certificate is issued.
 - Log line at start-up: no `WARNING: APP_URL is … (plain http)`.
-- Apps → **Sign in to Composio** opens Composio's sign-in, then comes back to AaaS signed in.
+- Apps → **Sign in to Composio** opens Composio's sign-in, then comes back to OrboBot signed in.
 - Users sign in again on the new address (sign-ins are per address).
 
 ## Notes

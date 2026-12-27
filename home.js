@@ -1,7 +1,7 @@
 /* OrboBot Homepage: prompt handoff to /start#signup + interactive 4-bot & approval preview + mobile nav */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-const PENDING_KEY = 'aidentify_pending_prompt';
+const PENDING_KEY = 'orbobot_pending_prompt';
 
 // Mobile drawer toggle
 const menuBtn = $('#obMenuBtn');

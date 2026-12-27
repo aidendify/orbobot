@@ -25,7 +25,7 @@ const flag = (n) => args.includes('--' + n);
 const opt = (n, d) => { const i = args.indexOf('--' + n); return i > 0 && args[i + 1] ? args[i + 1] : d; };
 
 function loadEnvFile() {
-  const f = process.env.AIDENTIFY_ENV_FILE || path.join(ROOT, '.env');
+  const f = process.env.ORBOBOT_ENV_FILE || path.join(ROOT, '.env');
   if (!fss.existsSync(f)) return;
   for (const line of fss.readFileSync(f, 'utf8').split(/\r?\n/)) {
     const m = envLine(line);
@@ -50,7 +50,7 @@ async function openDb() {
 }
 
 async function fromFile() {
-  const DATA_DIR = process.env.AIDENTIFY_DATA_DIR ? path.resolve(process.env.AIDENTIFY_DATA_DIR) : path.join(ROOT, 'data');
+  const DATA_DIR = process.env.ORBOBOT_DATA_DIR ? path.resolve(process.env.ORBOBOT_DATA_DIR) : path.join(ROOT, 'data');
   const file = path.resolve(opt('file', path.join(DATA_DIR, 'kv.json')));
   const dry = flag('dry-run'), overwrite = flag('overwrite');
   const src = Object.values(JSON.parse(await fs.readFile(file, 'utf8')) || {}).filter((r) => r && typeof r.k === 'string')

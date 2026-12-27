@@ -1,25 +1,25 @@
 #!/usr/bin/env bash
-# AaaS installer and updater.
+# OrboBot installer and updater.
 #
-# The repository is private: you need access to aidendify/AaaS and a signed-in git (GitHub CLI, SSH key or token).
+# The repository is private: you need access to aidendify/orbobot and a signed-in git (GitHub CLI, SSH key or token).
 #
-#   Install:  gh repo clone aidendify/AaaS aidentify && cd aidentify && ./install.sh
-#             (or: git clone git@github.com:aidendify/AaaS.git aidentify && cd aidentify && ./install.sh)
-#   Update:   ./install.sh --update        (or: npm run update)  run inside your AaaS folder
+#   Install:  gh repo clone aidendify/orbobot orbobot && cd orbobot && ./install.sh
+#             (or: git clone git@github.com:aidendify/orbobot.git orbobot && cd orbobot && ./install.sh)
+#   Update:   ./install.sh --update        (or: npm run update)  run inside your OrboBot folder
 #
 # Options / environment:
-#   --dir <path>      AIDENTIFY_DIR   install folder (default: ~/aidentify)
-#   --version <tag>   AIDENTIFY_VERSION  a release tag such as v1.2.0 (default: the latest release)
+#   --dir <path>      ORBOBOT_DIR   install folder (default: ~/orbobot)
+#   --version <tag>   ORBOBOT_VERSION  a release tag such as v1.2.0 (default: the latest release)
 #   --update          update an existing install to the latest release, keeping .env and data/
 #   --no-npm          skip npm install
-#   AIDENTIFY_GIT_URL  clone URL when the installer clones for you (default: gh repo clone, else https)
+#   ORBOBOT_GIT_URL  clone URL when the installer clones for you (default: gh repo clone, else https)
 #   GITHUB_TOKEN       used for the release lookup and tarball download when git is not available
 # Your .env and data/ folder are never overwritten.
 set -euo pipefail
 
-REPO="aidendify/AaaS"
-DIR="${AIDENTIFY_DIR:-$HOME/aidentify}"
-VERSION="${AIDENTIFY_VERSION:-}"
+REPO="aidendify/orbobot"
+DIR="${ORBOBOT_DIR:-$HOME/orbobot}"
+VERSION="${ORBOBOT_VERSION:-}"
 MODE="install"
 NPM=1
 while [ $# -gt 0 ]; do
@@ -44,7 +44,7 @@ if ! have node; then
   die "Node.js 20 or newer is required. Install it from https://nodejs.org (or: curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash && nvm install 20), then run this again."
 fi
 NODE_MAJOR="$(node -p 'process.versions.node.split(".")[0]')"
-[ "$NODE_MAJOR" -ge 20 ] || die "Node.js $NODE_MAJOR found; AaaS needs Node.js 20 or newer (https://nodejs.org)."
+[ "$NODE_MAJOR" -ge 20 ] || die "Node.js $NODE_MAJOR found; OrboBot needs Node.js 20 or newer (https://nodejs.org)."
 have npm || die "npm is required (it ships with Node.js)."
 
 # Newest vX.Y.Z tag. Private repo: ask git (uses your existing git sign-in), then gh, then the API with GITHUB_TOKEN.
@@ -83,8 +83,8 @@ npm_install() {
 
 if [ "$MODE" = "update" ]; then
   # run from inside the install folder, or from --dir
-  if [ -f ./server.js ] && [ -f ./package.json ] && grep -q '"aidentify"' ./package.json; then DIR="$(pwd)"; fi
-  [ -f "$DIR/server.js" ] || die "No AaaS install found in $DIR (use --dir)."
+  if [ -f ./server.js ] && [ -f ./package.json ] && grep -q '"orbobot"' ./package.json; then DIR="$(pwd)"; fi
+  [ -f "$DIR/server.js" ] || die "No OrboBot install found in $DIR (use --dir)."
   cd "$DIR"
   OLD="$(node -p 'require("./package.json").version' 2>/dev/null || echo unknown)"
   if [ -d .git ] && have git; then
@@ -105,26 +105,26 @@ if [ "$MODE" = "update" ]; then
   fi
   npm_install
   NEW="$(node -p 'require("./package.json").version')"
-  say "AaaS updated: $OLD -> $NEW. Your .env and data/ were kept."
+  say "OrboBot updated: $OLD -> $NEW. Your .env and data/ were kept."
   echo "   Restart the server to use it (stop it, then: npm start)."
   [ -f CHANGELOG.md ] && echo "   What's new: CHANGELOG.md or https://github.com/$REPO/releases"
   exit 0
 fi
 
 # ---- install ----
-if [ -f ./server.js ] && [ -f ./package.json ] && grep -q '"aidentify"' ./package.json; then
-  DIR="$(pwd)"; say "Setting up the AaaS folder you cloned: $DIR"   # usual path: gh repo clone, then ./install.sh
+if [ -f ./server.js ] && [ -f ./package.json ] && grep -q '"orbobot"' ./package.json; then
+  DIR="$(pwd)"; say "Setting up the OrboBot folder you cloned: $DIR"   # usual path: gh repo clone, then ./install.sh
 else
   if [ -e "$DIR" ] && [ -n "$(ls -A "$DIR" 2>/dev/null)" ]; then
-    [ -f "$DIR/server.js" ] && die "AaaS is already installed in $DIR. To update: cd $DIR && ./install.sh --update"
+    [ -f "$DIR/server.js" ] && die "OrboBot is already installed in $DIR. To update: cd $DIR && ./install.sh --update"
     die "$DIR exists and is not empty. Choose another folder with --dir."
   fi
-  if [ -n "${AIDENTIFY_GIT_URL:-}" ] && have git; then
-    say "Cloning $AIDENTIFY_GIT_URL into $DIR"; git clone --quiet "$AIDENTIFY_GIT_URL" "$DIR" || die "Clone failed. The repository is private: check your access."
+  if [ -n "${ORBOBOT_GIT_URL:-}" ] && have git; then
+    say "Cloning $ORBOBOT_GIT_URL into $DIR"; git clone --quiet "$ORBOBOT_GIT_URL" "$DIR" || die "Clone failed. The repository is private: check your access."
   elif have gh && gh auth status >/dev/null 2>&1; then
     say "Cloning $REPO into $DIR (GitHub CLI)"; gh repo clone "$REPO" "$DIR" -- --quiet || die "Clone failed. Check that your GitHub account can see $REPO."
   elif have git; then
-    say "Cloning $REPO into $DIR"; git clone --quiet "https://github.com/$REPO.git" "$DIR" || die "Clone failed. The repository is private: sign in first (gh auth login), or use AIDENTIFY_GIT_URL=git@github.com:$REPO.git with an SSH key."
+    say "Cloning $REPO into $DIR"; git clone --quiet "https://github.com/$REPO.git" "$DIR" || die "Clone failed. The repository is private: sign in first (gh auth login), or use ORBOBOT_GIT_URL=git@github.com:$REPO.git with an SSH key."
   else
     REF="${VERSION:-$(latest_tag)}"; REF="${REF:-main}"
     warn "git not found; downloading a tarball instead (updates will re-download)."
@@ -150,7 +150,7 @@ have google-chrome || have google-chrome-stable || have chromium || warn "Option
 
 cat <<NEXT
 
-AaaS $(node -p 'require("./package.json").version') is installed in $DIR
+OrboBot $(node -p 'require("./package.json").version') is installed in $DIR
 
 Next steps:
   1. Add an AI key to $DIR/.env: OPENROUTER_API_KEY=... (or ANTHROPIC_API_KEY=...)

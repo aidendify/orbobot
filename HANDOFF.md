@@ -1,6 +1,6 @@
-# AaaS handoff
+# OrboBot handoff
 
-## Clinic team (AaaS v2) — branch `cursor/aaas-v2-dental-dashboard-2181`
+## Clinic team (OrboBot v2) — branch `cursor/orbobot-v2-dental-dashboard-2181`
 
 Local demo: `npm start`, then http://localhost:3000/clinic. Sample button is on for a local server. `CLINIC_DEMO=1` forces it on, `=0` forces it off. The sample password is never printed.
 
@@ -12,12 +12,12 @@ What this branch adds on top of `main`, still in PR #13:
 - **Onboarding script (ONB-8).** All of Chief's onboarding wording is in `lib/onboarding-script.js` (`ask`, `placeholder`, `SAY`); `lib/onboarding-chat.js` is only the step machine. Steps: role, biz, locations, services, offers, audience, phone (optional), web (optional), confirm; sub-steps role2, type and locations2 (a city question). Cities go through `OBRules.resolveCity` (`lib/onboarding-rules.js`: sure / confirm / which / unknown / bad, with a nickname table `CITY_NICK`); the draft keeps a small `cityQ` queue so a half-answered city question resumes on another device. `OBRules.website()` validates the link and `/api/clinic/profile` re-checks it. The industry guess comes only from an industry page, never from `/Aesthetic` (`SIGN_IN_DOOR` in `clinic.html`). `POST /api/clinic/onboard` also returns `placeholder`. To change a question, edit the script file and `test/onboarding-script.test.mjs`.
 - **AI credits (PLAN-1).** `lib/credits.js`, row `as_credits:<email>`: plan (free/standard/premium/agency from `SAAS_PLANS` in `lib/pricing.js`), one-time trial (50), monthly used, extra, tokens in/out/calls this month. `withAiFor` (`lib/aikeys.js`) calls `creditCheck` before every provider turn (402 `credits_exhausted`) and `creditRecord` after (cost / `CREDIT_USD`, written with `st.update`). Pictures go through `ctx.creditCheck` / `ctx.credit` in `lib/media.js`. Not counted: staff, own-key (BYOK) calls, mock AI without `CREDITS_ENFORCE=1`, callers with no email (routines). An agency client debits the agency owner's wallet; the Agency plan caps client workspaces at 5 (`workspace_limit`). Routes: `GET /api/credits`, `POST /api/credits/request` (saves `as_creq:<email>`, never switches a plan), admin `GET /api/credits/requests`, admin `POST /api/credits/grant`. `/api/clinic/plan` also only saves a request. UI: `creditsBar()` and `plansCard()` in `clinic.html`. The landing cards (`home.js` `PLANS`) are checked against `SAAS_PLANS` by `test/plans-landing.test.mjs`. No Razorpay yet.
 - **Onboarding by chat (ONB-7).** `POST|GET /api/clinic/onboard` (route in `lib/clinic.js`, engine in `lib/onboarding-chat.js`). A scripted step machine (kind of business, name, cities, services, offers, customers, brief) driven by the server, no AI needed. Typed answers are read per field (services, customers and offers split on commas, semicolons and new lines only; cities also on "and" and "&") and checked with `OBRules`. The draft is `ob` on the owner's `as_clinic:<email>` row (step plus small answers, no transcript; never returned to the page; removed on finish). The final save re-enters `clinicRoutes` for `/api/clinic/profile {final}` and `/api/clinic/role`, so the account ends exactly as the old form left it. The page (`clinic.html`, `profileView`) is only a chat box. An industry URL sends `pack` and Chief asks "Are you running a …?" first. Typed commands: back, start over, help, change <field>.
-- **Chat first (v2.7).** Sign-in lands on Chief (`/clinic#chat`). The opener is `chief.opener` on the clinic payload. **Advanced** (`/clinic#advanced`, `localStorage` key `aaas_advanced:<email>`) is the old Bot Mode switch flipped: it opens Home and the rest of the screens. Home approves drafts inline and uses a side drawer for detail. Theme tokens are in `clinic-theme.css`. Drafts still need approval.
+- **Chat first (v2.7).** Sign-in lands on Chief (`/clinic#chat`). The opener is `chief.opener` on the clinic payload. **Advanced** (`/clinic#advanced`, `localStorage` key `orbobot_advanced:<email>`) is the old Bot Mode switch flipped: it opens Home and the rest of the screens. Home approves drafts inline and uses a side drawer for detail. Theme tokens are in `clinic-theme.css`. Drafts still need approval.
 - **Forwardable referrals.** Social Media (`POST /api/clinic/referrals/draft`) drafts a short message a customer can forward on WhatsApp. The text includes that person’s booking link, `/book/<form token>?ref=<code>`. It is queued as an approval of kind `draft`, so approving does not send it. The public form tags a matching `ref` as source Referral and, when a time is included, a booking with `referral: true`. The dashboard tile **Referral bookings** counts those. The same draft works on all seven packs, using that pack’s visit name.
-- **Sample industry switch.** On the sample business (`demo-clinic@aidentify.local`, or any account that still has only sample rows), changing industry replaces the sample business name, posts, visits and invoices with that pack. A name the owner typed, which is not the previous pack’s sample name, stays.
-- **Eka.care** (`lib/clinic-connectors.js`). Login `POST /connect-auth/v1/account/login`, directory `GET /profiles/v1/patient/minified/`, visits `GET /dr/v1/appointment` (7-day window). Docs: https://developer.eka.care. Env only: `EKA_CLIENT_ID`, `EKA_CLIENT_SECRET`, optional `EKA_BASE_URL`, `EKA_CLINIC_ID`. Tokens are not stored. The sample clinic is **Connected (demo)** and sync does not call the network. A new account with no credentials shows **Available, connect with credentials** (status `needs_credentials`). Other software: CSV, or `POST /api/clinic/connectors/webhook/<form token>` with `X-AaaS-Connector-Secret` when `CLINIC_CONNECTOR_WEBHOOK_SECRET` is set. The webhook stays 404 without that secret.
-- **Official WhatsApp.** `lib/clinic-whatsapp.js` is the adapter. `CLINIC_WA_PROVIDER` is `meta` or `gupshup`. Meta needs `CLINIC_WA_META_TOKEN` and `CLINIC_WA_META_PHONE_ID`. Gupshup needs `CLINIC_WA_GUPSHUP_API_KEY`, `CLINIC_WA_GUPSHUP_SOURCE` and `CLINIC_WA_GUPSHUP_APP_NAME`. Approved clinic drafts send one template (`CLINIC_WA_TEMPLATE`, default `aaas_note`). The sample business never calls the provider. No opt-in, or an opt-out, means the approval is kept and nothing is sent. `POST /api/clinic/whatsapp/opt` records the owner’s opt-in or opt-out and does not send. `GET`/`POST /api/clinic/whatsapp/webhook` is Meta’s verify plus delivery status, and Gupshup’s events. Meta signs with `CLINIC_WA_META_APP_SECRET`. Gupshup uses `CLINIC_WA_WEBHOOK_SECRET`. Unset secrets keep the URL closed. Keys are env only.
-- **Invoice payment links.** A new invoice and its billing reminder include a payment link. With `RAZORPAY_KEY_ID` (`rzp_test_…` only) and `RAZORPAY_KEY_SECRET`, AaaS creates a Razorpay Payment Link and does not ask Razorpay to text or email. A live key is ignored and the invoice gets a UPI deep link instead. No keys: the same UPI link. `POST /api/clinic/payments/razorpay` checks `X-Razorpay-Signature` with `RAZORPAY_WEBHOOK_SECRET` (404 when that secret is unset) and marks the invoice paid. The sample business does not call Razorpay; **Simulate payment** runs that same paid step. Keys are env only. This is not the shelved subscription billing in `lib/billing.js`.
+- **Sample industry switch.** On the sample business (`demo-clinic@orbobot.com`, or any account that still has only sample rows), changing industry replaces the sample business name, posts, visits and invoices with that pack. A name the owner typed, which is not the previous pack’s sample name, stays.
+- **Eka.care** (`lib/clinic-connectors.js`). Login `POST /connect-auth/v1/account/login`, directory `GET /profiles/v1/patient/minified/`, visits `GET /dr/v1/appointment` (7-day window). Docs: https://developer.eka.care. Env only: `EKA_CLIENT_ID`, `EKA_CLIENT_SECRET`, optional `EKA_BASE_URL`, `EKA_CLINIC_ID`. Tokens are not stored. The sample clinic is **Connected (demo)** and sync does not call the network. A new account with no credentials shows **Available, connect with credentials** (status `needs_credentials`). Other software: CSV, or `POST /api/clinic/connectors/webhook/<form token>` with `x-orbobot-connector-secret` when `CLINIC_CONNECTOR_WEBHOOK_SECRET` is set. The webhook stays 404 without that secret.
+- **Official WhatsApp.** `lib/clinic-whatsapp.js` is the adapter. `CLINIC_WA_PROVIDER` is `meta` or `gupshup`. Meta needs `CLINIC_WA_META_TOKEN` and `CLINIC_WA_META_PHONE_ID`. Gupshup needs `CLINIC_WA_GUPSHUP_API_KEY`, `CLINIC_WA_GUPSHUP_SOURCE` and `CLINIC_WA_GUPSHUP_APP_NAME`. Approved clinic drafts send one template (`CLINIC_WA_TEMPLATE`, default `orbobot_note`). The sample business never calls the provider. No opt-in, or an opt-out, means the approval is kept and nothing is sent. `POST /api/clinic/whatsapp/opt` records the owner’s opt-in or opt-out and does not send. `GET`/`POST /api/clinic/whatsapp/webhook` is Meta’s verify plus delivery status, and Gupshup’s events. Meta signs with `CLINIC_WA_META_APP_SECRET`. Gupshup uses `CLINIC_WA_WEBHOOK_SECRET`. Unset secrets keep the URL closed. Keys are env only.
+- **Invoice payment links.** A new invoice and its billing reminder include a payment link. With `RAZORPAY_KEY_ID` (`rzp_test_…` only) and `RAZORPAY_KEY_SECRET`, OrboBot creates a Razorpay Payment Link and does not ask Razorpay to text or email. A live key is ignored and the invoice gets a UPI deep link instead. No keys: the same UPI link. `POST /api/clinic/payments/razorpay` checks `X-Razorpay-Signature` with `RAZORPAY_WEBHOOK_SECRET` (404 when that secret is unset) and marks the invoice paid. The sample business does not call Razorpay; **Simulate payment** runs that same paid step. Keys are env only. This is not the shelved subscription billing in `lib/billing.js`.
 - Dashboard hero **₹ recovered this month**. Bookings are this month’s visit fees apart from referral visits. Referrals are fees on visits booked from a forwarded link. Reactivated is paid invoices this month for people a follow-up brought back. Paid invoices are the rest, so a rupee is counted once. `POST /api/clinic/summary/weekly` queues one pending weekly WhatsApp summary (agent `insights`, approval kind `draft`). The sample already has that draft. Approving it does not send it. The link is `https://wa.me/`.
 - Dashboard: people whose source is Eka.care or Clinic software, and paid invoices this month for the ones marked brought back (a return invoice on the sample, or an approved recall draft for a connector patient).
 - **Clinic visit** at `/clinic#visit` and `docs/clinic-visit-kit.md`. Ten questions, free-pilot terms, answers saved on `as_clinic:<email>`.
@@ -29,19 +29,19 @@ What this branch adds on top of `main`, still in PR #13:
 - Corner chat renders `**bold**` as bold. The assistant bubble does not show the raw stars. User messages stay plain text.
 - `/v2` (`landing-v2.html`) no longer mentions SMS. The product inbox is unchanged.
 - Phone layouts. Screenshots from Playwright at 375 and 768 are artifacts on the PR, not committed.
-- AWS kit is documentation only: `Dockerfile`, `docker-compose.yml`, `deploy/aws/README.md`, `deploy/aws/docker-compose.yml`, `deploy/aws/nginx-clinic.conf.example`. Health is `GET /api/health` and `GET /api/health/deep`. Do not deploy this from the PR. Do not touch Vercel projects `aidentify` or `aidentify-demo`.
+- AWS kit is documentation only: `Dockerfile`, `docker-compose.yml`, `deploy/aws/README.md`, `deploy/aws/docker-compose.yml`, `deploy/aws/nginx-clinic.conf.example`. Health is `GET /api/health` and `GET /api/health/deep`. Do not deploy this from the PR. Do not touch Vercel projects `orbobot` or `orbobot-demo`.
 
 Staging env, if someone later creates a **new** Vercel project: `SESSION_SECRET`, `DATABASE_URL`, `APP_URL`, `CRON_SECRET`. Optional: `CLINIC_DEMO=1`, `CLINIC_DEMO_PLATFORM_KEY=1` (sample business only), `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, the Eka vars, `CLINIC_CONNECTOR_WEBHOOK_SECRET`, `RAZORPAY_KEY_ID` (test key only), `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `CLINIC_WA_PROVIDER`, the Meta or Gupshup vars, `CLINIC_WA_TEMPLATE`, `CLINIC_WA_WEBHOOK_SECRET`. Leave `ALLOW_FILE_STORE` unset. Leave `CLINIC_DEMO_PLATFORM_KEY` unset on a client’s own server.
 
 Tests: `npm run test:clinic` and `node --test test/clinic-connector.test.mjs`. Full suite is `npm test`.
 
 ## v2.4.1 audience update (20 Oct 2026, IST)
-- Phanindra approved the wider small-business audience from /workspace/aaas-run/audience-research-2026-10-20.md. Landing (waitlist.html) and app onboarding (index.html) updated; lib/waitlist.js BUSINESS_TYPES matches the 15 options (server still accepts any 2-60 char type, so older entries stay valid).
+- Phanindra approved the wider small-business audience from /workspace/orbobot-run/audience-research-2026-10-20.md. Landing (waitlist.html) and app onboarding (index.html) updated; lib/waitlist.js BUSINESS_TYPES matches the 15 options (server still accepts any 2-60 char type, so older entries stay valid).
 - Onboarding `VERTICALS` keys changed (clinic_skin, coach, …). Old saved profiles with `clinic`/`coaching`/`ecommerce` keep working: the key is only shown in the CoS profile line, and onboarding runs once.
 
 ## Release v2.4.0 (20 Oct 2026, ~9:45 AM IST)
-- v1.11.0 through v2.4.0 were merged to `main` in one release, approved by Phanindra, tagged `v2.4.0`, and deployed to `aidentify-demo`.
-- Before deploying, the prod `demo` schema was backed up to /workspace/aaas-run/backups (not encrypted: `BACKUP_KEY` was not set). The store is key/value rows, so no schema migration was needed.
+- v1.11.0 through v2.4.0 were merged to `main` in one release, approved by Phanindra, tagged `v2.4.0`, and deployed to `orbobot-demo`.
+- Before deploying, the prod `demo` schema was backed up to /workspace/orbobot-run/backups (not encrypted: `BACKUP_KEY` was not set). The store is key/value rows, so no schema migration was needed.
 - `REMOTE_BROWSER` stays off on prod. Reset/sign-in emails still need `GMAIL_USER`, `GMAIL_APP_PASSWORD` and `APP_URL`.
 - The branch notes below ("do not merge to main") are historical. Everything is on `main` now.
 
@@ -143,7 +143,7 @@ Tests: `npm run test:clinic` and `node --test test/clinic-connector.test.mjs`. F
 
 ## v1.15.0 deployment basics (20 Oct 2026), released in v2.4.0 (20 Oct 2026)
 - Branch `deploy-v1.15.0` (on top of `integrations-v1.14.0`), not pushed, not on prod. package.json version is now 1.15.0.
-- Backups: `scripts/db-backup.mjs` (backup/verify/restore/drill), docs/BACKUPS.md (drill log). Box copies are in /workspace/aaas-run/backups (git-ignored, mode 600). Set `BACKUP_KEY` before backing up prod.
+- Backups: `scripts/db-backup.mjs` (backup/verify/restore/drill), docs/BACKUPS.md (drill log). Box copies are in /workspace/orbobot-run/backups (git-ignored, mode 600). Set `BACKUP_KEY` before backing up prod.
 - Monitoring: `/api/health/deep`. Cron runs are recorded in `as_sys_cron`. Plan in docs/MONITORING.md (monitors not created yet; they need the owner's email/account).
 - Rollback: `scripts/vercel-rollback.sh`, tested on staging.
 - AWS: docs/DEPLOY-AWS.md (plan only).
@@ -166,54 +166,54 @@ Tests: `npm run test:clinic` and `node --test test/clinic-connector.test.mjs`. F
 - Branch `agents-v1.12.0` (on top of `auth-v1.11.0`), not pushed, not on prod.
 - New `lib/activity.js`: live run record `as_run:<email>:<runId>` (10-minute life) and per-agent history `as_act:<email>` (last 10 runs, last 5 errors).
 - New routes: `GET /api/agents/status`, `GET /api/agents/run?id=`. Chat accepts `run_id`; the page polls every 1.5 s and shows steps.
-- Tests: `test/activity.test.mjs`, plus an e2e check. Staging: https://aidentify-staging.vercel.app
+- Tests: `test/activity.test.mjs`, plus an e2e check. Staging: https://orbobot-staging.vercel.app
 
 ## v1.11.0 sign-in fixes (19 Oct 2026, ~late night IST)
 - The owner decided we fix things ourselves instead of the team. Billing is shelved (see v1.13.0 note).
-- Branch `auth-v1.11.0` (off v1.10.0 `dc3ed28`) is local only. It is deployed to **staging only**, not to `aidentify-demo`.
+- Branch `auth-v1.11.0` (off v1.10.0 `dc3ed28`) is local only. It is deployed to **staging only**, not to `orbobot-demo`.
 - It adds one sign-in screen with tabs, show/hide on every password box, live password rules, friendlier lockout messages, and password reset (`lib/pwreset.js`, `POST /api/auth/forgot`, `POST /api/auth/reset-password`, links look like `/#as_reset=<token>`).
 - Reset emails go through `sendSystemEmail` (lib/mailer.js), which needs `GMAIL_USER` + `GMAIL_APP_PASSWORD` (optionally `SMTP_HOST`/`SMTP_PORT`/`SMTP_SECURE` for another provider) and `APP_URL` for the link. Neither the demo nor staging has these set, so the screen says reset emails aren't switched on yet.
 - `npm test`: 46 passed, 2 skipped. Staging e2e: 6/6 scenarios passed (mock AI), including the new scenario f.
 
 ## Staging + stress testing (19 Oct 2026)
-- Staging: https://aidentify-staging.vercel.app (Vercel project `aidentify-staging`; Neon schema `staging`; $2 AI budget; mock AI on by default). How it works: `docs/STAGING.md`.
-- Staging secrets (admin password, cron secret, session secret) live only in Vercel and in `/workspace/aaas-run/staging.env.local` on the box (chmod 600), never in git.
-- Staging deploys are made from `/workspace/aaas-staging-deploy`, which is linked to `aidentify-staging`. Run `/workspace/aaas-run/stg-sync.sh` to copy the worktree there, then `npx vercel deploy --prod --yes --scope aidentify` from that folder. Never deploy from the worktree itself, because it is linked to `aidentify-demo`.
+- Staging: https://orbobot-staging.vercel.app (Vercel project `orbobot-staging`; Neon schema `staging`; $2 AI budget; mock AI on by default). How it works: `docs/STAGING.md`.
+- Staging secrets (admin password, cron secret, session secret) live only in Vercel and in `/workspace/orbobot-run/staging.env.local` on the box (chmod 600), never in git.
+- Staging deploys are made from `/workspace/orbobot-staging-deploy`, which is linked to `orbobot-staging`. Run `/workspace/orbobot-run/stg-sync.sh` to copy the worktree there, then `npx vercel deploy --prod --yes --scope orbobot` from that folder. Never deploy from the worktree itself, because it is linked to `orbobot-demo`.
 - v1.7.1 added mock AI, request logging and admin metrics. v1.8.0 added the end-to-end suite and fixed two bugs: the 500 on broken JSON, and public links left behind by deleted accounts. Branch `stress-v1.7.1`, committed locally, not pushed or released yet.
-- Run the suite on staging with `/workspace/aaas-run/e2e-staging.sh [--only a,b] [--label …]`. It loads the secrets itself. Results are appended to `test/e2e/REPORT.md`, which also lists findings F1–F13.
+- Run the suite on staging with `/workspace/orbobot-run/e2e-staging.sh [--only a,b] [--label …]`. It loads the secrets itself. Results are appended to `test/e2e/REPORT.md`, which also lists findings F1–F13.
 - What broke / what we fixed (19 Oct):
   - The first staging run caught a 500 on broken JSON and orphaned public-link tokens after account delete. Both are fixed.
   - Still open for Phase 3: `/api/kv` reads the whole database, high per-request overhead (account delete takes 4 s), real AI up to 30–37 s per request against Vercel's 60 s limit, no approvals without a connected app, and daily-only routines on the API. Also the known gaps.
-- v1.8.0 was released on 19 Oct (~1:05 AM IST): merged to main, with GitHub Releases v1.7.1 and v1.8.0. `aidentify-demo` was redeployed and verified: `ai:true`, no mock, broken JSON returns 400. The landing site was not redeployed.
+- v1.8.0 was released on 19 Oct (~1:05 AM IST): merged to main, with GitHub Releases v1.7.1 and v1.8.0. `orbobot-demo` was redeployed and verified: `ai:true`, no mock, broken JSON returns 400. The landing site was not redeployed.
 - v1.9.0 (branch `fixes-v1.9.0`, local only, tested on staging, not deployed to prod) fixes F3–F7, F9–F11 and adds region `sin1` plus a daily cron. Before → after numbers are in REPORT.md. Deploying it to prod moves the demo's functions to Singapore.
 - Deferred: streaming or async agent chat, direct Trello actions, an every-minute pinger (needs a third-party account), purging old placeholder rows in the `demo` schema, and staff `/api/kv` still reading everything.
 - v1.10.0 (branch `leads-v1.10.0`, local only) adds the single-lead API: `POST`/`GET /api/leads` and `GET`/`PATCH`/`DELETE /api/leads/:id`, in `lib/leads.js`, documented in `docs/API-LEADS.md`. Staging e2e passes 5/5. Not pushed or deployed to prod.
-- Staging runs on mock AI by default. To switch to real AI, set `AI_PROVIDER=openrouter` and `AI_MOCK=off` on `aidentify-staging` and redeploy. Switch back afterwards.
+- Staging runs on mock AI by default. To switch to real AI, set `AI_PROVIDER=openrouter` and `AI_MOCK=off` on `orbobot-staging` and redeploy. Switch back afterwards.
 
 ## Hosted demo (18 Oct 2026 ~12:50 IST)
-- Live: https://aidentify-demo.vercel.app (Vercel Hobby, team aidentify)
-- Waitlist: https://aidentify-demo.vercel.app/waitlist (and /early-access)
+- Live: https://orbobot-demo.vercel.app (Vercel Hobby, team orbobot)
+- Waitlist: https://orbobot-demo.vercel.app/waitlist (and /early-access)
 - Health: /api/health reports db:neon, schema demo
 - Branch: hosted-demo (CLI deploy; GitHub not linked to Vercel yet)
 - Local box still runs Slack + board worker; Vercel does not
 - Waitlist now requires email; one row per person, unique by email AND by WhatsApp (re-submitting with either updates the row). Admin export: GET /api/waitlist?format=csv
 - Public sign-up is open (email + password). Google and email-code sign-in are not configured on Vercel (no GOOGLE_CLIENT_ID / SMTP)
-- Admin password for hosted: saved on box at /workspace/aaas-run/vercel-admin.secret (chmod 600); not in git
+- Admin password for hosted: saved on box at /workspace/orbobot-run/vercel-admin.secret (chmod 600); not in git
 
-A one-page status for anyone picking up AaaS: what it does today, what is in progress, and what is known to be
+A one-page status for anyone picking up OrboBot: what it does today, what is in progress, and what is known to be
 missing. Last updated 18 Oct 2026 (hosted demo + landing live; CHANGELOG 1.7.0 drafted on `hosted-demo`, GitHub Release not cut yet).
 
 | | |
 |---|---|
-| Live demo | **https://aidentify-demo.vercel.app** (Vercel Hobby, `hosted-demo` branch) |
-| Marketing / waitlist | **https://aidentify.vercel.app** (join waitlist; same form as `/waitlist` and `/early-access` on the demo) |
+| Live demo | **https://orbobot-demo.vercel.app** (Vercel Hobby, `hosted-demo` branch) |
+| Marketing / waitlist | **https://orbobot-ai.vercel.app** (join waitlist; same form as `/waitlist` and `/early-access` on the demo) |
 | Signup on demo | Email + password open. Google and email-code sign-in not configured yet |
-| Code | github.com/aidendify/AaaS (**private**: you need access to clone or install it) |
+| Code | github.com/aidendify/orbobot (**private**: you need access to clone or install it) |
 | Licence | Proprietary, all rights reserved, from v1.6.0 (see LICENSE). v1.5.0 and earlier were MIT. |
 
 ## What it is
 
-AaaS is a self-hosted app for agencies and small marketing teams. You sign in, describe the business, and it sets
+OrboBot is a self-hosted app for agencies and small marketing teams. You sign in, describe the business, and it sets
 up a **Chief of Staff** assistant with a team of AI agents: lead replies, follow-ups, quote tracking, social posts,
 research and a real browser. Anything that sends, posts, publishes, pays or signs in waits for your approval. You can run
 it from the web app or from Slack.
@@ -250,7 +250,7 @@ it from the web app or from Slack.
   - **Tests:** automatic tests for all of the above.
   - **Names:** leftover "AgentSphere" names were replaced.
   - **Read-only analytics:** a social analytics snapshot command (`npm run social:snapshot`).
-- **v1.6, licence change.** AaaS is now proprietary (all rights reserved). Contributions by invitation only, with a
+- **v1.6, licence change.** OrboBot is now proprietary (all rights reserved). Contributions by invitation only, with a
   signed contributor agreement. Copies obtained under MIT while it was public keep their MIT rights for that version.
   Git history was not rewritten, so old commits still carry the MIT LICENSE file.
 - **v1.5, hostable storage and a test suite.**
@@ -280,7 +280,7 @@ These screenshots were taken from a local test server with made-up data (no real
 
 The launch-readiness list. Step 1 (security basics) shipped in v1.4.0 and step 4 (storage and tests) in v1.5.0.
 
-- **Step 2, hosted demo:** **live** on Vercel Hobby (18 Oct 2026). Demo at https://aidentify-demo.vercel.app; marketing waitlist at https://aidentify.vercel.app. Neon schema `demo`; shared OpenRouter key with in-app $10 soft cap + customer BYOK; Google login hidden until OAuth is configured. Still open on this step: link the GitHub repo to Vercel (CLI deploy only today), and wire Google / email-code sign-in when ready.
+- **Step 2, hosted demo:** **live** on Vercel Hobby (18 Oct 2026). Demo at https://orbobot-demo.vercel.app; marketing waitlist at https://orbobot-ai.vercel.app. Neon schema `demo`; shared OpenRouter key with in-app $10 soft cap + customer BYOK; Google login hidden until OAuth is configured. Still open on this step: link the GitHub repo to Vercel (CLI deploy only today), and wire Google / email-code sign-in when ready.
 - **Step 3, payments (Razorpay):** shelved on 20 Oct 2026 (no GSTIN). Early customers are invoiced manually. `lib/billing.js` stays unused.
 - More of the launch list after the demo, such as onboarding polish and priced plans (not started).
 - Step 1 follow-ups: see "Known issues".
@@ -288,10 +288,10 @@ The launch-readiness list. Step 1 (security basics) shipped in v1.4.0 and step 4
 ## Known issues and limits
 
 - **Installing needs repo access.** The repository is private.
-  - Install with `gh repo clone aidendify/AaaS` (or an SSH or token clone), then `./install.sh`.
+  - Install with `gh repo clone aidendify/orbobot` (or an SSH or token clone), then `./install.sh`.
   - `npm run update` works from that clone.
   - The old public `curl … | bash` line and raw file links no longer work for anonymous users.
-- **Mobile apps.** The Android app ID changed to `com.aidentify.app`, so it installs as a new app. No new Android or
+- **Mobile apps.** The Android app ID changed to `com.orbobot.app`, so it installs as a new app. No new Android or
   Windows builds are included: the build tools are not set up on the build machine.
 - **Remote browser.** Anyone with its link controls a browser signed in to your accounts until it closes, at most
   60 minutes. The ngrok free plan shows a warning page first. See SECURITY.md.

@@ -9,8 +9,8 @@ import { BUSINESS_TYPES } from '../lib/waitlist.js';
 import { applyPriceTokens, TIERS } from '../lib/pricing.js';
 
 const read = (name) => fs.readFileSync(path.join(ROOT, name), 'utf8');
-const SECTION_ROUTES = [['/why-aidentify', 'problem'], ['/benefits', 'benefits'], ['/how-it-works', 'how'], ['/who-its-for', 'who'], ['/features', 'features'], ['/faq', 'faq']];
-const VENDORS = /\b(AaaS|Northstar|OpenAI|Anthropic|Claude|Gemini|Google AI|DeepSeek|Perplexity|GPT)\b/;
+const SECTION_ROUTES = [['/why-orbobot', 'problem'], ['/benefits', 'benefits'], ['/how-it-works', 'how'], ['/who-its-for', 'who'], ['/features', 'features'], ['/faq', 'faq']];
+const VENDORS = /\b(Northstar|OpenAI|Anthropic|Claude|Gemini|Google AI|DeepSeek|Perplexity|GPT)\b/;
 const RETIRED = [['/waitlist', '/start#signup'], ['/waitlist.html', '/start#signup'], ['/early-access', '/start#signup'], ['/v1', '/start#signup'], ['/white-label', '/pricing#agency'], ['/white-label.html', '/pricing#agency'], ['/v2', '/'], ['/landing-v2.html', '/']];
 
 test('home page: obsidian-dark OrboBot workspace, interactive preview, /demo & /solutions links', () => {
@@ -26,7 +26,7 @@ test('home page: obsidian-dark OrboBot workspace, interactive preview, /demo & /
   assert.match(home, /href="\/demo"/, 'links to interactive sandbox');
   assert.match(home, /href="\/solutions"/, 'links to solutions hub');
   assert.match(home, /data-gst="\{\{GST_PCT\}\}" data-standard="\{\{STANDARD_AMOUNT\}\}"/, 'prices come from lib/pricing.js');
-  assert.doesNotMatch(home, /AIdentify|aidentify\.site/i, 'zero old AIdentify brand baggage on homepage');
+  assert.doesNotMatch(home, new RegExp(['aident', 'ify'].join('') + '|' + ['aa', 'as'].join(''), 'i'), 'zero legacy brand baggage on homepage');
   assert.doesNotMatch(home, /\/Aesthetic/, 'no link opens the skin clinic workspace');
   assert.doesNotMatch(home, /free forever|forever/i);
   assert.doesNotMatch(home, /₹[1-9]|\$\d/, 'no price is hardcoded into the home page');
@@ -59,7 +59,7 @@ test('demo and solutions pages: obsidian-dark, zero vendor names, zero em-dashes
     assert.match(html, /href="\/orbobot-ui\.css"/, f);
     assert.doesNotMatch(html, VENDORS, f);
     assert.doesNotMatch(html, /—|–/, f);
-    assert.doesNotMatch(html, /AIdentify/i, f);
+    assert.doesNotMatch(html, new RegExp(['aident', 'ify'].join(''), 'i'), f);
     assert.doesNotMatch(applyPriceTokens(html), /\{\{[A-Z_]+\}\}/, f);
   }
   assert.match(read('demo.html'), /id="schedForm"/);

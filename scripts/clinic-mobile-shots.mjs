@@ -28,7 +28,7 @@ async function shot(page, name) {
 }
 
 async function boot(page, base, token, hash) {
-  if (token) await page.addInitScript((t) => sessionStorage.setItem('aaas_clinic_token', t), token);
+  if (token) await page.addInitScript((t) => sessionStorage.setItem('orbobot_clinic_token', t), token);
   // A query forces a real load. A hash-only change would keep the previous signed-in page.
   await page.goto(base + '/clinic?shot=' + Date.now() + (hash || ''), { waitUntil: 'networkidle' });
   await page.waitForTimeout(250);

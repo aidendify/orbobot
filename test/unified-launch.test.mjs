@@ -21,8 +21,8 @@ test('A1/A2/A3 UI contracts: unified NAV, no /crm iframe, Quick Start + guided c
   assert.match(clinic, /AI is ready \(150 trial credits included\)/);
   assert.match(clinic, /socialinbox/);
   assert.match(clinic, /outreachPage/);
-  assert.match(clinic, /aaas-sync/);
-  assert.match(clinic, /aaas-reload-kv/);
+  assert.match(clinic, /orbobot-sync/);
+  assert.match(clinic, /orbobot-reload-kv/);
   const idx = read('index.html');
   const css = read('dashboard-theme.css');
   assert.match(idx, /data-act="wpUmTheme"/);
@@ -53,7 +53,7 @@ test('tenancy RLS allows Website Builder, Credits, and UPI payment key families 
 });
 
 test('server routes, 50 free credits on signup under RLS, Chief catalogue + dashboard sync, and vercel-build', async () => {
-  const s = await startServer({ RATE_LIMIT: 'off', AI_PROVIDER: 'mock', AI_MOCK: 'on', AI_CREDITS: 'on', SAMPLE_DATA: 'off', TENANCY_RLS: 'enforce', UPI_VPA: 'aidentify@okhdfcbank' });
+  const s = await startServer({ RATE_LIMIT: 'off', AI_PROVIDER: 'mock', AI_MOCK: 'on', AI_CREDITS: 'on', SAMPLE_DATA: 'off', TENANCY_RLS: 'enforce', UPI_VPA: 'orbobot@okhdfcbank' });
   try {
     for (const p of ['/', '/start', '/dashboard', '/pricing', '/checkout', '/website', '/privacy', '/terms', '/data-deletion']) {
       const r = await fetch(s.base + p);

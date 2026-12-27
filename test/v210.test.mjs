@@ -132,7 +132,7 @@ test('sign-in keeps working; export, delete data and delete account all answer',
 
 test('pages: sign-in is remembered, dashboard and settings follow the team’s list', () => {
   const app = fs.readFileSync(ROOT + '/clinic.html', 'utf8');
-  assert.match(app, /localStorage\.setItem\('aaas_clinic_token'/); assert.doesNotMatch(app, /sessionStorage\.setItem\('aaas_clinic_token'/);
+  assert.match(app, /localStorage\.setItem\('orbobot_clinic_token'/); assert.doesNotMatch(app, /sessionStorage\.setItem\('orbobot_clinic_token'/);
   assert.doesNotMatch(app, /<h2>Needs approval<\/h2>/); assert.doesNotMatch(app, /Reminders & quiet hours/); assert.doesNotMatch(app, /Plan & usage/);
   assert.match(app, /\['crm', 'CRM'\]/); assert.match(app, /\['skills', 'Skills'\]/);
   assert.doesNotMatch(app, /const NAV = \[[^\n]*\['guide', 'Guide'\]/);

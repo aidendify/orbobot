@@ -75,8 +75,8 @@ test('draft wording that is read by the customer never says the app does not sen
     const person = (st.people || st.patients || [])[0];
     if (!person) return; // no patient on this pack: the wording is covered by the source check below
     const r = await req(s, 'POST', '/api/clinic/reviews/draft', { patientId: person.id }, A);
-    if (r.status === 200 && r.d.draft) assert.doesNotMatch(r.d.draft.body, /AaaS (will not|does not)/);
+    if (r.status === 200 && r.d.draft) assert.doesNotMatch(r.d.draft.body, /OrboBot (will not|does not)/);
   } finally { await s.stop(); }
   const src = fs.readFileSync(ROOT + '/lib/clinic.js', 'utf8');
-  assert.doesNotMatch(src, /AaaS does not send|AaaS will not text/);
+  assert.doesNotMatch(src, /OrboBot does not send|OrboBot will not text/);
 });

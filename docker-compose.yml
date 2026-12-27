@@ -7,40 +7,40 @@ services:
     init: true
     restart: unless-stopped
     environment:
-      POSTGRES_USER: aaas
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aaas}
-      POSTGRES_DB: aaas
+      POSTGRES_USER: orbobot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-orbobot}
+      POSTGRES_DB: orbobot
     ports:
       - "127.0.0.1:5432:5432"   # only this computer can reach it (psql, pgAdmin, DBeaver, npm run users)
     volumes:
-      - aaas-pg:/var/lib/postgresql/data
+      - orbobot-pg:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U aaas -d aaas"]
+      test: ["CMD-SHELL", "pg_isready -U orbobot -d orbobot"]
       interval: 5s
       timeout: 3s
       retries: 20
-  aidentify:
+  orbobot:
     build:
       context: .
       dockerfile: Dockerfile
-    image: aidentify:latest
+    image: orbobot:latest
     init: true
     restart: unless-stopped
     env_file: .env
     environment:
       HOST: 0.0.0.0
       PORT: 3000
-      # TEN-1: "aaas" is the owner (a superuser in this image): it migrates and creates the app login on start.
-      # The app itself runs as "aaas_app" (no superuser, no BYPASSRLS), under Row-Level Security.
-      DATABASE_ADMIN_URL: postgres://aaas:${POSTGRES_PASSWORD:-aaas}@db:5432/aaas
-      DATABASE_URL: postgres://aaas_app:${AAAS_APP_PASSWORD:-aaas_app}@db:5432/aaas
+      # TEN-1: "orbobot" is the owner (a superuser in this image): it migrates and creates the app login on start.
+      # The app itself runs as "orbobot_app" (no superuser, no BYPASSRLS), under Row-Level Security.
+      DATABASE_ADMIN_URL: postgres://orbobot:${POSTGRES_PASSWORD:-orbobot}@db:5432/orbobot
+      DATABASE_URL: postgres://orbobot_app:${ORBOBOT_APP_PASSWORD:-orbobot_app}@db:5432/orbobot
     depends_on:
       db:
         condition: service_healthy
     ports:
       - "127.0.0.1:3000:3000"
     volumes:
-      - aidentify-data:/app/data
+      - orbobot-data:/app/data
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 30s
@@ -48,5 +48,5 @@ services:
       retries: 3
       start_period: 20s
 volumes:
-  aidentify-data:
-  aaas-pg:
+  orbobot-data:
+  orbobot-pg:

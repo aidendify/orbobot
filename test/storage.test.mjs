@@ -1,7 +1,7 @@
 // Storage backends. The file store always runs. Postgres runs when a test database is available:
 //   DATABASE_URL_TEST=postgres://...   (CI: a postgres service container)
 //   or NEON_ENV_FILE=<file with NEON_DATABASE_URL='...'> (a Neon project; read here, never printed)
-// Each run uses its own schema aidentify_test_<random> and drops it at the end, so the main database stays clean.
+// Each run uses its own schema orbobot_test_<random> and drops it at the end, so the main database stays clean.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -23,7 +23,7 @@ function testUrl() {
   return '';
 }
 const URL_ = testUrl();
-const schema = 'aidentify_test_' + crypto.randomBytes(4).toString('hex');
+const schema = 'orbobot_test_' + crypto.randomBytes(4).toString('hex');
 
 async function signupMany(srv, n, tag) {
   return Promise.all(Array.from({ length: n }, (_, i) => srv.api('/api/auth/signup', { email: `${tag}${i}@agency.test`, name: 'U' + i, password: 'Correct-Horse-42!' })));
@@ -79,7 +79,7 @@ test('postgres store', { skip: URL_ ? false : 'no test database (set DATABASE_UR
       // the test login is the owner (or a superuser): the guard must refuse it
       assert.ok((await rlsProblems(c.q, schema)).length, 'the owner/superuser login is reported as unsafe');
       // a uniquely named app login for this run (roles are cluster-wide), dropped at the end
-      const role = 'aaas_app_t' + crypto.randomBytes(4).toString('hex'), pw = crypto.randomBytes(18).toString('base64url');
+      const role = 'orbobot_app_t' + crypto.randomBytes(4).toString('hex'), pw = crypto.randomBytes(18).toString('base64url');
       for (const text of appRoleSql(role, pw)) await c.q(text);
       await applyGrants(c.q, role, schema);
       const u = new URL(URL_); u.username = role; u.password = pw;

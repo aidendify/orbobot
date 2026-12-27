@@ -1,4 +1,4 @@
-# AaaS: full guide
+# OrboBot: full guide
 
 ## For the team (this build)
 
@@ -60,7 +60,7 @@ An AI-agent workspace: customers run agents and request custom ones, the admin t
 ## Deploy to Vercel with Neon Postgres
 
 1. **Push to GitHub.** In this folder:
-   `git init -b main && git add . && git commit -m "AaaS"`, create an empty repository online, then
+   `git init -b main && git add . && git commit -m "OrboBot"`, create an empty repository online, then
    `git remote add origin <url> && git push -u origin main`.
 2. **Import in Vercel.** Add New → Project → pick the repository. No build settings are needed.
 3. **Add the database.** In the project: Storage → Create Database → **Neon (Postgres)** → connect it to this project. Vercel adds `DATABASE_URL` for you.
@@ -70,8 +70,8 @@ An AI-agent workspace: customers run agents and request custom ones, the admin t
    | Name | Value |
    |---|---|
    | `SESSION_SECRET` | **required.** Long random text, e.g. the output of `openssl rand -hex 32` |
-   | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | the admin login (email default `admin@aidentify.local`). No default password: set a strong one (12+ characters), or leave it empty and create the admin at `/setup` |
-   | `TEAM_EMAIL` / `TEAM_PASSWORD` | optional pricing-team login (email default `team@aidentify.local`), created only when a strong `TEAM_PASSWORD` is set |
+   | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | the admin login (email default `admin@orbobot.local`). No default password: set a strong one (12+ characters), or leave it empty and create the admin at `/setup` |
+   | `TEAM_EMAIL` / `TEAM_PASSWORD` | optional pricing-team login (email default `team@orbobot.local`), created only when a strong `TEAM_PASSWORD` is set |
    | `ANTHROPIC_API_KEY` | optional: turns on the Research, Finance, Support and Social agents |
    | `OPENROUTER_API_KEY` / `OPENROUTER_MODEL` | optional: use any OpenRouter model instead of (or as fallback to) Anthropic; `AI_PROVIDER=openrouter` makes it first |
    | `COMPOSIO_API_KEY` | optional: managed sign-in for Gmail, Calendar, Slack, GitHub, Notion and more (see Connectors) |
@@ -95,8 +95,8 @@ Without `DATABASE_URL`, data is kept in `data/kv.json` on your computer (a hoste
 | Who | Choose | Email | Password |
 |---|---|---|---|
 | Customer | **User** | create one with "Create one!" | your choice (8+ characters) |
-| Admin | **Admin** | `ADMIN_EMAIL` (default `admin@aidentify.local`) | the one you chose at `/setup` or in `ADMIN_PASSWORD` (no default) |
-| Pricing team | **Admin** | `TEAM_EMAIL` (default `team@aidentify.local`) | `TEAM_PASSWORD` (no default; the account exists only when it is set) |
+| Admin | **Admin** | `ADMIN_EMAIL` (default `admin@orbobot.local`) | the one you chose at `/setup` or in `ADMIN_PASSWORD` (no default) |
+| Pricing team | **Admin** | `TEAM_EMAIL` (default `team@orbobot.local`) | `TEAM_PASSWORD` (no default; the account exists only when it is set) |
 
 Change the default passwords before you share the site. Changing `ADMIN_PASSWORD` later does not change an existing admin; use **Settings → Change password**.
 The 5-minute walkthrough is in [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md).
@@ -143,7 +143,7 @@ The chat shows what the agent did under each reply ("Created routines ⏱ Furnac
 `GET /api/cron/tick` with `Authorization: Bearer <CRON_SECRET>` every few minutes — on a Pro plan add to `vercel.json`:
 `"crons": [{ "path": "/api/cron/tick", "schedule": "*/5 * * * *" }]` (Vercel sends the secret automatically); on Hobby use
 any external scheduler (e.g. cron-job.org). Results appear in the agent's chat with a notification the next time the
-customer has AaaS open (it checks every minute).
+customer has OrboBot open (it checks every minute).
 
 Memories, routines, approvals and routine results are stored server-side (`as_mem:`, `as_rt:`, `as_appr:`, `as_inbox:`
 keys) and are never sent through `/api/kv`. Deleting an account deletes them. Without an AI key, agents fall back to

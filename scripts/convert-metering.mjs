@@ -5,7 +5,7 @@ import { store } from '../lib/backend.js';
 import { systemStore } from '../lib/tenancy.js';
 import { convertAll } from '../lib/meter-api.js';
 const apply = process.argv.includes('--apply'), carry = process.argv.includes('--carry');
-if (/aidentify\.site|prod/i.test(String(process.env.APP_URL || ''))) { console.error('Refusing: APP_URL looks like production.'); process.exit(2); }
+if (/orbobot\.site|prod/i.test(String(process.env.APP_URL || ''))) { console.error('Refusing: APP_URL looks like production.'); process.exit(2); }
 const st = systemStore(await store(), 'metering conversion');
 const r = await convertAll(st, { dryRun: !apply, carry, by: 'convert-script' });
 console.log(JSON.stringify({ dryRun: r.dryRun, count: r.count, rows: r.rows.map((x) => ({ ...x, email: x.email.replace(/^(.).*(@.*)$/, '$1***$2') })) }, null, 1));

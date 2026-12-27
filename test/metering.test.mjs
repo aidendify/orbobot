@@ -104,9 +104,9 @@ if (PGlite) {
   const q = (text, params = []) => serial(async () => (await db.query(text, params)).rows);
   const tx = (pre, text, params = []) => serial(() => db.transaction(async (t) => { await t.exec(pre); return (await t.query(text, params)).rows; }));
   await sqlStore(q, { tx }).init();
-  await q(`create role aaas_app_m login nosuperuser nobypassrls nocreaterole nocreatedb`);
-  for (const s of appGrantSql('aaas_app_m')) { try { await q(s); } catch (e) { if (!/aaas_users|view/.test(s)) throw e; } }
-  await q(`set role aaas_app_m`);
+  await q(`create role orbobot_app_m login nosuperuser nobypassrls nocreaterole nocreatedb`);
+  for (const s of appGrantSql('orbobot_app_m')) { try { await q(s); } catch (e) { if (!/orbobot_users|view/.test(s)) throw e; } }
+  await q(`set role orbobot_app_m`);
   const sys = systemStore(sqlStore(q, { tx }), 'test');
   await suite(sys, 'postgres');
   test('postgres: the ledger is append-only for the app login and RLS hides other tenants', async () => {

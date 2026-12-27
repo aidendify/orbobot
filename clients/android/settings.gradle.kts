@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "AaaS"
+rootProject.name = "OrboBot"
 include(":app")

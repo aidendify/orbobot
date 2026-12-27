@@ -35,4 +35,4 @@ Use this on a visit to a clinic owner. The same script, terms and form are in th
 
 ## What not to promise
 
-Do not promise SMS, a paid WhatsApp inbox, a payment collection, or that AaaS replaces the receptionist. Do not type a real medical history into the sample clinic. If they want their own records, they create an account and import a CSV, or connect Eka.care when that server has `EKA_CLIENT_ID` and `EKA_CLIENT_SECRET` set.
+Do not promise SMS, a paid WhatsApp inbox, a payment collection, or that OrboBot replaces the receptionist. Do not type a real medical history into the sample clinic. If they want their own records, they create an account and import a CSV, or connect Eka.care when that server has `EKA_CLIENT_ID` and `EKA_CLIENT_SECRET` set.

@@ -46,7 +46,7 @@ test('UI-7 in a real browser: nothing covers the content, Chief opens from the s
     await post('/api/clinic/role', { role: 'dental' }, A);
     const open = async (width, height) => {
       const ctx = await browser.newContext({ viewport: { width, height } });
-      await ctx.addInitScript(([tok, m]) => { try { localStorage.setItem('aaas_clinic_token', tok); localStorage.setItem('aaas_tour:' + m, 'done'); localStorage.setItem('as_theme', 'light'); sessionStorage.setItem('aaas_view', 'dash'); } catch (e) { /* ignore */ } }, [A, mail]);
+      await ctx.addInitScript(([tok, m]) => { try { localStorage.setItem('orbobot_clinic_token', tok); localStorage.setItem('orbobot_tour:' + m, 'done'); localStorage.setItem('as_theme', 'light'); sessionStorage.setItem('orbobot_view', 'dash'); } catch (e) { /* ignore */ } }, [A, mail]);
       const page = await ctx.newPage(), errors = [];
       page.on('pageerror', (e) => errors.push(e.message));
       await page.goto(s.base + '/clinic');

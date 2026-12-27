@@ -331,16 +331,16 @@ test('prelaunch: UI hygiene & Bot Mode sync markers in index.html & clinic.html'
   assert.doesNotMatch(clinicHtml, /X_CLIENT_ID|LINKEDIN_CLIENT_ID|LINKEDIN_ORG_ID|EKA_CLIENT_ID|GOOGLE_CALENDAR_API_KEY|exact, from OpenRouter/);
   assert.doesNotMatch(clinicHtml, /\/#who/);
   // Direct email signup keeps user signed in instead of signing back out
-  assert.match(clinicHtml, /\/api\/auth\/signup[\s\S]{0,240}localStorage\.setItem\('aaas_clinic_token', token\)/);
+  assert.match(clinicHtml, /\/api\/auth\/signup[\s\S]{0,240}localStorage\.setItem\('orbobot_clinic_token', token\)/);
   // Pluralisation & WhatsApp wording fixes
   assert.match(clinicHtml, /What is the message for\?/);
   assert.match(clinicHtml, /cnt\([^)]*,\s*'unpaid invoice'\)/);
-  // Auto-reload hooks on aaas-sync / Bot Mode exit
-  assert.match(clinicHtml, /aaas-sync/);
+  // Auto-reload hooks on orbobot-sync / Bot Mode exit
+  assert.match(clinicHtml, /orbobot-sync/);
 
   const themeCss = fs.readFileSync(ROOT + '/dashboard-theme.css', 'utf8');
   assert.match(themeCss, /:root body\.bot-mode \.wp-hd\s*\{[^}]*padding-right:\s*196px/);
   assert.match(indexHtml, /String\(c\.id\)!==String\(id\)/);
-  assert.match(indexHtml, /parent\.postMessage\(\{type:'aaas-sync'\},location\.origin\)/);
+  assert.match(indexHtml, /parent\.postMessage\(\{type:'orbobot-sync'\},location\.origin\)/);
   assert.match(indexHtml, /type:'as-theme'/);
 });

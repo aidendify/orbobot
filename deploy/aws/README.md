@@ -1,4 +1,4 @@
-# AaaS on an existing EC2 instance
+# OrboBot on an existing EC2 instance
 
 This is a setup guide. Nothing in this folder creates an AWS resource, and this change does not deploy the app.
 
@@ -19,11 +19,11 @@ Neither response includes secrets or clinic records.
 
 - Ubuntu on the EC2 instance. Security group: 22 from your IP, 80 and 443 from the internet. Do not open 3000.
 - Install Docker and the compose plugin, plus nginx and certbot (`certbot` and `python3-certbot-nginx`).
-- Clone this repo to `/opt/aaas`. Do not copy a `.env` from a laptop into git.
+- Clone this repo to `/opt/orbobot`. Do not copy a `.env` from a laptop into git.
 
 ## 2. Environment file
 
-Create `/etc/aaas.env` on the server, mode `600`, owner root. Start from `.env.example`. Put real values only in this file.
+Create `/etc/orbobot.env` on the server, mode `600`, owner root. Start from `.env.example`. Put real values only in this file.
 
 Required for this layout:
 
@@ -35,7 +35,7 @@ Required for this layout:
 | `CRON_SECRET` | Only if something outside the process calls `/api/cron/tick`. The long-lived server runs its own minute loop. |
 | `HOST` | Leave the compose value `0.0.0.0` inside the container. The published port stays on loopback. |
 
-Optional, still only in `/etc/aaas.env`:
+Optional, still only in `/etc/orbobot.env`:
 
 | Variable | Why |
 | --- | --- |
@@ -46,13 +46,13 @@ Optional, still only in `/etc/aaas.env`:
 | `EKA_CLIENT_ID` / `EKA_CLIENT_SECRET` | Live Eka.care sync. See developer.eka.care. Never commit these. |
 | `EKA_BASE_URL` | Default `https://api.eka.care`. |
 | `EKA_CLINIC_ID` | Optional filter on the appointment list. |
-| `CLINIC_CONNECTOR_WEBHOOK_SECRET` | Turns on `POST /api/clinic/connectors/webhook/<form token>`. Header `X-AaaS-Connector-Secret`. |
+| `CLINIC_CONNECTOR_WEBHOOK_SECRET` | Turns on `POST /api/clinic/connectors/webhook/<form token>`. Header `x-orbobot-connector-secret`. |
 
 `ALLOW_FILE_STORE` stays unset. The image does not copy `.env` (see `.dockerignore`).
 
 ## 3. Start the app
 
-From `/opt/aaas`:
+From `/opt/orbobot`:
 
 ```bash
 docker compose -f deploy/aws/docker-compose.yml up -d --build
@@ -64,9 +64,9 @@ Expect `"ok": true`. If the database is down, fix `DATABASE_URL` before pointing
 ## 4. nginx and TLS
 
 ```bash
-sudo cp deploy/aws/nginx-clinic.conf.example /etc/nginx/sites-available/aaas
+sudo cp deploy/aws/nginx-clinic.conf.example /etc/nginx/sites-available/orbobot
 # edit server_name
-sudo ln -s /etc/nginx/sites-available/aaas /etc/nginx/sites-enabled/aaas
+sudo ln -s /etc/nginx/sites-available/orbobot /etc/nginx/sites-enabled/orbobot
 sudo nginx -t && sudo systemctl reload nginx
 sudo certbot --nginx -d clinic.example.com
 ```
@@ -77,15 +77,15 @@ Open `https://clinic.example.com/clinic` and create the owner account. Admin set
 
 ## 5. Backups
 
-Clinic rows live in the same Postgres table as the rest of AaaS (`agentsphere_kv`).
+Clinic rows live in the same Postgres table as the rest of OrboBot (`agentsphere_kv`).
 
 1. Put `DATABASE_URL` and a long `BACKUP_KEY` in the root-only env file. Do not print them.
 2. Nightly, from the box or a trusted machine that can reach the database:
 
 ```bash
-export AIDENTIFY_ENV_FILE=/etc/aaas.env
+export ORBOBOT_ENV_FILE=/etc/orbobot.env
 export BACKUP_KEY='the long random string from the password manager'
-node scripts/db-backup.mjs backup --schema public --out /var/backups/aaas
+node scripts/db-backup.mjs backup --schema public --out /var/backups/orbobot
 ```
 
 If the compose project uses a schema other than `public`, pass that name. Copy the encrypted file off the box (S3 or another disk). Keep 14 daily copies. Details and the restore drill are in `docs/BACKUPS.md`.

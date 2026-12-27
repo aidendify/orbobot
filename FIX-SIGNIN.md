@@ -1,12 +1,12 @@
-# Fix "password authentication failed for user aidentify" (v2.15.12)
+# Fix "password authentication failed for user orbobot" (v2.15.12)
 
-**What was wrong:** the app's `.env` file says the database login `aidentify` has one password, but PostgreSQL on
+**What was wrong:** the app's `.env` file says the database login `orbobot` has one password, but PostgreSQL on
 this computer has a different one. Every sign-in (email and Google) needs the database, so every sign-in failed.
 
 ## Steps (5 minutes)
 1. Close the window where `npm start` is running (press **Ctrl + C**).
-2. Unzip this patch **into your AaaS folder** and choose **Replace** for every file. (Your `.env` is not touched.)
-3. Open a terminal in the AaaS folder (in File Explorer: click the address bar, type `powershell`, press Enter).
+2. Unzip this patch **into your OrboBot folder** and choose **Replace** for every file. (Your `.env` is not touched.)
+3. Open a terminal in the OrboBot folder (in File Explorer: click the address bar, type `powershell`, press Enter).
 4. Run:  `npm run db:fix`
    - It checks the database login.
    - If it asks for **"PostgreSQL admin password"**, type the password you chose when you installed PostgreSQL

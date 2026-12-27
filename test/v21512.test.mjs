@@ -6,10 +6,10 @@ import fs from 'node:fs';
 import { dbLoginProblem } from '../lib/db.js';
 
 test('dbLoginProblem: wrong password, missing login, missing database, server down, other errors', () => {
-  const pw = dbLoginProblem(Object.assign(new Error('password authentication failed for user "aidentify"'), { code: '28P01' }));
-  assert.match(pw, /password in DATABASE_URL/); assert.match(pw, /"aidentify"/); assert.match(pw, /npm run db:fix/);
-  assert.match(dbLoginProblem(Object.assign(new Error('role "aidentify" does not exist'), { code: '28000' })), /does not exist there/);
-  assert.match(dbLoginProblem(Object.assign(new Error('database "aidentify" does not exist'), { code: '3D000' })), /does not exist yet/);
+  const pw = dbLoginProblem(Object.assign(new Error('password authentication failed for user "orbobot"'), { code: '28P01' }));
+  assert.match(pw, /password in DATABASE_URL/); assert.match(pw, /"orbobot"/); assert.match(pw, /npm run db:fix/);
+  assert.match(dbLoginProblem(Object.assign(new Error('role "orbobot" does not exist'), { code: '28000' })), /does not exist there/);
+  assert.match(dbLoginProblem(Object.assign(new Error('database "orbobot" does not exist'), { code: '3D000' })), /does not exist yet/);
   assert.match(dbLoginProblem(Object.assign(new Error(''), { code: 'ECONNREFUSED' })), /not running/);
   assert.match(dbLoginProblem({ errors: [{ code: 'ECONNREFUSED', message: 'connect ECONNREFUSED 127.0.0.1:5432' }] }), /not running/);
   assert.equal(dbLoginProblem(new Error('duplicate key value')), '');

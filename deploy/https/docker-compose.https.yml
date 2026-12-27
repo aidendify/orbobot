@@ -1,8 +1,8 @@
-# AaaS + Caddy (automatic HTTPS) with Docker.
+# OrboBot + Caddy (automatic HTTPS) with Docker.
 #   DOMAIN=54-81-208-96.sslip.io docker compose -f deploy/https/docker-compose.https.yml up -d --build
 # Open ports 80 and 443 in the EC2 security group (not 3000). Set APP_URL=https://$DOMAIN in .env.
 services:
-  aaas:
+  orbobot:
     build: ../..
     restart: unless-stopped
     env_file: ../../.env
@@ -11,20 +11,20 @@ services:
       PORT: 3000
       APP_URL: https://${DOMAIN}
     volumes:
-      - aaas-data:/app/data
+      - orbobot-data:/app/data
   caddy:
     image: caddy:2
     restart: unless-stopped
-    depends_on: [aaas]
+    depends_on: [orbobot]
     ports: ["80:80", "443:443"]
     environment:
       DOMAIN: ${DOMAIN}
-      UPSTREAM: aaas:3000
+      UPSTREAM: orbobot:3000
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data
       - caddy-config:/config
 volumes:
-  aaas-data:
+  orbobot-data:
   caddy-data:
   caddy-config:

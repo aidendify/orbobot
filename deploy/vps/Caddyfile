@@ -1,4 +1,4 @@
-# AIdentify on one VPS / EC2 / Lightsail box, with Caddy in front.
+# OrboBot on one VPS / EC2 / Lightsail box, with Caddy in front.
 # - The app domain gets a normal certificate.
 # - Customer domains (their websites) get a certificate "on demand" the first time someone visits, but only after the
 #   app says yes at /api/sites/tls-ask?domain=… (the domain must be connected to a published site). This stops

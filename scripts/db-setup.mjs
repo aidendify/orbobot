@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 // Set up PostgreSQL for this app in one step (v2.15.5):  npm run db:setup  [-- --url postgres://user:pass@host:5432/db]
 //   1. finds the database: --url, else DATABASE_URL (environment or .env), else the local default
-//      postgres://aaas:aaas@localhost:5432/aaas (what docker compose and scripts/setup-postgres.sh create)
-//   2. connects and creates the app's tables and the readable views (aaas_users, aaas_logins, aaas_businesses,
-//      aaas_enquiries, aaas_leads, aaas_posts)
+//      postgres://orbobot:orbobot@localhost:5432/orbobot (what docker compose and scripts/setup-postgres.sh create)
+//   2. connects and creates the app's tables and the readable views (orbobot_users, orbobot_logins, orbobot_businesses,
+//      orbobot_enquiries, orbobot_leads, orbobot_posts)
 //   3. copies what is already in data/kv.json into the database (first time only; checked row by row)
-//   4. (TEN-1) creates the app's own login aaas_app (no superuser, no BYPASSRLS, cannot create roles or databases; data
+//   4. (TEN-1) creates the app's own login orbobot_app (no superuser, no BYPASSRLS, cannot create roles or databases; data
 //      rights only) and grants it what the app needs. The login you ran this with stays the OWNER (tables, migrations).
-//   5. .env: DATABASE_ADMIN_URL = the owner login (kept, never lost), DATABASE_URL = aaas_app. Safe to run again: an
+//   5. .env: DATABASE_ADMIN_URL = the owner login (kept, never lost), DATABASE_URL = orbobot_app. Safe to run again: an
 //      existing DATABASE_ADMIN_URL is the owner, and the app login's password is not changed on a re-run.
-//      Creating aaas_app needs CREATEROLE; if this login lacks it: npm run db:fix -- --app-role (asks for the admin password).
+//      Creating orbobot_app needs CREATEROLE; if this login lacks it: npm run db:fix -- --app-role (asks for the admin password).
 //   6. prints how many users / sign-ins / businesses are in it
 // The connection string's password is never printed.
 import fs from 'node:fs';
@@ -20,8 +20,8 @@ import crypto from 'node:crypto';
 import { connect, sqlStore, appRoleSql, applyGrants, rlsProblems, assertSystemRead, SYSTEM_PRE, APP_ROLE } from '../lib/db.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ENV_FILE = process.env.AIDENTIFY_ENV_FILE || path.join(ROOT, '.env');
-const DEFAULT_URL = 'postgres://aaas:aaas@localhost:5432/aaas';
+const ENV_FILE = process.env.ORBOBOT_ENV_FILE || path.join(ROOT, '.env');
+const DEFAULT_URL = 'postgres://orbobot:orbobot@localhost:5432/orbobot';
 const args = process.argv.slice(2);
 const opt = (n) => { const i = args.indexOf('--' + n); return i >= 0 && args[i + 1] ? args[i + 1] : ''; };
 export const mask = (u) => String(u).replace(/(\/\/[^:/@]+:)[^@]*@/, '$1****@');
@@ -93,9 +93,9 @@ async function main() {
   const st0 = sqlStore(c.q, { driver: c.driver, close: c.close, tx: c.tx });
   await st0.init();
   const st = st0.bind({ scope: 'system' }); // TEN-1: read every row (Row-Level Security would show nothing without a scope)
-  console.log('✓ Tables and views ready (aaas_users, aaas_logins, aaas_businesses, aaas_enquiries, aaas_leads, aaas_posts).');
+  console.log('✓ Tables and views ready (orbobot_users, orbobot_logins, orbobot_businesses, orbobot_enquiries, orbobot_leads, orbobot_posts).');
   // first time: bring over what the app saved in data/kv.json
-  const dataDir = process.env.AIDENTIFY_DATA_DIR ? path.resolve(process.env.AIDENTIFY_DATA_DIR) : path.join(ROOT, 'data');
+  const dataDir = process.env.ORBOBOT_DATA_DIR ? path.resolve(process.env.ORBOBOT_DATA_DIR) : path.join(ROOT, 'data');
   const kv = path.join(dataDir, 'kv.json'), hasUsers = !!(await st.get('as_users'));
   await assertSystemRead(st); // never conclude "no users yet" (and copy old data over live data) from a read RLS filtered
   if (fs.existsSync(kv) && !hasUsers && !args.includes('--no-copy')) {
@@ -105,7 +105,7 @@ async function main() {
   } else if (hasUsers) console.log('✓ The database already has the app’s data (no copy needed).');
   // ---- TEN-1: the app's own login ----
   let appUrl = plan.appUrl, code = 0;
-  const given = (process.env.AAAS_APP_PASSWORD || '').trim(); // from npm run db:fix -- --app-role
+  const given = (process.env.ORBOBOT_APP_PASSWORD || '').trim(); // from npm run db:fix -- --app-role
   const password = given || (appUrl ? '' : crypto.randomBytes(24).toString('base64url')); // a re-run keeps the current password
   try {
     const cur = (await c.q('select (rolsuper or rolbypassrls or rolcreaterole or rolcreatedb) as unsafe from pg_roles where rolname = $1', [appUser]))[0];
@@ -130,7 +130,7 @@ async function main() {
   }
   const n = async (sql) => { try { return Number((await c.tx(SYSTEM_PRE, sql))[0].n) || 0; } catch { return 0; } };
   const S = process.env.DATABASE_SCHEMA ? '"' + process.env.DATABASE_SCHEMA + '".' : '';
-  console.log(`\nIn the database now: ${await n(`select count(*) n from ${S}aaas_users`)} users, ${await n(`select count(*) n from ${S}aaas_logins`)} sign-ins recorded, ${await n(`select count(*) n from ${S}aaas_businesses`)} businesses.`);
+  console.log(`\nIn the database now: ${await n(`select count(*) n from ${S}orbobot_users`)} users, ${await n(`select count(*) n from ${S}orbobot_logins`)} sign-ins recorded, ${await n(`select count(*) n from ${S}orbobot_businesses`)} businesses.`);
   console.log('See them: npm run users -- --since 2026-11-01   ·   SQL guide: docs/POSTGRES.md');
   await st.close();
   if (code) process.exit(code);

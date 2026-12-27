@@ -1,4 +1,4 @@
-# AaaS end-to-end scenario report
+# OrboBot end-to-end scenario report
 
 Written by `npm run e2e`. Each run appends a section below. The findings summary at the top is written by hand.
 
@@ -35,7 +35,7 @@ What held up well:
 
 ## Run 2026-10-19 00:45 IST · mock AI · staging, Phase 1 first run
 
-Target: https://aidentify-staging.vercel.app. 3/4 scenarios passed.
+Target: https://orbobot-staging.vercel.app. 3/4 scenarios passed.
 
 | Scenario | Result | Checks | Time | AI request p95 | Shared-key AI calls | Shared-key cost |
 |---|---|---|---|---|---|---|
@@ -124,7 +124,7 @@ Target: https://aidentify-staging.vercel.app. 3/4 scenarios passed.
 
 ## Run 2026-10-19 00:52 IST · mock AI · after fixes
 
-Target: https://aidentify-staging.vercel.app. 4/4 scenarios passed.
+Target: https://orbobot-staging.vercel.app. 4/4 scenarios passed.
 
 | Scenario | Result | Checks | Time | AI request p95 | Shared-key AI calls | Shared-key cost |
 |---|---|---|---|---|---|---|
@@ -213,7 +213,7 @@ Target: https://aidentify-staging.vercel.app. 4/4 scenarios passed.
 
 ## Run 2026-10-19 00:59 IST · real AI · real AI (deepseek/deepseek-v4-flash via OpenRouter)
 
-Target: https://aidentify-staging.vercel.app. 4/4 scenarios passed.
+Target: https://orbobot-staging.vercel.app. 4/4 scenarios passed.
 
 | Scenario | Result | Checks | Time | AI request p95 | Shared-key AI calls | Shared-key cost |
 |---|---|---|---|---|---|---|
@@ -298,7 +298,7 @@ Target: https://aidentify-staging.vercel.app. 4/4 scenarios passed.
 
 ## Run 2026-10-19 01:11 IST · mock AI · v1.9.0 fixes
 
-Target: https://aidentify-staging.vercel.app. 4/4 scenarios passed.
+Target: https://orbobot-staging.vercel.app. 4/4 scenarios passed.
 
 | Scenario | Result | Checks | Time | AI request p95 | Shared-key AI calls | Shared-key cost |
 |---|---|---|---|---|---|---|
@@ -386,7 +386,7 @@ Target: https://aidentify-staging.vercel.app. 4/4 scenarios passed.
 
 ## Run 2026-10-19 01:15 IST · real AI · v1.9.0 fixes, real AI (deepseek/deepseek-v4-flash)
 
-Target: https://aidentify-staging.vercel.app. 4/4 scenarios passed.
+Target: https://orbobot-staging.vercel.app. 4/4 scenarios passed.
 
 | Scenario | Result | Checks | Time | AI request p95 | Shared-key AI calls | Shared-key cost |
 |---|---|---|---|---|---|---|
@@ -470,7 +470,7 @@ Target: https://aidentify-staging.vercel.app. 4/4 scenarios passed.
 
 ## Run 2026-10-19 02:18 IST · mock AI · v1.10.0 leads API
 
-Target: https://aidentify-staging.vercel.app. 5/5 scenarios passed.
+Target: https://orbobot-staging.vercel.app. 5/5 scenarios passed.
 
 | Scenario | Result | Checks | Time | AI request p95 | Shared-key AI calls | Shared-key cost |
 |---|---|---|---|---|---|---|
@@ -577,7 +577,7 @@ Target: https://aidentify-staging.vercel.app. 5/5 scenarios passed.
 
 ## Run 2026-10-20 00:16 IST · mock AI · v1.11.0 mock AI
 
-Target: https://aidentify-staging.vercel.app. 6/6 scenarios passed.
+Target: https://orbobot-staging.vercel.app. 6/6 scenarios passed.
 
 | Scenario | Result | Checks | Time | AI request p95 | Shared-key AI calls | Shared-key cost |
 |---|---|---|---|---|---|---|
@@ -703,7 +703,7 @@ Target: https://aidentify-staging.vercel.app. 6/6 scenarios passed.
 
 ## Run 2026-10-20 00:25 IST · mock AI
 
-Target: https://aidentify-staging.vercel.app. 6/6 scenarios passed.
+Target: https://orbobot-staging.vercel.app. 6/6 scenarios passed.
 
 | Scenario | Result | Checks | Time | AI request p95 | Shared-key AI calls | Shared-key cost |
 |---|---|---|---|---|---|---|
@@ -829,7 +829,7 @@ Target: https://aidentify-staging.vercel.app. 6/6 scenarios passed.
 
 ## Run 2026-10-20 00:32 IST · mock AI
 
-Target: https://aidentify-staging.vercel.app. 6/6 scenarios passed.
+Target: https://orbobot-staging.vercel.app. 6/6 scenarios passed.
 
 | Scenario | Result | Checks | Time | AI request p95 | Shared-key AI calls | Shared-key cost |
 |---|---|---|---|---|---|---|
@@ -955,7 +955,7 @@ Target: https://aidentify-staging.vercel.app. 6/6 scenarios passed.
 
 ## Run 2026-10-20 00:39 IST · mock AI
 
-Target: https://aidentify-staging.vercel.app. 6/6 scenarios passed.
+Target: https://orbobot-staging.vercel.app. 6/6 scenarios passed.
 
 | Scenario | Result | Checks | Time | AI request p95 | Shared-key AI calls | Shared-key cost |
 |---|---|---|---|---|---|---|
@@ -1081,7 +1081,7 @@ Target: https://aidentify-staging.vercel.app. 6/6 scenarios passed.
 
 ## Run 2026-10-20 00:57 IST · mock AI
 
-Target: https://aidentify-staging.vercel.app. 7/7 scenarios passed.
+Target: https://orbobot-staging.vercel.app. 7/7 scenarios passed.
 
 | Scenario | Result | Checks | Time | AI request p95 | Shared-key AI calls | Shared-key cost |
 |---|---|---|---|---|---|---|
@@ -1231,7 +1231,7 @@ Target: https://aidentify-staging.vercel.app. 7/7 scenarios passed.
 
 ## Run 2026-10-20 08:55 IST · mock AI
 
-Target: https://aidentify-staging.vercel.app. 12/12 scenarios passed.
+Target: https://orbobot-staging.vercel.app. 12/12 scenarios passed.
 
 | Scenario | Result | Checks | Time | AI request p95 | Shared-key AI calls | Shared-key cost |
 |---|---|---|---|---|---|---|
@@ -1491,7 +1491,7 @@ Target: https://aidentify-staging.vercel.app. 12/12 scenarios passed.
 
 ## Run 2026-10-20 12:12 IST · mock AI
 
-Target: https://aidentify-staging.vercel.app. 12/12 scenarios passed.
+Target: https://orbobot-staging.vercel.app. 12/12 scenarios passed.
 
 | Scenario | Result | Checks | Time | AI request p95 | Shared-key AI calls | Shared-key cost |
 |---|---|---|---|---|---|---|

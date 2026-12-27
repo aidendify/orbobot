@@ -29,7 +29,7 @@ async function req(s, method, p, body, token, extra = {}) {
   return { status: r.status, d };
 }
 const tick = (s, now) => req(s, 'GET', '/api/cron/tick', undefined, undefined, { headers: { authorization: 'Bearer ' + CRON, ...(now ? { 'x-test-now': String(now) } : {}) } });
-const UA = { 'user-agent': 'Mozilla/5.0 (compatible; AaaS test)' };
+const UA = { 'user-agent': 'Mozilla/5.0 (compatible; OrboBot test)' };
 
 test('suggestions, drafts and auto-pick stay inside approval rules and send caps', () => {
   const tue = TUE, thu = THU;
@@ -82,7 +82,7 @@ test('suggestions, drafts and auto-pick stay inside approval rules and send caps
   assert.equal(decideOutbound({ ...customer, autonomy: 'auto_within_limits', limits: { daily_cap: 3, allowed_recipients: ['lead'] } }, { recipient: 'a@x.com', leadEmail: 'a@x.com', sentToday: 3, sentTodayAll: 0 }).reason, 'cap');
 
   const plan = prepareInstall({
-    format: 'aidentify-playbook', name: 'Bad',
+    format: 'orbobot-playbook', name: 'Bad',
     workflows: [{ name: 'Send', status: 'enabled', trigger: { type: 'lead.created' }, steps: [{ type: 'send_email', autonomy: 'auto', subject: 'Hi', body: 'Yo' }] }],
     agents: [{ kind: 'nudge', name: 'N', prompts: [{ title: 'k', text: 'sk-or-v1-abcdefghijklmnopqrstuvwxyz' }] }],
   });

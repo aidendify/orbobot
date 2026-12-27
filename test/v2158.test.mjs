@@ -30,17 +30,17 @@ async function check(q, label, schema = '') {
   const st = sqlStore(q, { schema });
   // a record saved by an older version, straight into the table (not cleaned)
   await st.init();
-  await q(`insert into ${S}agentsphere_kv (k, v, at, tenant_id) values ('as_clinic:old@x.com', $1, 1, ${S}aaas_tenant_id('old@x.com')) on conflict (k) do update set v = excluded.v`, [broken]); // TEN-1: every row names its account
+  await q(`insert into ${S}agentsphere_kv (k, v, at, tenant_id) values ('as_clinic:old@x.com', $1, 1, ${S}orbobot_tenant_id('old@x.com')) on conflict (k) do update set v = excluded.v`, [broken]); // TEN-1: every row names its account
   await st.put('as_users', JSON.stringify({ 'old@x.com': { name: 'Old ' + cut, hash: 'h', joined: Date.now() }, 'new@x.com': { name: 'New', hash: 'h', joined: Date.now() } }), Date.now());
   await st.put('as_clinic:new@x.com', broken, Date.now()); // cleaned on save
   await st.put('as_clinic:junk@x.com', '{not json at all', Date.now());
-  const users = await q(`select email, name, business from ${S}aaas_users order by email`);
+  const users = await q(`select email, name, business from ${S}orbobot_users order by email`);
   assert.equal(users.length, 2, label);
   assert.equal(users.find((u) => u.email === 'old@x.com').business, 'Bright Smile', label + ': old broken record readable through the view');
-  const posts = await q(`select business_email, text from ${S}aaas_posts order by business_email`);
+  const posts = await q(`select business_email, text from ${S}orbobot_posts order by business_email`);
   assert.ok(posts.length >= 2, label);
   assert.ok(posts.every((p) => /^Diwali offer/.test(p.text)), label);
-  assert.equal((await q(`select count(*)::int as n from ${S}aaas_leads`)).at(0).n, 2, label);
+  assert.equal((await q(`select count(*)::int as n from ${S}orbobot_leads`)).at(0).n, 2, label);
   const stored = (await q(`select v from ${S}agentsphere_kv where k = 'as_clinic:new@x.com'`))[0].v;
   assert.doesNotThrow(() => JSON.parse(stored)); assert.match(stored, /\\ufffd/, label + ': cleaned before saving');
   // the one-time repair (migration 8) fixes rows saved before the update: run it again by hand on the old row
@@ -49,7 +49,7 @@ async function check(q, label, schema = '') {
   assert.ok(migrated.includes(20), label + ': TEN-1 Row-Level Security migrations ran too');
   const st2 = sqlStore(q, { schema }); // a restart re-runs only the views; the old row is still readable
   await st2.init();
-  assert.equal((await q(`select count(*)::int as n from ${S}aaas_businesses`))[0].n, 2, label + ': unreadable junk is skipped, not fatal');
+  assert.equal((await q(`select count(*)::int as n from ${S}orbobot_businesses`))[0].n, 2, label + ': unreadable junk is skipped, not fatal');
 }
 
 test('views never fail on half emojis or bad JSON (PGlite)', { skip: !PGlite && 'install devDependencies (@electric-sql/pglite)' }, async () => {
@@ -67,7 +67,7 @@ test('views never fail on half emojis or bad JSON (PGlite)', { skip: !PGlite && 
 
 const PGURL = process.env.DATABASE_URL_TEST || '';
 test('views never fail on half emojis or bad JSON (real PostgreSQL)', { skip: !PGURL && 'set DATABASE_URL_TEST to run against a real server' }, async () => {
-  const c = await connect(PGURL), schema = 'aidentify_t2158_' + crypto.randomBytes(4).toString('hex'); // its own schema: nothing else is touched
+  const c = await connect(PGURL), schema = 'orbobot_t2158_' + crypto.randomBytes(4).toString('hex'); // its own schema: nothing else is touched
   try { await check(c.q, 'postgres', schema); }
   finally { await c.q(`drop schema if exists "${schema}" cascade`).catch(() => {}); await c.close(); }
 });

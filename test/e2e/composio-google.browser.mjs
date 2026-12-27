@@ -20,7 +20,7 @@ const fake = http.createServer(async (req, res) => {
   res.writeHead(404, { 'content-type': 'application/json' }); res.end('{}');
 });
 await new Promise((r) => fake.listen(0, '127.0.0.1', r));
-const srv = await startServer({ RATE_LIMIT: 'off', COMPOSIO_API_KEY: 'k', COMPOSIO_BASE_URL: 'http://127.0.0.1:' + fake.address().port + '/api/v3.1', APP_URL: 'https://aaas.example' });
+const srv = await startServer({ RATE_LIMIT: 'off', COMPOSIO_API_KEY: 'k', COMPOSIO_BASE_URL: 'http://127.0.0.1:' + fake.address().port + '/api/v3.1', APP_URL: 'https://orbobot.example' });
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process.exitCode = 1; };
 const errors = []; let browser;
 try {

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One command to put AaaS (already running on port 3000 on this server, e.g. with `npm start` or pm2) behind HTTPS.
+# One command to put OrboBot (already running on port 3000 on this server, e.g. with `npm start` or pm2) behind HTTPS.
 #   sudo bash deploy/https/setup-https.sh                     # no domain: uses <public-ip>.sslip.io
 #   sudo bash deploy/https/setup-https.sh app.example.com     # your domain (its DNS A record must point here)
 # Needs Ubuntu/Debian or Amazon Linux, and ports 80 + 443 open in the EC2 security group.
@@ -63,6 +63,6 @@ ENVF="$APP_DIR/.env"; touch "$ENVF"
 if grep -q '^APP_URL=' "$ENVF"; then sed -i "s#^APP_URL=.*#APP_URL=https://$DOMAIN#" "$ENVF"; else printf '\nAPP_URL=https://%s\n' "$DOMAIN" >> "$ENVF"; fi
 echo "==> APP_URL=https://$DOMAIN written to $ENVF"
 echo
-echo "Done. Now restart AaaS so it reads the new APP_URL (pm2 restart all / systemctl restart aaas / docker compose up -d),"
+echo "Done. Now restart OrboBot so it reads the new APP_URL (pm2 restart all / systemctl restart orbobot / docker compose up -d),"
 echo "then open https://$DOMAIN . The first visit can take ~30 s while the certificate is issued."
 echo "EC2 security group: allow 80 and 443 from anywhere; you can close 3000."

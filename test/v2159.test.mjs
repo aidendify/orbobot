@@ -8,7 +8,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
-process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'aaas-v2159-'));
+process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'orbobot-v2159-'));
 for (const k of ['MEDIA_TUNNEL', 'IMAGE_HOST', 'IMAGE_HOST_URL', 'IMGBB_API_KEY', 'S3_BUCKET', 'APP_URL', 'PUBLIC_URL']) delete process.env[k];
 const { tunnelOff, tunnelBase } = await import('../lib/media-tunnel.js');
 const { publicMediaUrl } = await import('../lib/media.js');

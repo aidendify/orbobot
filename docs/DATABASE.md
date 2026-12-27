@@ -36,9 +36,9 @@ Setup, views and ready-made queries: [POSTGRES.md](POSTGRES.md). Backups: [BACKU
 
 ## 3. How PostgreSQL enforces it
 
-- `aaas_tenants(id uuid, email)`; `agentsphere_kv.tenant_id uuid not null references aaas_tenants`, index
+- `orbobot_tenants(id uuid, email)`; `agentsphere_kv.tenant_id uuid not null references orbobot_tenants`, index
   `(tenant_id, k)`.
-- `enable` + `force row level security` on `agentsphere_kv` and `aaas_logins` (FORCE: the table owner is under the rules
+- `enable` + `force row level security` on `agentsphere_kv` and `orbobot_logins` (FORCE: the table owner is under the rules
   too). Policy: `app.scope = 'system'` → all rows; `'tenant'` → `tenant_id` = the account or the system tenant;
   `'public'` → the system tenant; not set → none.
 - Every store operation is **one short transaction**: `set_config('app.scope', …, true)` (= `SET LOCAL`) and the statement.
@@ -47,7 +47,7 @@ Setup, views and ready-made queries: [POSTGRES.md](POSTGRES.md). Backups: [BACKU
 - **Two logins:**
   - `DATABASE_ADMIN_URL`: the **owner**. It creates the tables and runs migrations. Only `npm run db:setup` and the
     server's start-up migration step use it.
-  - `DATABASE_URL`: **`aaas_app`**. It can read and write rows and nothing else: no superuser, no BYPASSRLS, no
+  - `DATABASE_URL`: **`orbobot_app`**. It can read and write rows and nothing else: no superuser, no BYPASSRLS, no
     CREATEROLE or CREATEDB, and it does not own the tables, so it cannot switch Row-Level Security off.
 - **Start-up guard:** the server refuses to start (exit, or 503 on serverless) when the `DATABASE_URL` login is a
   superuser, has BYPASSRLS, owns the tables, or the tables are not under forced RLS. On this computer only,
@@ -57,22 +57,22 @@ Setup, views and ready-made queries: [POSTGRES.md](POSTGRES.md). Backups: [BACKU
 
 ```
 npm run db:fix      # only if the login in .env is refused (wrong password, 28P01)
-npm run db:setup    # tables + migrations, creates aaas_app, moves your login to DATABASE_ADMIN_URL,
-                    # points DATABASE_URL at aaas_app, checks that aaas_app really is under RLS
+npm run db:setup    # tables + migrations, creates orbobot_app, moves your login to DATABASE_ADMIN_URL,
+                    # points DATABASE_URL at orbobot_app, checks that orbobot_app really is under RLS
 npm start
 ```
 
-If `db:setup` stops with "no CREATEROLE": `npm run db:fix -- --app-role` (creates `aaas_app` with the `postgres` admin,
+If `db:setup` stops with "no CREATEROLE": `npm run db:fix -- --app-role` (creates `orbobot_app` with the `postgres` admin,
 then finishes the setup). Running `db:setup` again changes nothing.
 
-**Docker (`docker compose up -d`):** `aaas` is the owner and `aaas_app` the app login; the server creates `aaas_app` on
-start from the two URLs in `docker-compose.yml` (set `AAAS_APP_PASSWORD` in your shell to choose its password).
+**Docker (`docker compose up -d`):** `orbobot` is the owner and `orbobot_app` the app login; the server creates `orbobot_app` on
+start from the two URLs in `docker-compose.yml` (set `ORBOBOT_APP_PASSWORD` in your shell to choose its password).
 
-**EC2 (`sudo bash scripts/setup-postgres.sh`):** creates `aaas_app` with the `postgres` admin and runs `db:setup`.
+**EC2 (`sudo bash scripts/setup-postgres.sh`):** creates `orbobot_app` with the `postgres` admin and runs `db:setup`.
 
 **Neon / hosted Postgres:** the login Neon gives you owns the tables once it has created them, so the guard refuses it
 as `DATABASE_URL` (it may also have BYPASSRLS through Neon's admin role). Put it in `DATABASE_ADMIN_URL` and run
-`npm run db:setup` once to create `aaas_app`. **UNVERIFIED** on a real Neon project.
+`npm run db:setup` once to create `orbobot_app`. **UNVERIFIED** on a real Neon project.
 
 ## 5. Looking at the data yourself (psql, pgAdmin)
 
@@ -83,7 +83,7 @@ The rows are under FORCE RLS, so **a session with no scope sees 0 rows**, includ
   ```sql
   select set_config('app.scope', 'system', false);
   ```
-- As `aaas_app` (`DATABASE_URL`): same command. `aaas_app` is a data login, not a reporting login; prefer the owner.
+- As `orbobot_app` (`DATABASE_URL`): same command. `orbobot_app` is a data login, not a reporting login; prefer the owner.
 - `npm run users`, `npm run db:export-to-file` and `node scripts/db-backup.mjs backup` already open in system scope. They
   **refuse** a read that did not run in system scope, so a backup can never be silently empty.
 
@@ -92,18 +92,18 @@ The rows are under FORCE RLS, so **a session with no scope sees 0 rows**, includ
 - Agent project folders: `data/projects/<account key>/<project>`. The account key is the first 20 hex characters of a
   SHA-256 of the email: stable, never the email itself. Folders made before TEN-1 (`data/projects/<project>`) are no
   longer used; move them by hand if needed.
-- S3 picture uploads: `aaas-media/<account key>/<id>` (`aaas-media/shared/<id>` when the picture has no account).
+- S3 picture uploads: `orbobot-media/<account key>/<id>` (`orbobot-media/shared/<id>` when the picture has no account).
 
 ## 7. Limits (said plainly)
 
 - **`as_users` is one system row** holding every account, including password hashes. Every signed-in request can read
   it, because sign-in needs it. Moving accounts to their own table with its own RLS is the recommended next step.
 - **Row-Level Security here is based on a setting the app sets.** It stops a bug in the app's own code from crossing
-  accounts. It does **not** stop SQL injection running as `aaas_app`: injected SQL could set `app.scope` itself. The app
+  accounts. It does **not** stop SQL injection running as `orbobot_app`: injected SQL could set `app.scope` itself. The app
   sends only parameterised SQL; keep it that way.
-- **Open decision:** the readable views (`aaas_users`, ...) run with the reader's rights on PostgreSQL 15+
+- **Open decision:** the readable views (`orbobot_users`, ...) run with the reader's rights on PostgreSQL 15+
   (`security_invoker`), so the read-only reporting login in POSTGRES.md section 4 would need the raw table. Until this is
   decided, report with `npm run users` or as the owner (section 5).
 - There are no SQL relations between rows (each row is one JSON value), so "composite tenant foreign keys" do not apply.
-  The one foreign key is `agentsphere_kv.tenant_id → aaas_tenants`.
+  The one foreign key is `agentsphere_kv.tenant_id → orbobot_tenants`.
 - No vector store or Redis is in use; if one is added, give every entry the account key the same way.

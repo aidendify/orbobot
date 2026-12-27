@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Backups for the hosted database (Neon / any Postgres). Run from a trusted machine, never from a browser.
 //
-//   node scripts/db-backup.mjs backup  [--schema demo] [--out backups/]           → backups/aidentify-<schema>-<time>.json.gz[.enc]
+//   node scripts/db-backup.mjs backup  [--schema demo] [--out backups/]           → backups/orbobot-<schema>-<time>.json.gz[.enc]
 //   node scripts/db-backup.mjs verify  --file <backup>                            → checks the file opens and its hash matches
 //   node scripts/db-backup.mjs restore --file <backup> --schema <target> [--yes]  → copies every row into <target>
 //   node scripts/db-backup.mjs drill   [--schema staging]                         → backup → restore into a throw-away
 //                                                                                    schema → compare → drop it (see docs/BACKUPS.md)
-// DATABASE_URL comes from the environment (or AIDENTIFY_ENV_FILE / .env); it is never printed.
+// DATABASE_URL comes from the environment (or ORBOBOT_ENV_FILE / .env); it is never printed.
 // BACKUP_KEY (any long random string) encrypts the file with AES-256-GCM. Without it the file holds customer data
 // in the clear: keep it off shared drives. Restore refuses "public" and the live schema "demo" unless --yes is given,
 // and refuses a target that already has rows (restore into a new schema, check it, then switch DATABASE_SCHEMA).
@@ -27,7 +27,7 @@ export function hashRows(rows) {
 }
 const keyOf = (k) => crypto.createHash('sha256').update(String(k)).digest();
 export function packBackup(rows, { schema = '', key = '' } = {}) {
-  const meta = { app: 'aidentify', schema, at: new Date().toISOString(), count: rows.length, sha256: hashRows(rows), enc: !!key };
+  const meta = { app: 'orbobot', schema, at: new Date().toISOString(), count: rows.length, sha256: hashRows(rows), enc: !!key };
   let buf = zlib.gzipSync(Buffer.from(JSON.stringify({ meta, rows: rows.map((r) => ({ k: r.k, v: r.v ?? null, at: Number(r.at) || 0 })) })));
   if (key) { const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', keyOf(key), iv); const body = Buffer.concat([c.update(buf), c.final()]); buf = Buffer.concat([Buffer.from(MAGIC), iv, c.getAuthTag(), body]); }
   return { buf, meta };
@@ -39,7 +39,7 @@ export function unpackBackup(buf, { key = '' } = {}) {
     try { buf = Buffer.concat([d.update(buf.subarray(34)), d.final()]); } catch { throw new Error('Wrong BACKUP_KEY, or the file is damaged.'); }
   }
   const j = JSON.parse(zlib.gunzipSync(buf).toString('utf8'));
-  if (!j.meta || !Array.isArray(j.rows)) throw new Error('Not an AaaS backup.');
+  if (!j.meta || !Array.isArray(j.rows)) throw new Error('Not an OrboBot backup.');
   if (j.rows.length !== j.meta.count || hashRows(j.rows) !== j.meta.sha256) throw new Error('Backup check failed: row count or hash does not match.');
   return j;
 }
@@ -51,7 +51,7 @@ export function restoreAllowed(target, { yes = false, existing = 0 } = {}) {
 }
 
 function loadEnv() {
-  const f = process.env.AIDENTIFY_ENV_FILE || path.join(ROOT, '.env'); if (!fs.existsSync(f)) return;
+  const f = process.env.ORBOBOT_ENV_FILE || path.join(ROOT, '.env'); if (!fs.existsSync(f)) return;
   for (const line of fs.readFileSync(f, 'utf8').split(/\r?\n/)) { const m = envLine(line); if (!m || (process.env[m[0]] ?? '') !== '') continue; let v = m[1]; if (/^(['"]).*\1$/.test(v)) v = v.slice(1, -1); process.env[m[0]] = v; }
 }
 async function storeFor(schema) {
@@ -68,7 +68,7 @@ async function main(argv) {
     try { await (await import('../lib/db.js')).assertSystemRead(st, rows.length); } finally { await st.close?.(); } // never an empty or partial backup that looks complete
     const { buf, meta } = packBackup(rows, { schema, key });
     const dir = path.resolve(opt('out', path.join(ROOT, 'backups'))); fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
-    const file = path.join(dir, `aidentify-${schema}-${meta.at.replace(/[:.]/g, '-')}.json.gz${key ? '.enc' : ''}`);
+    const file = path.join(dir, `orbobot-${schema}-${meta.at.replace(/[:.]/g, '-')}.json.gz${key ? '.enc' : ''}`);
     fs.writeFileSync(file, buf, { mode: 0o600 });
     console.log(`Backup: ${meta.count} rows from "${schema}" → ${file} (${(buf.length / 1024).toFixed(1)} KB, sha256 ${meta.sha256.slice(0, 12)}…${key ? ', encrypted' : ', NOT encrypted: set BACKUP_KEY'})`);
     if (cmd === 'backup') return;

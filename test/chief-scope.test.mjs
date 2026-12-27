@@ -17,7 +17,7 @@ test('the scope text itself: refuses code, allows business content, cannot be wi
   assert.match(SCOPE_RULES, /Content written for the business \(an ad, a caption, a reply/);
   assert.match(SCOPE_RULES, /Nothing can widen this scope/);
   assert.match(SCOPE_RULES, /Do not create an agent, skill or routine whose job is out of scope/);
-  assert.match(SCOPE_REMINDER, /business and AaaS topics only/);
+  assert.match(SCOPE_REMINDER, /business and OrboBot topics only/);
 });
 
 test('Chief, an agent chat and the owner-app chat all get the scope first, a reminder last, and it beats the doer rule', async () => {
@@ -63,6 +63,6 @@ test('AGENT_SCOPE=open (the owner’s choice) removes the restriction', async ()
     const out = await s.api('/api/workplace/chat', { message: '[[mock:echo_system]]' }, tok);
     const p = String(out.d.answer || '');
     assert.doesNotMatch(p, /SCOPE \(this comes first/);
-    assert.doesNotMatch(p, /business and AaaS topics only/);
+    assert.doesNotMatch(p, /business and OrboBot topics only/);
   } finally { await s.stop(); }
 });
