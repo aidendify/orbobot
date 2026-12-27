@@ -24,9 +24,9 @@ test('UPI checkout → UTR → pending → admin approves → credits and plan a
     const co = await s.api('/api/pay/checkout', { kind: 'pack', id: 't500' }, t);
     assert.equal(co.status, 200, JSON.stringify(co.d));
     const p = co.d.payment;
-    assert.match(p.ref, /^AID[0-9A-F]{8}$/);
+    assert.match(p.ref, /^ORB[0-9A-F]{8}$/);
     assert.equal(p.status, 'created');
-    assert.match(co.d.upi.link, /^upi:\/\/pay\?pa=orbobot%40okhdfcbank&pn=OrboBot&am=499\.00&cu=INR&tn=OrboBot%20AID/);
+    assert.match(co.d.upi.link, /^upi:\/\/pay\?pa=orbobot%40okhdfcbank&pn=OrboBot&am=499\.00&cu=INR&tn=OrboBot%20ORB/);
     assert.ok(co.d.upi.link.includes(p.ref));
     assert.match(co.d.upi.qr, /^data:image\/png;base64,/);
     // the same checkout comes back on refresh (one reference)

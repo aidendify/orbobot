@@ -4,7 +4,7 @@
 
 Please do **not** open a public issue for security problems. Use GitHub's private
 [Report a vulnerability](https://github.com/aidendify/orbobot/security/advisories/new) form, or email
-support@orbobot.com with "SECURITY" in the subject. Include steps to reproduce and the version (`package.json`).
+Mysoftwarebuziness@gmail.com with "SECURITY" in the subject. Include steps to reproduce and the version (`package.json`).
 We aim to reply within 5 working days and will credit you in the release notes unless you prefer otherwise.
 
 ## Supported versions

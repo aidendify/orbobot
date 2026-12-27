@@ -349,3 +349,19 @@ html:root .team-card.ai-card img{position:absolute;right:auto;left:10px;top:8px;
 html:root .team-card.ai-card b,html:root .team-card.ai-card span,html:root .team-card.ai-card em{position:relative}
 @media (max-width:900px){html:root .ai-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:420px){html:root .ai-say img{width:56px;height:56px}html:root .team-card.ai-card{min-height:176px}}
+
+/* Phone dashboard (/clinic at 390px): readable metric labels, unclipped AI-team cards, room under the floating Chief button. */
+@media (max-width:480px) {
+  html:root .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  html:root .kpis .tile { padding: 12px 12px 14px; min-width: 0; }
+  html:root .kpis .tile .k { font-size: 12px; line-height: 1.35; letter-spacing: 0; text-wrap: balance; overflow-wrap: anywhere; hyphens: manual; }
+  html:root .kpis .tile .k::before { margin-right: 5px; }
+  html:root .kpis .tile .v { font-size: 22px; margin-top: 4px; overflow-wrap: anywhere; }
+  html:root .kpis .tile .hint { font-size: 11.5px; line-height: 1.35; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  html:root .ai-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  html:root .team-card.ai-card { min-height: 0; overflow: visible; padding: 12px 14px 12px 84px; align-content: center; }
+  html:root .team-card.ai-card img { top: 50%; transform: translateY(-50%); width: 60px; height: 60px; }
+  html:root .team-card.ai-card span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.4; }
+  html:root .main { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+  html:root .chat-fab.bot { right: 12px; bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
+}
