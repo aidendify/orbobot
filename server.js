@@ -180,9 +180,9 @@ async function serve(req, res) {
     if (req.method === 'GET' && (url.pathname === '/brand/orbobot-logo.svg' || url.pathname === '/brand/orbobot-mark-small.svg')) {
       return send(res, 200, await fs.readFile(path.join(dir, 'brand', path.basename(url.pathname))), 'image/svg+xml; charset=utf-8');
     }
-    if (req.method === 'GET' && ['/theme.css', '/dashboard-theme.css', '/app-theme.css', '/clinic-theme.css', '/legal.css', '/website.css', '/website.js', '/checkout.js', '/home.css', '/home.js', '/landing.css', '/auth-theme.css', '/orbobot-ui.css', '/demo.js'].includes(url.pathname)) {
+    if (req.method === 'GET' && ['/theme.css', '/dashboard-theme.css', '/app-theme.css', '/clinic-theme.css', '/legal.css', '/website.css', '/website.js', '/checkout.js', '/home.css', '/home.js', '/landing.css', '/auth-theme.css', '/orbobot-ui.css', '/demo.js', '/world-3d.js', '/poster-3d.jpg'].includes(url.pathname)) {
       const file = url.pathname.slice(1);
-      return send(res, 200, await fs.readFile(path.join(dir, file)), file.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'text/css; charset=utf-8');
+      return send(res, 200, await fs.readFile(path.join(dir, file)), file.endsWith('.js') ? 'text/javascript; charset=utf-8' : file.endsWith('.jpg') ? 'image/jpeg' : 'text/css; charset=utf-8');
     }
     if (req.method === 'GET' && /^\/assets\/mascots\/(?:(?:flat|full)\/)?[a-z0-9-]+\.(?:webp|svg)$/.test(url.pathname)) { // the mascot avatars (Bot mode)
       try { return send(res, 200, await fs.readFile(path.join(dir, url.pathname)), url.pathname.endsWith('.svg') ? 'image/svg+xml' : 'image/webp'); } catch { /* falls through to 404 */ }

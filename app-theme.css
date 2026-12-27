@@ -382,3 +382,236 @@ html:root .chat-fab.bot, html:root .chat-fab.bot * { color: #E6FBFF; }
 html:root .brand-logo { border-radius: 9px; box-shadow: 0 0 16px -4px rgba(34,211,238,.45); }
 html:root .nav button .nv-m { border-radius: 50%; }
 html:root .ai-say img, html:root .team-card.ai-card img { filter: drop-shadow(0 8px 14px rgba(34,211,238,.22)) drop-shadow(0 0 10px rgba(168,85,247,.16)); }
+/* Dark Obsidian Orbital Command Center (Dec 28 2026) */
+html:root, html:root[data-theme="dark"], html:root[data-theme="light"] {
+  --d-bg: #060913;
+  --d-surface: rgba(13, 20, 38, .78);
+  --d-surface-2: rgba(17, 26, 48, .82);
+  --d-sunken: rgba(8, 12, 24, .88);
+  --d-line: rgba(148, 163, 184, .15);
+  --d-line-strong: rgba(34, 211, 238, .28);
+  --bg: #060913;
+  --card: rgba(13, 20, 38, .78);
+  --side: rgba(8, 12, 24, .88);
+  --line: rgba(148, 163, 184, .15);
+  --line-strong: rgba(34, 211, 238, .28);
+}
+
+/* Deep-obsidian radial aurora + delicate orbital coordinate grid */
+html:root body {
+  background-color: #060913;
+  background-image:
+    radial-gradient(62% 46% at 78% 6%, rgba(34, 211, 238, .11), transparent 64%),
+    radial-gradient(50% 44% at 14% 88%, rgba(168, 85, 247, .10), transparent 66%),
+    radial-gradient(48% 40% at 52% 42%, rgba(99, 102, 241, .07), transparent 70%),
+    linear-gradient(rgba(148, 163, 184, .028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, .028) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+  background-attachment: fixed;
+}
+
+/* Frosted obsidian sidebar */
+html:root .side {
+  background: rgba(8, 12, 24, .86);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(148, 163, 184, .13);
+}
+html:root .nav button {
+  border-radius: 12px;
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
+  border: 1px solid transparent;
+}
+html:root .nav button:hover {
+  background: rgba(34, 211, 238, .07);
+  border-color: rgba(34, 211, 238, .14);
+}
+html:root .nav button[aria-current="page"] {
+  background: linear-gradient(90deg, rgba(34, 211, 238, .16), rgba(99, 102, 241, .08));
+  border-color: rgba(34, 211, 238, .32);
+  color: #E0F2FE;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 8px 22px -14px rgba(34, 211, 238, .65);
+}
+
+/* Layered dark-glass cards & KPI tiles */
+html:root .card,
+html:root .tile,
+html:root .draft,
+html:root .kpis .tile {
+  background: linear-gradient(180deg, rgba(15, 23, 42, .78), rgba(9, 14, 28, .86));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, .15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 18px 40px -26px rgba(0, 0, 0, .92);
+  border-radius: 18px;
+}
+html:root .kpis .tile {
+  position: relative;
+  overflow: hidden;
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+html:root .kpis .tile::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, .42), rgba(168, 85, 247, .32), transparent);
+  opacity: .55;
+  pointer-events: none;
+}
+html:root .kpis .tile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34, 211, 238, .42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 20px 44px -22px rgba(34, 211, 238, .35);
+}
+html:root .kpis .tile .v {
+  font-variant-numeric: tabular-nums;
+  color: #F8FAFC;
+}
+
+/* Living Orbital Command Strip (Chief says) */
+html:root .ai-say {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(14, 23, 44, .88) 0%, rgba(11, 16, 34, .84) 55%, rgba(24, 16, 46, .82) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(34, 211, 238, .28);
+  border-left: 3px solid #22D3EE;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .09),
+    0 20px 48px -24px rgba(34, 211, 238, .32),
+    0 0 0 1px rgba(99, 102, 241, .12);
+}
+html:root .ai-say::after {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: -40px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(34, 211, 238, .16), transparent 68%);
+  pointer-events: none;
+}
+html:root .ai-say b {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #F8FAFC;
+}
+html:root .ai-say b::after {
+  content: "LIVE";
+  font: 600 10px/1 var(--lx-mono);
+  letter-spacing: .08em;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, .16);
+  border: 1px solid rgba(16, 185, 129, .42);
+  color: #34D399;
+}
+
+/* Tactile AI Team Station Pods ("Your AI team") */
+html:root .ai-h {
+  letter-spacing: -.025em;
+  color: #F8FAFC;
+}
+html:root .team-card.ai-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(15, 23, 42, .80) 0%, rgba(9, 14, 28, .88) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, .16);
+  border-radius: 20px;
+  padding: 18px 16px;
+  gap: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 18px 40px -26px rgba(0, 0, 0, .92);
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+html:root .team-card.ai-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, .48), rgba(168, 85, 247, .38), transparent);
+  opacity: .5;
+  transition: opacity .16s ease;
+  pointer-events: none;
+}
+html:root .team-card.ai-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34, 211, 238, .48);
+  background: linear-gradient(180deg, rgba(19, 30, 56, .86) 0%, rgba(11, 17, 34, .92) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .12),
+    0 22px 46px -22px rgba(34, 211, 238, .36),
+    0 0 0 1px rgba(99, 102, 241, .16);
+}
+html:root .team-card.ai-card:hover::before { opacity: 1; }
+html:root .team-card.ai-card:active { transform: translateY(0); }
+html:root .team-card.ai-card b {
+  color: #F8FAFC;
+  font-size: 15.5px;
+  letter-spacing: -.015em;
+}
+html:root .team-card.ai-card span {
+  color: #94A3B8;
+  font-size: 13px;
+  line-height: 1.4;
+}
+html:root .team-card.ai-card em {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  margin-top: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, .12);
+  border: 1px solid rgba(34, 211, 238, .28);
+  color: #67E8F9;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+html:root .team-card.ai-card em::after {
+  content: "\2192";
+  font-size: 11px;
+  opacity: .8;
+  transition: transform .15s ease;
+}
+html:root .team-card.ai-card:hover em::after { transform: translateX(2px); }
+
+/* Tactile Approval Gate Cards */
+html:root .appr {
+  background: linear-gradient(180deg, rgba(15, 23, 42, .84), rgba(9, 14, 28, .90));
+  border: 1px solid rgba(16, 185, 129, .26);
+  border-top: 2px solid rgba(16, 185, 129, .68);
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 18px 40px -24px rgba(0, 0, 0, .9);
+}
+
+/* Mobile 390px top-bar polish: prevent brand subtitle collision with Bot Mode & Chief pills */
+@media (max-width: 480px) {
+  html:root .side {
+    background: rgba(8, 12, 24, .92);
+    border-bottom: 1px solid rgba(148, 163, 184, .14);
+  }
+  html:root .brand {
+    gap: 8px;
+    max-width: 142px;
+    overflow: hidden;
+  }
+  html:root .brand > div { min-width: 0; overflow: hidden; }
+  html:root .brand-name { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html:root .brand span { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html:root .top-r { gap: 6px; }
+  html:root .chief-top { padding: 4px 10px 4px 4px; font-size: 12.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root .kpis .tile,
+  html:root .team-card.ai-card,
+  html:root .team-card.ai-card em::after { transition: none !important; transform: none !important; }
+}

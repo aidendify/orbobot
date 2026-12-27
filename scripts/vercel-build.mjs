@@ -4,7 +4,7 @@ import { applyPriceTokens } from '../lib/pricing.js';
 import { SOLUTIONS, renderSolutionsIndex, renderSolutionPage, sitemapXml, robotsTxt } from '../lib/solutions.js';
 const OUT = 'public';
 const PAGES = ['index.html', 'home.html', 'setup.html', 'settings.html', 'board.html', 'clinic.html', 'pricing.html', 'website.html', 'checkout.html', 'demo.html', 'solutions.html', 'funnel.html', 'founder.html', 'privacy.html', 'terms.html', 'data-deletion.html'];
-const ASSETS = ['landing.css', 'auth-theme.css', 'clinic-theme.css', 'dashboard-theme.css', 'app-theme.css', 'home.css', 'home.js', 'theme.css', 'pricing.js', 'website.css', 'website.js', 'legal.css', 'checkout.js', 'orbobot-ui.css', 'demo.js'];
+const ASSETS = ['landing.css', 'auth-theme.css', 'clinic-theme.css', 'dashboard-theme.css', 'app-theme.css', 'home.css', 'home.js', 'theme.css', 'pricing.js', 'website.css', 'website.js', 'legal.css', 'checkout.js', 'orbobot-ui.css', 'demo.js', 'world-3d.js', 'poster-3d.jpg'];
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 for (const p of PAGES) {
