@@ -63,7 +63,15 @@ test('order validation: name, email, WhatsApp, UTR, honeypot', () => {
   assert.equal(validateOrder({ ...good, company_website: 'spam' }).honeypot, true);
 });
 
-test('GoHighLevel sync: founder tags, source, and a 999 rupee opportunity', async () => {
+function isolateGhlRouting(t) {
+  const keys = ["GHL_PIPELINE_ID","GHL_STAGE_ID","GHL_FOUNDER_STAGE_ID","GHL_ASSIGNED_TO"];
+  const saved = Object.fromEntries(keys.map(k => [k, process.env[k]]));
+  for (const k of keys) delete process.env[k];
+  t.after(() => { for (const k of keys) { if (saved[k] === undefined) delete process.env[k]; else process.env[k] = saved[k]; } });
+}
+
+test('GoHighLevel sync: founder tags, source, and a 999 rupee opportunity', async (t) => {
+  isolateGhlRouting(t);
   const order = { name: 'Asha Rao', email: 'asha@example.com', phone: '+919876543210', utr: '412345678901' };
   const saved = process.env.GHL_API_TOKEN;
   try {
@@ -81,8 +89,10 @@ test('GoHighLevel sync: founder tags, source, and a 999 rupee opportunity', asyn
     assert.deepEqual(calls[0].body.tags, ['orbobot-founder-offer', 'upi-submitted', 'source:funnel']);
     assert.equal(calls[0].body.source, 'OrboBot Founder Offer (UPI)');
     assert.equal(calls[1].url, 'https://services.leadconnectorhq.com/opportunities/');
-    assert.equal(calls[1].body.pipelineId, 'KHKqF13CRlFq5qB278Rw');
-    assert.equal(calls[1].body.pipelineStageId, '21e66d9a-8c20-4ef7-aaee-f8cd5a26df52');
+    assert.equal(calls[1].body.pipelineId, 'fDTOpakUbXMApej5oilP');
+    assert.equal(calls[1].body.pipelineStageId, '3ba18f98-8654-4067-9436-9f5746448443');
+    assert.equal(calls[0].body.assignedTo, 'qYPvpGkHayeWoVbXyr3P');
+    assert.equal(calls[1].body.assignedTo, 'qYPvpGkHayeWoVbXyr3P');
     assert.equal(calls[1].body.name, 'Asha Rao - OrboBot Founder Setup (UTR 412345678901)');
     assert.equal(calls[1].body.monetaryValue, 999);
     assert.equal(calls[1].body.status, 'open');
@@ -181,4 +191,34 @@ test('Vercel build copies founder.html and rewrites /founder', () => {
   assert.ok(fs.existsSync(path.join(ROOT, 'public', 'founder.html')));
   const v = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
   assert.ok(v.rewrites.some((r) => r.source === '/founder' && r.destination === '/founder.html'));
+});
+
+test('GoHighLevel sync: founder routing supports environment overrides and fallback', async (t) => {
+  isolateGhlRouting(t);
+  const saved = process.env.GHL_API_TOKEN;
+  try {
+    process.env.GHL_API_TOKEN = 'test-token';
+    process.env.GHL_PIPELINE_ID = 'custom-pipeline';
+    process.env.GHL_STAGE_ID = 'custom-lead-stage';
+    process.env.GHL_FOUNDER_STAGE_ID = 'custom-founder-stage';
+    process.env.GHL_ASSIGNED_TO = 'custom-owner';
+    const calls = [];
+    const fake = async (url, opts) => {
+      calls.push({ url, body: JSON.parse(opts.body) });
+      if (url.endsWith('/contacts/upsert')) return { ok: true, status: 200, json: async () => ({ contact: { id: 'c1' } }) };
+      if (calls.length === 2) return { ok: false, status: 400, json: async () => ({ message: 'fallback' }) };
+      return { ok: true, status: 200, json: async () => ({ opportunity: { id: 'o1' } }) };
+    };
+    const r = await syncOrderToGhl({ name: 'Asha Rao', email: 'asha@example.com', phone: '+919876543210', utr: '412345678901' }, fake);
+    assert.equal(r.ghl_status, 'synced');
+    assert.equal(calls.length, 3);
+    assert.equal(calls[0].body.assignedTo, 'custom-owner');
+    for (const call of calls.slice(1)) {
+      assert.equal(call.body.pipelineId, 'custom-pipeline');
+      assert.equal(call.body.pipelineStageId, 'custom-founder-stage');
+      assert.equal(call.body.assignedTo, 'custom-owner');
+    }
+  } finally {
+    if (saved === undefined) delete process.env.GHL_API_TOKEN; else process.env.GHL_API_TOKEN = saved;
+  }
 });

@@ -49,7 +49,15 @@ test('validation: name, email, consent, optional phone', () => {
   assert.equal(validateLead({ name: 'A', email: 'a@b.com', consent: true, company_website: 'spam' }).honeypot, true);
 });
 
-test('GoHighLevel sync: contact upsert then opportunity, errors are recorded not thrown', async () => {
+function isolateGhlRouting(t) {
+  const keys = ["GHL_PIPELINE_ID","GHL_STAGE_ID","GHL_FOUNDER_STAGE_ID","GHL_ASSIGNED_TO"];
+  const saved = Object.fromEntries(keys.map(k => [k, process.env[k]]));
+  for (const k of keys) delete process.env[k];
+  t.after(() => { for (const k of keys) { if (saved[k] === undefined) delete process.env[k]; else process.env[k] = saved[k]; } });
+}
+
+test('GoHighLevel sync: contact upsert then opportunity, errors are recorded not thrown', async (t) => {
+  isolateGhlRouting(t);
   const lead = { name: 'Asha Rao', email: 'asha@example.com', phone: '+919876543210' };
   const saved = { ...process.env };
   try {
@@ -71,8 +79,10 @@ test('GoHighLevel sync: contact upsert then opportunity, errors are recorded not
     assert.equal(calls[0].body.firstName, 'Asha'); assert.equal(calls[0].body.lastName, 'Rao');
     assert.deepEqual(calls[0].body.tags, ['orbobot-lead', 'source:funnel']);
     assert.equal(calls[1].url, 'https://services.leadconnectorhq.com/opportunities/upsert');
-    assert.equal(calls[1].body.pipelineId, 'KHKqF13CRlFq5qB278Rw');
-    assert.equal(calls[1].body.pipelineStageId, '21e66d9a-8c20-4ef7-aaee-f8cd5a26df52');
+    assert.equal(calls[1].body.pipelineId, 'fDTOpakUbXMApej5oilP');
+    assert.equal(calls[1].body.pipelineStageId, 'ec1a461e-70fa-4cc5-af40-129ef25a961a');
+    assert.equal(calls[0].body.assignedTo, 'qYPvpGkHayeWoVbXyr3P');
+    assert.equal(calls[1].body.assignedTo, 'qYPvpGkHayeWoVbXyr3P');
     assert.equal(calls[1].body.name, 'Asha Rao - OrboBot Funnel');
     assert.equal(calls[1].body.contactId, 'c1');
 
@@ -149,4 +159,34 @@ test('funnel_leads table in Postgres: created, inserted, and CRM status updated'
   const row = (await db.query('select * from funnel_leads')).rows[0];
   assert.equal(row.ghl_status, 'synced'); assert.equal(row.utm_source, 'x'); assert.ok(row.created_at);
   await db.close();
+});
+
+test('GoHighLevel sync: funnel routing supports environment overrides and fallback', async (t) => {
+  isolateGhlRouting(t);
+  const saved = process.env.GHL_API_TOKEN;
+  try {
+    process.env.GHL_API_TOKEN = 'test-token';
+    process.env.GHL_PIPELINE_ID = 'custom-pipeline';
+    process.env.GHL_STAGE_ID = 'custom-lead-stage';
+    process.env.GHL_FOUNDER_STAGE_ID = 'custom-founder-stage';
+    process.env.GHL_ASSIGNED_TO = 'custom-owner';
+    const calls = [];
+    const fake = async (url, opts) => {
+      calls.push({ url, body: JSON.parse(opts.body) });
+      if (url.endsWith('/contacts/upsert')) return { ok: true, status: 200, json: async () => ({ contact: { id: 'c1' } }) };
+      if (calls.length === 2) return { ok: false, status: 400, json: async () => ({ message: 'fallback' }) };
+      return { ok: true, status: 200, json: async () => ({ opportunity: { id: 'o1' } }) };
+    };
+    const r = await syncToGhl({ name: 'Asha Rao', email: 'asha@example.com' }, fake);
+    assert.equal(r.ghl_status, 'synced');
+    assert.equal(calls.length, 3);
+    assert.equal(calls[0].body.assignedTo, 'custom-owner');
+    for (const call of calls.slice(1)) {
+      assert.equal(call.body.pipelineId, 'custom-pipeline');
+      assert.equal(call.body.pipelineStageId, 'custom-lead-stage');
+      assert.equal(call.body.assignedTo, 'custom-owner');
+    }
+  } finally {
+    if (saved === undefined) delete process.env.GHL_API_TOKEN; else process.env.GHL_API_TOKEN = saved;
+  }
 });
