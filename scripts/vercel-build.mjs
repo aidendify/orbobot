@@ -1,6 +1,7 @@
 // Vercel build: copy only the public pages into public/ so Vercel serves just these as static files.
 import fs from 'node:fs';
 import { applyPriceTokens } from '../lib/pricing.js';
+import { SOLUTIONS, renderSolutionsIndex, renderSolutionPage, sitemapXml, robotsTxt } from '../lib/solutions.js';
 const OUT = 'public';
 const PAGES = ['index.html', 'home.html', 'setup.html', 'settings.html', 'board.html', 'clinic.html', 'pricing.html', 'website.html', 'checkout.html', 'demo.html', 'solutions.html', 'funnel.html', 'founder.html', 'privacy.html', 'terms.html', 'data-deletion.html'];
 const ASSETS = ['landing.css', 'auth-theme.css', 'clinic-theme.css', 'dashboard-theme.css', 'app-theme.css', 'home.css', 'home.js', 'theme.css', 'pricing.js', 'website.css', 'website.js', 'legal.css', 'checkout.js', 'orbobot-ui.css', 'demo.js'];
@@ -17,7 +18,13 @@ for (const p of ASSETS) {
 // Brand icons, manifest and OG image (Dec 15 brand kit) are served from the site root: favicon.ico, favicon.svg, site.webmanifest, og-image.png and the rest of site-root/
 for (const f of fs.readdirSync('site-root')) fs.copyFileSync('site-root/' + f, OUT + '/' + f);
 fs.copyFileSync('404.html', `${OUT}/404.html`);
-for (const seo of ['sitemap.xml', 'robots.txt']) if (fs.existsSync(seo)) fs.copyFileSync(seo, `${OUT}/${seo}`); // Vercel serves it for any unknown path (QA 12 Dec, L2)
+// SEO files and the programmatic /solutions pages come from lib/solutions.js (canonical host phanindramalladi.online)
+fs.writeFileSync(`${OUT}/sitemap.xml`, sitemapXml());
+fs.writeFileSync(`${OUT}/robots.txt`, robotsTxt());
+fs.writeFileSync(`${OUT}/solutions.html`, renderSolutionsIndex());
+fs.mkdirSync(`${OUT}/solutions`, { recursive: true });
+fs.writeFileSync(`${OUT}/solutions/index.html`, renderSolutionsIndex());
+for (const s of SOLUTIONS) { fs.mkdirSync(`${OUT}/solutions/${s.slug}`, { recursive: true }); fs.writeFileSync(`${OUT}/solutions/${s.slug}/index.html`, renderSolutionPage(s.slug)); }
 fs.copyFileSync('lib/chief-guard.js', `${OUT}/chief-guard.js`);
 fs.copyFileSync('lib/onboarding-rules.js', `${OUT}/onboarding-rules.js`);
 fs.copyFileSync('lib/agent-catalog.js', `${OUT}/agent-catalog.js`);

@@ -106,6 +106,14 @@ async function serve(req, res) {
         return send(res, 200, await fs.readFile(path.join(dir, 'funnel.html'), 'utf8'), 'text/html; charset=utf-8');
       }
     }
+    { // OrboBot programmatic SEO pages: /solutions, /solutions/<slug>, /sitemap.xml and /robots.txt (lib/solutions.js)
+      if (req.method === 'GET' || req.method === 'HEAD') {
+        const { solutionsResponse } = await import('./lib/solutions.js');
+        const hit = solutionsResponse(url.pathname);
+        if (hit && hit.status === 200) return send(res, 200, hit.body, hit.type);
+        if (hit && hit.status === 404) return send(res, 404, await fs.readFile(path.join(dir, '404.html')), 'text/html; charset=utf-8');
+      }
+    }
     { // OrboBot Founder Launch Offer: /founder on every host, including phanindramalladi.online
       const p = url.pathname;
       if ((req.method === 'GET' || req.method === 'HEAD') && (p === '/founder' || p === '/founder/' || p === '/founder.html')) {
