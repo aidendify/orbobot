@@ -91,8 +91,8 @@ test('landing build serves v2 at / and keeps v1 as waitlist.html', () => {
     for (const f of ['index.html', 'clinic.html', 'app.html', 'landing-v2.html', 'waitlist.html', 'white-label.html']) {
       const html = pub(f);
       assert.match(html, /src="\/brand\/orbobot-mark-small\.svg"/, f);
-      assert.match(html, /class="brand-ai">AI<\/span>/, f);
-      assert.match(html, /class="brand-rest">dentify<\/span>/, f);
+      assert.match(html, /class="brand-ai">Orbo<\/span>/, f);
+      assert.match(html, /class="brand-rest">Bot<\/span>/, f);
     }
     for (const f of ['home.css', 'home.js', 'assets/landing/chief.png', 'assets/landing/dashboard.png', 'assets/landing/dashboard-reference.png', 'assets/landing/crm.png', 'assets/landing/approvals.png']) assert.ok(fs.existsSync(path.join(ROOT, 'public', f)), f);
     assert.deepEqual(fs.readFileSync(path.join(ROOT, 'public', 'assets', 'landing', 'dashboard.png')), fs.readFileSync(path.join(ROOT, 'assets', 'landing', 'dashboard.png')), 'Vercel output includes the updated dashboard image');
@@ -108,8 +108,8 @@ test('landing build serves v2 at / and keeps v1 as waitlist.html', () => {
     assert.equal(pub('app.html'), read('index.html'), 'the workplace app moves to /app');
     build({ ORBOBOT_SITE: 'landing' });
     assert.equal(pub('index.html'), applyPriceTokens(read('landing-v2.html')));
-    assert.match(pub('index.html'), /class="brand-ai">AI<\/span>/);
-    assert.match(pub('index.html'), /class="brand-rest">dentify<\/span>/);
+    assert.match(pub('index.html'), /class="brand-ai">Orbo<\/span>/);
+    assert.match(pub('index.html'), /class="brand-rest">Bot<\/span>/);
     assert.notEqual(pub('index.html'), read('waitlist.html'));
     assert.equal(pub('landing-v2.html'), applyPriceTokens(read('landing-v2.html')));
     for (const f of ['white-label.html', 'landing-v2.css', 'landing-v2.js', 'waitlist.html']) {

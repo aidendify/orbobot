@@ -9,8 +9,8 @@ const PRICING = {
   annualMonths: Number('{{ANNUAL_MONTHS}}'),
   trial: { id: 'free', name: 'Free trial', credits: Number('{{TRIAL_CREDITS}}'), days: Number('{{TRIAL_DAYS}}'), cta: 'Start free' },
   tiers: [
-    { id: 'free_byok', name: 'Free (BYOK)', price: 0, credits: 0, workspaces: 1, byok: true, blurb: 'Use OrboBot free with your own OpenRouter key.', cta: 'Start with OpenRouter key',
-      features: ['Use your own OpenRouter API key', '1 website on a free /s/ link', 'AI chat widget (starter)', 'Lead CRM (up to 50 leads)', 'Chief, your AI manager', 'Upgrade to a paid plan any time'] },
+    { id: 'free_byok', name: 'Free (BYOK)', price: 0, credits: 0, workspaces: 1, byok: true, blurb: 'Use OrboBot free with your own AI provider key.', cta: 'Start with your own AI key',
+      features: ['Use your own AI provider API key', '1 website on a free /s/ link', 'AI chat widget (starter)', 'Lead CRM (up to 50 leads)', 'Chief, your AI manager', 'Upgrade to a paid plan any time'] },
     { id: 'standard', name: 'Standard', price: Number('{{STANDARD_AMOUNT}}'), credits: Number('{{STANDARD_CREDITS}}'), workspaces: 1, blurb: 'For one business that wants steady leads.', cta: 'Choose Standard', popular: true,
       features: ['Funnel on your own domain', 'AI chat widget + Front Desk', 'Lead CRM with follow-ups', 'WhatsApp + email follow-ups', 'Invoices with UPI QR'] },
     { id: 'premium', name: 'Premium', price: Number('{{PREMIUM_AMOUNT}}'), credits: Number('{{PREMIUM_CREDITS}}'), workspaces: 1, blurb: '3x the credits for growing teams.', cta: 'Choose Premium',
@@ -26,7 +26,7 @@ const PRICING = {
     ['Do unused credits roll over?', 'Plan credits reset on each billing date and do not roll over. Top-up credits last {{TOPUP_MONTHS}} months and are used only after your plan credits run out.'],
     ['How does annual billing work?', 'You pay {{ANNUAL_MONTHS}} times the monthly price for 12 months, so 2 months are free. Your plan credits are still given every month.'],
     ['What happens when I run out of credits?', 'Your page and chat widget stay online and Front Desk keeps answering for a short grace period. Other AI work pauses until your plan renews or you add a top-up.'],
-    ['Do I need my own AI key?', 'No for the Free trial and the paid plans: AI costs are included in your credits. If you pick Free (BYOK), you paste your own OpenRouter API key during onboarding and pay OpenRouter directly.'],
+    ['Do I need my own AI key?', 'No for the Free trial and the paid plans: AI costs are included in your credits. If you pick Free (BYOK), you paste your own AI provider API key during onboarding and pay your AI provider directly.'],
     ['Are prices with GST?', 'Prices shown are before 18% GST. GST is shown as a separate line under each price and before you pay.'],
   ],
 };
@@ -42,12 +42,12 @@ function byokCard(t) {
     <div class="plan-top"><h3>${esc(t.name)}</h3><span class="tag tag-byok">Bring your own key</span></div>
     <p class="plan-blurb">${esc(t.blurb)}</p>
     <p class="amt"><b>₹0</b></p>
-    <p class="gst">No card needed <span>· uses your OpenRouter key</span></p>
+    <p class="gst">No card needed <span>· uses your own AI provider key</span></p>
     <p class="yr">0 platform credits used</p>
     <ul class="spec">
-      <li><b>Your OpenRouter key</b> runs the AI</li>
+      <li><b>Your own AI provider key</b> runs the AI</li>
       <li><b>${t.workspaces}</b> workspace</li>
-      <li class="fd">pay OpenRouter directly for AI usage</li>
+      <li class="fd">pay your AI provider directly for AI usage</li>
     </ul>
     <a class="btn ghost block" href="${signup(t.id)}" data-plan-cta="${esc(t.id)}">${esc(t.cta)} <span class="arr" aria-hidden="true">→</span></a>
     <ul class="feat">${t.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>

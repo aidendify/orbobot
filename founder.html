@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OrboBot Founder Launch Offer - First 5 Clients</title>
+<meta name="description" content="Start OrboBot free with your own AI provider key, or book a 15-minute live setup with the founder. Founder Launch Offer for the first 5 clients.">
+<meta property="og:site_name" content="OrboBot">
+<meta property="og:title" content="OrboBot Founder Launch Offer - First 5 Clients">
+<meta property="og:description" content="Start OrboBot free, or get set up live in 15 minutes.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://orbobot-ai.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#040405">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/orbobot-ui.css">
+<style>
+  body { background: var(--ob-bg); color: var(--ob-text); }
+  .fo-glow { position: absolute; inset: 0 0 auto 0; height: 620px; pointer-events: none; z-index: 0;
+    background: radial-gradient(600px 320px at 50% -40px, rgba(34,211,238,.16), transparent 70%), radial-gradient(520px 300px at 80% 120px, rgba(129,140,248,.12), transparent 70%); }
+  main { position: relative; z-index: 1; }
+  .fo-nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .fo-link { color: var(--ob-text-2); font-size: 14.5px; text-decoration: none; border-bottom: 1px solid var(--ob-border-strong); padding-bottom: 2px; }
+  .fo-link:hover { color: var(--ob-text); }
+  .fo-hero { text-align: center; padding: 48px 0 36px; display: flex; flex-direction: column; align-items: center; }
+  .fo-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(34,211,238,.28);
+    background: var(--ob-cyan-soft); color: var(--ob-cyan); font-size: 13px; font-weight: 500; margin-bottom: 22px; }
+  .fo-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--ob-emerald); display: inline-block; }
+  .fo-hero h1 { font: 700 clamp(32px, 5.4vw, 56px)/1.08 var(--ob-display); letter-spacing: -0.035em; margin: 0 0 18px; max-width: 900px; }
+  .fo-hero h1 span { background: linear-gradient(90deg, #22D3EE, #818CF8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .fo-sub { font-size: clamp(16px, 2vw, 18.5px); line-height: 1.65; color: var(--ob-text-2); max-width: 720px; margin: 0; }
+  .fo-offers { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 20px; padding: 12px 0 40px; align-items: start; }
+  .fo-card { background: var(--ob-card); border: 1px solid var(--ob-border); border-radius: var(--ob-r-xl); padding: 30px; }
+  .fo-card.featured { background: linear-gradient(180deg, #141518, #0E0F12); border: 1px solid rgba(34,211,238,.55);
+    box-shadow: 0 0 0 1px rgba(34,211,238,.18), 0 30px 80px -40px rgba(34,211,238,.45); }
+  .fo-tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ob-text-3); margin-bottom: 12px; }
+  .featured .fo-tag { color: var(--ob-cyan); }
+  .fo-card h2 { font: 600 24px/1.2 var(--ob-display); letter-spacing: -0.02em; margin: 0 0 10px; }
+  .fo-price { display: flex; align-items: baseline; gap: 8px; margin: 0 0 18px; }
+  .fo-price b { font: 700 38px/1 var(--ob-display); letter-spacing: -0.03em; }
+  .fo-price span { color: var(--ob-text-3); font-size: 14px; }
+  .fo-list { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-direction: column; gap: 11px; }
+  .fo-list li { position: relative; padding-left: 28px; color: var(--ob-text-2); font-size: 15px; line-height: 1.55; }
+  .fo-list li::before { content: ""; position: absolute; left: 0; top: 4px; width: 17px; height: 17px; border-radius: 50%;
+    background: var(--ob-cyan-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.6L12 5.5' fill='none' stroke='%2322D3EE' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
+  .fo-card .ob-btn { text-decoration: none; justify-content: center; }
+  .fo-free-btn { width: 100%; }
+  .fo-pay { border: 1px solid var(--ob-border); border-radius: var(--ob-r-lg); background: #0A0B0D; padding: 20px; margin: 4px 0 22px; }
+  .fo-pay h3, .fo-form h3 { font: 600 17px/1.3 var(--ob-display); margin: 0 0 6px; }
+  .fo-pay .fo-note, .fo-form .fo-note { color: var(--ob-text-2); font-size: 14px; margin: 0 0 16px; line-height: 1.55; }
+  .fo-pay-grid { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 20px; align-items: center; }
+  .fo-qr { background: #fff; border-radius: 14px; padding: 10px; width: 190px; box-sizing: border-box; }
+  .fo-qr svg { display: block; width: 100%; height: auto; }
+  .fo-pay-actions { display: flex; flex-direction: column; gap: 10px; }
+  .fo-pay-actions .ob-btn { width: 100%; }
+  .fo-vpa { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: var(--ob-r-md);
+    border: 1px dashed var(--ob-border-strong); font-size: 14.5px; }
+  .fo-vpa code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ob-text); font-size: 14.5px; }
+  .fo-copy { background: none; border: 1px solid var(--ob-border-strong); color: var(--ob-cyan); border-radius: 8px; padding: 5px 10px; font: 500 13px var(--ob-font); cursor: pointer; }
+  .fo-payee { color: var(--ob-text-3); font-size: 13px; margin: 0; }
+  .fo-form { border-top: 1px solid var(--ob-border); padding-top: 22px; }
+  .fo-field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 15px; }
+  .fo-field label { font-size: 13.5px; font-weight: 500; color: var(--ob-text); }
+  .fo-field label small { color: var(--ob-text-3); font-weight: 400; }
+  .fo-field input, .fo-field select, .fo-field textarea { padding: 0 14px; border-radius: var(--ob-r-md); background: #0A0B0D; color: var(--ob-text);
+    border: 1px solid var(--ob-border); font: 400 15px var(--ob-font); outline: none; width: 100%; box-sizing: border-box; }
+  .fo-field input, .fo-field select { height: 46px; }
+  .fo-field textarea { padding: 12px 14px; min-height: 76px; resize: vertical; }
+  .fo-field input:focus, .fo-field select:focus, .fo-field textarea:focus { border-color: rgba(34,211,238,.6); box-shadow: 0 0 0 3px rgba(34,211,238,.14); }
+  .fo-field input::placeholder, .fo-field textarea::placeholder { color: #5B6270; }
+  .fo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fo-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .fo-submit { width: 100%; justify-content: center; }
+  .fo-submit[disabled] { opacity: .7; cursor: progress; }
+  .fo-error { display: none; margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: rgba(251,113,133,.1); border: 1px solid rgba(251,113,133,.35); color: #FDA4AF; font-size: 13.5px; }
+  .fo-error.show { display: block; }
+  .fo-fine { text-align: center; color: var(--ob-text-3); font-size: 12.5px; margin: 14px 0 0; line-height: 1.5; }
+  .fo-success { display: none; text-align: center; padding: 8px 0 4px; }
+  .fo-success.show { display: block; }
+  .fo-check { width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 18px; display: flex; align-items: center; justify-content: center;
+    background: var(--ob-emerald-soft); border: 1px solid rgba(37,205,130,.4); color: var(--ob-emerald); font-size: 28px; }
+  .fo-success h2 { font: 600 24px/1.2 var(--ob-display); margin: 0 0 10px; }
+  .fo-success p { color: var(--ob-text-2); margin: 0 0 18px; line-height: 1.6; }
+  .fo-ref { display: inline-block; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--ob-border-strong); background: #0A0B0D; margin: 0 0 20px; font-size: 14.5px; }
+  .fo-ref b { color: var(--ob-cyan); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .fo-success .ob-btn { width: 100%; justify-content: center; text-decoration: none; margin-bottom: 10px; }
+  .fo-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 8px 0 56px; }
+  .fo-step { background: var(--ob-card); border: 1px solid var(--ob-border); border-radius: var(--ob-r-lg); padding: 22px; }
+  .fo-step b { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; align-items: center; justify-content: center; background: var(--ob-cyan-soft); color: var(--ob-cyan); font-size: 13px; margin-bottom: 12px; }
+  .fo-step h3 { font: 600 16px/1.3 var(--ob-display); margin: 0 0 6px; }
+  .fo-step p { margin: 0; color: var(--ob-text-2); font-size: 14px; line-height: 1.6; }
+  .fo-foot { border-top: 1px solid var(--ob-border); padding: 22px 0 30px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--ob-text-3); font-size: 13px; }
+  .fo-foot a { color: var(--ob-text-2); text-decoration: none; }
+  @media (max-width: 900px) { .fo-offers { grid-template-columns: 1fr; } .fo-steps { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .fo-card { padding: 22px 18px; } .fo-pay-grid { grid-template-columns: 1fr; justify-items: center; } .fo-pay-actions { width: 100%; } .fo-row { grid-template-columns: 1fr; gap: 0; } .fo-hero { padding-top: 32px; } }
+</style>
+</head>
+<body>
+<div class="fo-glow" aria-hidden="true"></div>
+<main class="ob-wrap">
+  <header class="fo-nav">
+    <a class="ob-brand" href="/" aria-label="OrboBot home"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="obg" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#818CF8"/></linearGradient></defs><rect x="2" y="2" width="32" height="32" rx="9" fill="#111215" stroke="url(#obg)" stroke-width="1.8"/><circle cx="18" cy="18" r="7.5" stroke="url(#obg)" stroke-width="1.8"/><circle cx="18" cy="18" r="3" fill="#22D3EE"/><circle cx="25.5" cy="10.5" r="2.2" fill="#25CD82"/></svg><span>OrboBot</span></a>
+    <a class="fo-link" href="https://orbobot-ai.vercel.app">Open OrboBot</a>
+  </header>
+
+  <section class="fo-hero">
+    <div class="fo-pill"><i></i> Founder Launch Offer - First 5 Clients</div>
+    <h1>Start OrboBot free, or get <span>set up live in 15 minutes</span></h1>
+    <p class="fo-sub">Start free today with your own AI provider key and set up OrboBot yourself. Or book a 15-minute 1-on-1 setup call with Phanindra, the founder, to configure your workspace, connect your first workflow, and go live right away. The live setup is a one-time &#8377;999 for the first 5 founder clients.</p>
+  </section>
+
+  <section class="fo-offers" aria-label="Founder launch offers">
+    <article class="fo-card" id="free">
+      <span class="fo-tag">Self-serve</span>
+      <h2>Free BYOK Self-Serve</h2>
+      <p class="fo-price"><b>&#8377;0</b><span>free forever</span></p>
+      <ul class="fo-list">
+        <li>Bring your own AI provider key</li>
+        <li>Google Sign-In in seconds</li>
+        <li>Full OrboBot dark workspace, bot crew, inline approvals, one-sentence schedules, per-bot memory</li>
+      </ul>
+      <a class="ob-btn ob-btn-secondary ob-btn-lg fo-free-btn" href="https://orbobot-ai.vercel.app">Launch Free Workspace -&gt;</a>
+    </article>
+
+    <article class="fo-card featured" id="live-setup">
+      <span class="fo-tag">Founder 15-Min Live Setup - First 5 Clients</span>
+      <h2>Founder 15-Min Live Setup</h2>
+      <p class="fo-price"><b>&#8377;999</b><span>one-time</span></p>
+      <ul class="fo-list">
+        <li>Everything in Free BYOK, configured live with you in 15 minutes</li>
+        <li>We connect your AI key, set up your first business bot + daily schedule, and verify your workflow live</li>
+        <li>Direct WhatsApp onboarding support</li>
+      </ul>
+
+      <div class="fo-pay" id="pay">
+        <h3>Pay &#8377;999 by UPI</h3>
+        <p class="fo-note">Scan the QR with any UPI app, tap the pay button on your phone, or copy the UPI ID. Then confirm your payment below.</p>
+        <div class="fo-pay-grid">
+          <div class="fo-qr" id="foQr" role="img" aria-label="UPI QR code to pay 999 rupees to Phanindra Malladi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 43 43" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h43v43H0z"/><path stroke="#000000" d="M1 1.5h7m1 0h4m1 0h8m2 0h2m3 0h1m1 0h1m3 0h7M1 2.5h1m5 0h1m2 0h1m2 0h1m2 0h1m1 0h1m1 0h1m4 0h1m2 0h3m2 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m1 0h1m1 0h3m2 0h2m2 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h5m2 0h3m2 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m2 0h1m6 0h1m3 0h1m2 0h2m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h5m3 0h1m1 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m2 0h2m4 0h3m1 0h2m1 0h1m3 0h5M1 9.5h1m3 0h1m1 0h4m1 0h3m3 0h4m1 0h1m1 0h1m1 0h1m1 0h4m1 0h5m2 0h1M1 10.5h1m1 0h2m1 0h1m1 0h1m1 0h3m2 0h1m4 0h1m5 0h2m6 0h2m1 0h1m1 0h1m1 0h1M2 11.5h6m3 0h1m1 0h3m3 0h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h6M2 12.5h3m1 0h1m1 0h3m2 0h1m1 0h1m1 0h2m1 0h2m1 0h1m3 0h2m5 0h1m3 0h1m1 0h1M2 13.5h7m3 0h6m1 0h2m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1M1 14.5h2m1 0h3m1 0h1m3 0h1m1 0h3m3 0h2m4 0h2m3 0h1m1 0h2m2 0h1m1 0h2M1 15.5h3m1 0h5m1 0h1m4 0h4m1 0h1m5 0h5m1 0h1m4 0h3M2 16.5h4m3 0h2m3 0h1m1 0h3m4 0h1m1 0h2m1 0h4m1 0h1M2 17.5h2m1 0h4m1 0h1m2 0h4m1 0h1m1 0h5m5 0h3m5 0h2M1 18.5h1m1 0h2m1 0h1m4 0h5m3 0h1m1 0h4m1 0h1m1 0h2m1 0h3m1 0h1m1 0h3m1 0h1M2 19.5h1m2 0h4m1 0h3m2 0h1m2 0h1m2 0h1m7 0h1m1 0h2m2 0h5m1 0h1M1 20.5h2m2 0h2m1 0h1m1 0h4m1 0h6m2 0h1m1 0h1m1 0h1m2 0h2m1 0h2m1 0h2m1 0h2M3 21.5h2m1 0h2m1 0h2m3 0h1m2 0h1m1 0h2m2 0h1m2 0h2m1 0h1m2 0h2m1 0h1m3 0h1M1 22.5h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m2 0h2m3 0h1m4 0h2m5 0h1m1 0h3M1 23.5h1m1 0h1m3 0h2m2 0h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1M1 24.5h4m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m4 0h4m4 0h1m2 0h1M1 25.5h1m2 0h4m1 0h1m3 0h1m3 0h5m3 0h1m3 0h2m1 0h3m3 0h4M2 26.5h1m3 0h1m6 0h2m2 0h1m1 0h3m3 0h2m1 0h1m5 0h1m1 0h5M1 27.5h1m2 0h1m2 0h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h1m3 0h2m1 0h1m2 0h1m2 0h4m3 0h1M1 28.5h1m2 0h1m5 0h1m3 0h1m1 0h2m2 0h4m3 0h4m5 0h1m1 0h1M1 29.5h1m1 0h1m3 0h2m2 0h3m6 0h2m2 0h1m1 0h2m4 0h2m2 0h3m1 0h1M1 30.5h1m2 0h2m2 0h6m1 0h3m2 0h1m2 0h1m1 0h3m3 0h3m1 0h2m2 0h2M5 31.5h1m1 0h2m5 0h1m4 0h2m3 0h5m4 0h1m3 0h1m1 0h1M3 32.5h2m3 0h4m5 0h1m2 0h3m1 0h1m2 0h1m2 0h1m1 0h1m3 0h1m1 0h2M1 33.5h3m3 0h1m1 0h2m5 0h3m4 0h1m1 0h1m1 0h1m2 0h1m1 0h7M9 34.5h1m5 0h1m1 0h2m1 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h4M1 35.5h7m1 0h2m1 0h1m6 0h1m2 0h3m1 0h3m2 0h1m1 0h1m1 0h1m1 0h4M1 36.5h1m5 0h1m2 0h1m3 0h1m5 0h1m1 0h1m2 0h2m3 0h4m3 0h1m1 0h2M1 37.5h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h2m2 0h2m4 0h1m6 0h5m1 0h2M1 38.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m2 0h3m5 0h1m1 0h1m2 0h1M1 39.5h1m1 0h3m1 0h1m2 0h3m1 0h4m4 0h1m3 0h3m1 0h1m5 0h1m2 0h3M1 40.5h1m5 0h1m2 0h1m2 0h2m1 0h10m4 0h1m1 0h1m2 0h1m2 0h1m1 0h2M1 41.5h7m1 0h3m1 0h1m1 0h1m3 0h3m5 0h1m2 0h1m1 0h2m1 0h1m3 0h2"/></svg></div>
+          <div class="fo-pay-actions">
+            <a class="ob-btn ob-btn-primary ob-btn-lg" id="foUpiLink" href="upi://pay?pa=6302381884@ptsbi&amp;pn=Phanindra%20Malladi&amp;am=999&amp;cu=INR&amp;tn=OrboBot%20Founder%20Setup">Pay &#8377;999 via UPI App</a>
+            <div class="fo-vpa"><code id="foVpa">6302381884@ptsbi</code><button class="fo-copy" type="button" id="foCopy">Copy UPI ID</button></div>
+            <p class="fo-payee">Payee: <span id="foPayee">Phanindra Malladi</span> &#183; Amount: &#8377;999</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fo-form" id="foFormWrap">
+        <h3>Confirm UPI &amp; Book 15-Min Slot</h3>
+        <p class="fo-note">Enter the UPI transaction ID (UTR) from your payment app and pick a setup window. We confirm the payment and your slot on WhatsApp.</p>
+        <form id="foForm" novalidate>
+          <p class="fo-error" id="foError" role="alert"></p>
+          <div class="fo-row">
+            <div class="fo-field">
+              <label for="foName">Full Name</label>
+              <input id="foName" name="name" autocomplete="name" required maxlength="120" placeholder="Your full name">
+            </div>
+            <div class="fo-field">
+              <label for="foEmail">Email</label>
+              <input id="foEmail" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="you@business.com">
+            </div>
+          </div>
+          <div class="fo-row">
+            <div class="fo-field">
+              <label for="foPhone">WhatsApp Number</label>
+              <input id="foPhone" name="phone" type="tel" autocomplete="tel" required maxlength="20" placeholder="+91 98765 43210">
+            </div>
+            <div class="fo-field">
+              <label for="foUtr">UPI Transaction ID / 12-digit UTR</label>
+              <input id="foUtr" name="utr" required maxlength="40" placeholder="e.g. 412345678901" autocapitalize="characters">
+            </div>
+          </div>
+          <div class="fo-field">
+            <label for="foSlot">Preferred 15-Min Setup Window in IST</label>
+            <select id="foSlot" name="preferred_slot">
+              <option value="Today / Tomorrow Morning (10 AM - 1 PM IST)">Today / Tomorrow Morning (10 AM - 1 PM IST)</option>
+              <option value="Afternoon (2 PM - 5 PM IST)">Afternoon (2 PM - 5 PM IST)</option>
+              <option value="Evening (6 PM - 9 PM IST)">Evening (6 PM - 9 PM IST)</option>
+              <option value="Flexible - ping me on WhatsApp">Flexible - ping me on WhatsApp</option>
+            </select>
+          </div>
+          <div class="fo-field">
+            <label for="foGoal">What do you want automated first? <small>(optional)</small></label>
+            <textarea id="foGoal" name="goal" maxlength="500" placeholder="e.g. Daily lead follow-ups on WhatsApp"></textarea>
+          </div>
+          <div class="fo-hp" aria-hidden="true">
+            <label for="foCompanyWebsite">Company website</label>
+            <input id="foCompanyWebsite" name="company_website" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="ob-btn ob-btn-primary ob-btn-lg fo-submit" id="foSubmit" type="submit">Confirm Payment &amp; Claim Founder Spot</button>
+          <p class="fo-fine">Your details are used only to confirm your payment and schedule your OrboBot setup.</p>
+        </form>
+      </div>
+
+      <div class="fo-success" id="foSuccess" role="status" aria-live="polite">
+        <div class="fo-check" aria-hidden="true">&#10003;</div>
+        <h2>Payment details received<span id="foThanksName"></span>.</h2>
+        <p>Thank you. We will verify your UPI payment and confirm your 15-minute setup slot. Send the confirmation on WhatsApp so we can lock your slot faster.</p>
+        <div class="fo-ref">Reference ID: <b id="foRef"></b></div>
+        <a class="ob-btn ob-btn-primary ob-btn-lg" id="foWhatsApp" href="https://wa.me/916302381884" target="_blank" rel="noopener">Send Confirmation on WhatsApp -&gt;</a>
+        <a class="ob-btn ob-btn-secondary ob-btn-lg" id="foOpen" href="https://orbobot-ai.vercel.app">Open OrboBot Workspace -&gt;</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="fo-steps" aria-label="How the live setup works">
+    <div class="fo-step"><b>1</b><h3>Pay &#8377;999 by UPI</h3><p>Scan the QR or use the UPI ID above from any UPI app.</p></div>
+    <div class="fo-step"><b>2</b><h3>Confirm and pick a slot</h3><p>Share your UTR and preferred IST window in the form.</p></div>
+    <div class="fo-step"><b>3</b><h3>Go live in 15 minutes</h3><p>Phanindra sets up your workspace, first bot, and schedule with you on a live call.</p></div>
+  </section>
+
+  <footer class="fo-foot">
+    <span>&copy; 2026 OrboBot</span>
+    <span><a href="/funnel">Get access</a> &#183; <a href="/pricing">Pricing</a> &#183; <a href="/privacy">Privacy</a> &#183; <a href="/terms">Terms</a></span>
+  </footer>
+</main>
+<script>
+(function () {
+  var form = document.getElementById('foForm');
+  var err = document.getElementById('foError');
+  var btn = document.getElementById('foSubmit');
+  var params = new URLSearchParams(location.search);
+  var attribution = {
+    utm_source: params.get('utm_source') || '',
+    utm_medium: params.get('utm_medium') || '',
+    utm_campaign: params.get('utm_campaign') || ''
+  };
+
+  function upiLink(vpa, payee) {
+    return 'upi://pay?pa=' + encodeURIComponent(vpa) + '&pn=' + encodeURIComponent(payee) + '&am=999&cu=INR&tn=' + encodeURIComponent('OrboBot Founder Setup');
+  }
+  fetch('/api/founder/config', { headers: { accept: 'application/json' } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (c) {
+      if (!c || !c.upi_vpa) return;
+      document.getElementById('foVpa').textContent = c.upi_vpa;
+      if (c.payee_name) document.getElementById('foPayee').textContent = c.payee_name;
+      document.getElementById('foUpiLink').setAttribute('href', c.upi_link || upiLink(c.upi_vpa, c.payee_name || 'Phanindra Malladi'));
+      if (c.qr_svg && c.qr_svg.indexOf('<svg') === 0) document.getElementById('foQr').innerHTML = c.qr_svg;
+    })
+    .catch(function () { /* keep the built-in UPI details */ });
+
+  document.getElementById('foCopy').addEventListener('click', function () {
+    var copyBtn = this;
+    var vpa = document.getElementById('foVpa').textContent.trim();
+    function done() { copyBtn.textContent = 'Copied'; setTimeout(function () { copyBtn.textContent = 'Copy UPI ID'; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(vpa).then(done, fallback); else fallback();
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = vpa; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ }
+      document.body.removeChild(t);
+    }
+  });
+
+  function showError(msg) { err.textContent = msg; err.classList.add('show'); }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.classList.remove('show');
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    var phone = form.phone.value.trim();
+    var utr = form.utr.value.trim();
+    if (!name) { showError('Enter your full name.'); form.name.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showError('Enter a valid email address, like you@business.com.'); form.email.focus(); return; }
+    if (phone.replace(/\D/g, '').length < 7) { showError('Enter your WhatsApp number, like +91 98765 43210.'); form.phone.focus(); return; }
+    if (utr.replace(/\s/g, '').length < 6) { showError('Enter the UPI Transaction ID / UTR from your payment app.'); form.utr.focus(); return; }
+    var slot = form.preferred_slot.value;
+    var payload = {
+      name: name, email: email, phone: phone, utr: utr, preferred_slot: slot, goal: form.goal.value.trim(),
+      company_website: form.company_website.value,
+      utm_source: attribution.utm_source, utm_medium: attribution.utm_medium, utm_campaign: attribution.utm_campaign
+    };
+    btn.disabled = true; btn.textContent = 'Saving...';
+    fetch('/api/founder/order', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok || !res.d.ok) throw new Error(res.d.message || 'Something went wrong. Please try again.');
+        var ref = res.d.reference || res.d.id || 'Received';
+        document.getElementById('foFormWrap').style.display = 'none';
+        document.getElementById('foThanksName').textContent = name ? ', ' + name.split(' ')[0] : '';
+        document.getElementById('foRef').textContent = ref;
+        var msg = 'Hi Phanindra, I paid Rs 999 for the OrboBot Founder 15-Min Live Setup.\nName: ' + name + '\nUTR: ' + utr + '\nPreferred slot: ' + slot + '\nReference ID: ' + ref;
+        document.getElementById('foWhatsApp').href = 'https://wa.me/916302381884?text=' + encodeURIComponent(msg);
+        document.getElementById('foSuccess').classList.add('show');
+        document.getElementById('foWhatsApp').focus();
+      })
+      .catch(function (ex) { showError(ex.message || 'Something went wrong. Please try again.'); })
+      .then(function () { btn.disabled = false; btn.textContent = 'Confirm Payment & Claim Founder Spot'; });
+  });
+})();
+</script>
+</body>
+</html>

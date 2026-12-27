@@ -24,6 +24,14 @@
       "destination": "/funnel.html"
     },
     {
+      "source": "/founder",
+      "destination": "/founder.html"
+    },
+    {
+      "source": "/founder/",
+      "destination": "/founder.html"
+    },
+    {
       "source": "/solutions",
       "destination": "/solutions.html"
     },

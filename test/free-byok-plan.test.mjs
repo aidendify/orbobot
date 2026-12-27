@@ -34,7 +34,8 @@ test('pricing page & clinic onboarding expose Free (BYOK) OpenRouter option clea
   const pJs = applyPriceTokens(read('pricing.js'));
   assert.match(pJs, /id: 'free_byok'/);
   assert.match(pJs, /name: 'Free \(BYOK\)'/);
-  assert.match(pJs, /OpenRouter/);
+  assert.match(pJs, /your own AI provider key/); // brand scrub: pricing names no AI vendor
+  assert.doesNotMatch(pJs, /OpenRouter/i);
   assert.match(pJs, /\/start\?plan=free_byok#signup/);
   assert.match(pHtml, /\.plans\.four/);
   assert.doesNotMatch(pHtml + pJs, /—/);

@@ -11,7 +11,8 @@ let pw = null; try { pw = await import('playwright'); } catch { /* not installed
 
 test('sign-in password has an accessible show/hide control', () => {
   const src = fs.readFileSync(path.join(ROOT, 'clinic.html'), 'utf8');
-  assert.match(src, /<b class="brand-name"><span class="brand-ai">AI<\/span><span class="brand-rest">dentify<\/span><\/b>/);
+  assert.match(src, /<b class="brand-name"><span class="brand-ai">Orbo<\/span><span class="brand-rest">Bot<\/span><\/b>/);
+  assert.doesNotMatch(src, /brand-rest">dentify<\/span>/, "no legacy brand on the sign-in screen");
   assert.doesNotMatch(src, new RegExp('<b>' + ['Aa', 'aS'].join('') + '<\/b>'));
   assert.match(src, /class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false"/);
   assert.match(src, /input\.type = visible \? 'text' : 'password'/);
